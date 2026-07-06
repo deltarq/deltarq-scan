@@ -1,0 +1,34 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /internal/
+
+# AI Crawlers
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms.md
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms.md
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms.md
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms.md
+
+User-agent: Applebot-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms.md
+
+Sitemap: https://deltarq-scan.vercel.app/sitemap.xml
+

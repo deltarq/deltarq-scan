@@ -10,7 +10,8 @@
   "scripts": {
     "scan": "node bin/deltarq-scan.js",
     "test": "vitest run",
-    "server": "node server.js"
+    "server": "node server.js",
+    "dev": "node server.js"
   },
   "keywords": [
     "security",
@@ -39,10 +40,10 @@
     "ora": "^8.1.1",
     "recharts": "^3.8.1",
     "tailwind-merge": "^3.6.0",
-    "uuid": "^10.0.0"
+    "uuid": "^14.0.1"
   },
   "devDependencies": {
-    "vitest": "^2.1.0"
+    "vitest": "^4.1.10"
   },
   "engines": {
     "node": ">=18.0.0"

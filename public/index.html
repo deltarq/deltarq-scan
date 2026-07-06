@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Native SIEM, SOAR & SOC 2 Compliance Platform | DELTARQ</title>
+    <meta name="description" content="AI-native SIEM, SOAR & SOC 2 compliance automation platform for SaaS startups. Pass enterprise security reviews & monitor security controls 100% local.">
+    <meta name="keywords" content="DELTARQ, security audit, SOC2 compliance, SaaS security, cloud configuration scan, infrastructure audit, Muhammad Sohaib, Pakistan SaaS security">
+    <meta name="author" content="Muhammad Sohaib">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f3c3c">
+    <meta name="google-site-verification" content="qWMMS7uVVNHFgsfhuhXA7OlRm6w6dlCYgxTG_8RSXE8" />
+    
+    <!-- Canonical & Alternates -->
+    <link rel="canonical" href="https://deltarq-scan.vercel.app/">
+    <link rel="alternate" hreflang="en" href="https://deltarq-scan.vercel.app/">
+    <link rel="alternate" hreflang="x-default" href="https://deltarq-scan.vercel.app/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://deltarq-scan.vercel.app/">
+    <meta property="og:title" content="AI-Native SIEM, SOAR & SOC 2 Compliance Platform | DELTARQ">
+    <meta property="og:description" content="AI-native SIEM, SOAR & SOC 2 compliance automation platform for SaaS startups. Pass enterprise security reviews & monitor security controls 100% local.">
+    <meta property="og:image" content="https://deltarq-scan.vercel.app/logo.png">
+    <meta property="og:site_name" content="DELTARQ">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://deltarq-scan.vercel.app/">
+    <meta name="twitter:title" content="AI-Native SIEM, SOAR & SOC 2 Compliance Platform | DELTARQ">
+    <meta name="twitter:description" content="AI-native SIEM, SOAR & SOC 2 compliance automation platform for SaaS startups. Pass enterprise security reviews & monitor security controls 100% local.">
+    <meta name="twitter:image" content="https://deltarq-scan.vercel.app/logo.png">
+    
+    <!-- Structured Schema Markup (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "DELTARQ",
+      "url": "https://deltarq-scan.vercel.app/",
+      "logo": "https://deltarq-scan.vercel.app/logo.png",
+      "description": "AI-native Unified Security & Compliance Platform for Lean SaaS Teams.",
+      "sameAs": [
+        "https://github.com/deltarq/deltarq-scan"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "DELTARQ",
+      "url": "https://deltarq-scan.vercel.app/"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DELTARQ SCAN",
+      "description": "Local-first CLI security audit tool for startups to scan infrastructure for SOC 2 readiness gaps.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an AI-native SIEM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An AI-native SIEM is a security platform built from the ground up to integrate machine learning and automation into the core of its data pipeline. Unlike legacy systems that rely on static, rule-based detection, AI-driven SIEMs use behavioral analytics to identify threats in real-time across cloud-native environments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does DELTARQ help startups achieve SOC 2 compliance automation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DELTARQ automates evidence collection and continuous controls monitoring directly within your cloud-native developer workflow, scanning for infrastructure configuration errors, security posture drifts, and access control gaps automatically."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DELTARQ a local-first security platform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. DELTARQ SCAN runs completely local via a developer-focused CLI tool, scanning configuration parameters and git logs on your device. Your sensitive code metadata and credentials never leave your workspace, ensuring complete privacy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does DELTARQ reduce alert fatigue?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DELTARQ uses an advanced contextual threat scoring and correlation engine to aggregate related security telemetry, filtering out noise and false alerts so lean teams can focus on genuine risk patterns."
+          }
+        }
+      ]
+    }
+    </script>
+    
+    <!-- Search Console & Webmaster verification placeholders -->
+    <meta name="google-site-verification" content="GSC-PLACEHOLDER-DELTARQ-SCAN">
+    <meta name="msvalidate.01" content="BING-PLACEHOLDER-DELTARQ-SCAN">
+    
+    <!-- Performance Optimization: Preconnect & Preloads -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="logo.png" as="image">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandDark: '#0f3c3c',
+                        brandTeal: '#4facac',
+                        brandLight: '#f4f6f6',
+                        textPrimary: '#0b2525',
+                        success: '#10b981',
+                        danger: '#ef4444',
+                        warning: '#f59e0b',
+                        primary: '#4facac',
+                        primaryHover: '#0f3c3c'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #0b2525; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            animation: marquee 40s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Smooth tab transition */
+        .terminal-tab {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: none;
+        }
+        .terminal-tab.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brandTeal selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="border-b border-zinc-100 bg-white/95 backdrop-blur-md fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="logo.png" alt="DELTARQ Logo" class="h-8 w-auto object-contain">
+                <span class="font-extrabold text-lg tracking-tight text-brandDark">DELTARQ <span class="text-zinc-400 font-normal">SCAN</span></span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-500">
+                <a href="#how-it-works" class="hover:text-brandDark transition-colors">Solutions</a>
+                <a href="#features" class="hover:text-brandDark transition-colors">Product</a>
+                <a href="#about" class="hover:text-brandDark transition-colors">Company</a>
+                <a href="https://github.com/deltarq/deltarq-scan" class="hover:text-brandDark transition-colors">Insight</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://github.com/deltarq/deltarq-scan" target="_blank" class="text-zinc-600 hover:text-brandDark text-sm px-4 py-2 font-medium transition-all">Login</a>
+                <a href="https://github.com/deltarq/deltarq-scan" target="_blank" class="bg-brandDark hover:bg-[#124d4d] text-white text-xs px-4 py-2 rounded-full font-semibold transition-all">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Synflow Layout Hero Section -->
+    <section class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            
+            <!-- Row 1 Left: Hero Text (md:col-span-2) -->
+            <div class="lg:col-span-2 flex flex-col justify-center space-y-6">
+                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-textPrimary leading-tight max-w-2xl">
+                    AI-Native Unified Security & Compliance Platform for Lean SaaS Teams.
+                </h1>
+                
+                <p class="text-lg text-zinc-500 max-w-lg leading-relaxed">
+                    Join over thousands of developers who choose Deltarq Scan for fast, local-first, and zero-install static code analysis.
+                </p>
+                
+                <div class="pt-2">
+                    <button onclick="navigator.clipboard.writeText('npx deltarq-scan'); alert('Command copied!')" class="bg-brandDark hover:bg-[#124d4d] text-white font-semibold px-6 py-3.5 rounded-full transition-all flex items-center gap-3 shadow-md">
+                        <span class="font-mono text-sm">npx deltarq-scan</span>
+                        <i data-lucide="copy" class="w-4 h-4 text-brandTeal"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Row 1 Right: Dark green card -->
+            <div class="bg-brandDark text-white rounded-3xl p-8 flex flex-col justify-between min-h-[320px] shadow-sm relative overflow-hidden group hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-full bg-brandTeal/20 flex items-center justify-center border border-brandTeal/35 mb-6">
+                    <i data-lucide="shield-check" class="text-brandTeal w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold text-brandTeal tracking-wider uppercase mb-1 block">Extra Secure</span>
+                    <h3 class="text-2xl font-bold text-white mb-2 leading-tight">Fraud and security keep your money safe.</h3>
+                    <p class="text-sm text-zinc-400">Read-only auditing blocks data leakage and securely checks configurations.</p>
+                </div>
+            </div>
+            
+            <!-- Row 2 Left: Stats & Logos -->
+            <div class="flex flex-col justify-between space-y-8 py-6">
+                <!-- Stats Row -->
+                <div class="flex gap-12">
+                    <div>
+                        <span class="text-4xl font-extrabold text-brandDark block">140+</span>
+                        <span class="text-xs text-zinc-500 font-medium">Rules Checked</span>
+                    </div>
+                    <div>
+                        <span class="text-4xl font-extrabold text-brandDark block">30s</span>
+                        <span class="text-xs text-zinc-500 font-medium">Average Run Time</span>
+                    </div>
+                </div>
+                
+                <!-- Logos Cloud -->
+                <div>
+                    <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block mb-4">Trusted by the best</span>
+                    <div class="flex items-center gap-6 opacity-60">
+                        <span class="font-bold text-sm tracking-tight text-brandDark">Git</span>
+                        <span class="font-bold text-sm tracking-tight text-brandDark">Docker</span>
+                        <span class="font-bold text-sm tracking-tight text-brandDark">AWS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Row 2 Middle: Teal card -->
+            <div class="bg-[#50b7b7] text-white rounded-3xl p-8 flex flex-col justify-between min-h-[320px] shadow-sm hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-6">
+                    <i data-lucide="box" class="text-white w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold text-white/80 tracking-wider uppercase mb-1 block">Local-First</span>
+                    <h3 class="text-2xl font-bold text-white mb-2 leading-tight">Hundreds of modules in one package.</h3>
+                    <p class="text-sm text-white/70">Scans environment variables, container dependencies and version histories.</p>
+                </div>
+            </div>
+            
+            <!-- Row 2 Right: Grey card with chart mockup -->
+            <div class="bg-brandLight text-textPrimary rounded-3xl p-8 flex flex-col justify-between min-h-[320px] shadow-sm hover:shadow-lg transition-all border border-zinc-100">
+                <div>
+                    <span class="text-xs font-semibold text-zinc-500 tracking-wider uppercase mb-1 block">SOC 2 Readiness</span>
+                    <h3 class="text-2xl font-bold text-brandDark mb-4 leading-tight">$50,240 USD <span class="text-xs text-success font-semibold ml-2">↑ 0.024%</span></h3>
+                </div>
+                <!-- Chart Visual Mockup -->
+                <div class="flex items-end gap-3 h-24 pt-4 border-t border-zinc-200">
+                    <div class="w-full bg-[#cbe3e3] rounded-t-lg h-[40%]"></div>
+                    <div class="w-full bg-[#9dcbcb] rounded-t-lg h-[70%]"></div>
+                    <div class="w-full bg-brandTeal rounded-t-lg h-[95%]"></div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Interactive How It Works Section (Light Theme) -->
+    <section id="how-it-works" class="py-24 px-6 bg-brandLight border-y border-zinc-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-brandDark mb-4">Integrate Security Scanning Instantly</h2>
+                <p class="text-zinc-500">Hover over the steps to see the corresponding terminal execution state.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 items-stretch">
+                <!-- Left Interactive Steps Controls -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <!-- Step 1 -->
+                    <div id="step-1-btn" class="flex gap-4 p-5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 hover:border-zinc-300 cursor-pointer transition-all duration-200" onmouseenter="setTerminalState(1)">
+                        <div id="step-1-num" class="w-8 h-8 rounded-full bg-brandTeal/20 border border-brandTeal/40 flex items-center justify-center text-brandDark font-bold text-sm shrink-0 transition-colors">1</div>
+                        <div>
+                            <h3 id="step-1-title" class="text-lg font-bold text-brandDark mb-1 transition-colors">Run CLI Scanner</h3>
+                            <p id="step-1-desc" class="text-sm text-zinc-600 transition-colors">Trigger the security audit locally using the zero-install npm command tool.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div id="step-2-btn" class="flex gap-4 p-5 rounded-lg border border-transparent bg-transparent hover:bg-zinc-50 hover:border-zinc-300 cursor-pointer transition-all duration-200" onmouseenter="setTerminalState(2)">
+                        <div id="step-2-num" class="w-8 h-8 rounded-full bg-zinc-200 border border-zinc-300 flex items-center justify-center text-zinc-500 font-bold text-sm shrink-0 transition-colors">2</div>
+                        <div>
+                            <h3 id="step-2-title" class="text-lg font-bold text-zinc-600 mb-1 transition-colors">Audit Configuration Files</h3>
+                            <p id="step-2-desc" class="text-sm text-zinc-500 transition-colors">Local-first scanner evaluates environment variables, docker configuration, and security groups.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div id="step-3-btn" class="flex gap-4 p-5 rounded-lg border border-transparent bg-transparent hover:bg-zinc-50 hover:border-zinc-300 cursor-pointer transition-all duration-200" onmouseenter="setTerminalState(3)">
+                        <div id="step-3-num" class="w-8 h-8 rounded-full bg-zinc-200 border border-zinc-300 flex items-center justify-center text-zinc-500 font-bold text-sm shrink-0 transition-colors">3</div>
+                        <div>
+                            <h3 id="step-3-title" class="text-lg font-bold text-zinc-600 mb-1 transition-colors">Verify SOC 2 Gaps</h3>
+                            <p id="step-3-desc" class="text-sm text-zinc-500 transition-colors">Get a comprehensive compliance dashboard report to share with partners.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Display Terminal -->
+                <div class="lg:col-span-7 flex flex-col">
+                    <div class="bg-brandDark rounded-xl border border-[#1d5757] shadow-2xl overflow-hidden flex-1 flex flex-col">
+                        <!-- Terminal Top bar -->
+                        <div class="bg-[#0b2b2b] px-4 py-3 border-b border-[#144444] flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            </div>
+                            <span class="text-xs font-mono text-zinc-400">deltarq-terminal.sh</span>
+                        </div>
+
+                        <!-- Interactive Terminal Screens -->
+                        <div class="p-6 font-mono text-sm leading-relaxed text-zinc-200 flex-1 relative min-h-[320px]">
+                            
+                            <!-- State 1 Screen -->
+                            <div id="term-state-1" class="terminal-tab active">
+                                <div class="flex items-center gap-2 mb-4 text-zinc-400">
+                                    <span>➜</span>
+                                    <span class="text-brandTeal">~/projects/my-startup</span>
+                                </div>
+                                <div class="text-white font-semibold mb-2">$ npx deltarq-scan</div>
+                                <div class="text-zinc-400 mt-4">Initializing Deltarq SecOps Engine...</div>
+                                <div class="text-zinc-400">Loading modules: IAM policies, Dockerfiles, and Git parser...</div>
+                            </div>
+
+                            <!-- State 2 Screen -->
+                            <div id="term-state-2" class="terminal-tab">
+                                <div class="text-zinc-400 mb-2">──────────────────────────────────────────────────</div>
+                                <div class="font-bold text-white mb-2">RUNNING INFRASTRUCTURE CHECKS</div>
+                                <div class="text-zinc-400 mb-4">──────────────────────────────────────────────────</div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2"><span class="text-success">✔</span> Checking Dockerfile permissions... Clean</div>
+                                    <div class="flex items-center gap-2 text-warning"><span class="text-warning">⚠</span> Checking local .env file... 2 issues detected</div>
+                                    <div class="flex items-center gap-2"><span class="text-success">✔</span> Reviewing IAM configurations... Clean</div>
+                                    <div class="flex items-center gap-2"><span class="text-success">✔</span> Auditing Postgres SSL configurations... Checked</div>
+                                    <div class="flex items-center gap-2"><span class="text-success">✔</span> Auditing Github Actions workflows... Done</div>
+                                </div>
+                            </div>
+
+                            <!-- State 3 Screen -->
+                            <div id="term-state-3" class="terminal-tab">
+                                <div class="text-zinc-400 mb-2">──────────────────────────────────────────────────</div>
+                                <div class="font-bold text-white mb-2">DELTARQ SECURITY REPORT GENERATED</div>
+                                <div class="text-zinc-400 mb-4">──────────────────────────────────────────────────</div>
+                                <div class="mb-4">
+                                    <span class="font-bold">OVERALL SCORE:</span> <span class="text-danger font-bold">34/100 (F - Critical Risk)</span>
+                                </div>
+                                <div class="space-y-2 mb-4">
+                                    <div class="text-xs">
+                                        <span class="text-danger font-bold mr-2">[CRITICAL]</span> DB-001: Public Postgres Host without SSL
+                                    </div>
+                                    <div class="text-xs">
+                                        <span class="text-danger font-bold mr-2">[CRITICAL]</span> IAM-001: Wildcard access settings on IAM Policies
+                                    </div>
+                                </div>
+                                <div class="text-zinc-300 text-xs">
+                                    Local scanning finished. View full interactive report at:<br/>
+                                    <span class="text-brandTeal underline">http://localhost:3000/report/746f7de6-b48e...</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Grid Features Section -->
+    <section id="features" class="py-24 px-6 relative max-w-7xl mx-auto border-b border-zinc-200">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-extrabold text-brandDark mb-4">Audit Infrastructure Security Controls</h2>
+            <p class="text-zinc-500">Deltarq scans for SOC 2 readiness, critical IAM misconfigurations, and environment leaks.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1: Col-span 2 -->
+            <div class="md:col-span-2 bg-brandLight border border-zinc-200 rounded-xl p-8 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+                <div>
+                    <span class="text-xs font-mono text-brandTeal font-bold tracking-wider uppercase mb-2 block">Configuration Audits</span>
+                    <h3 class="text-xl font-bold text-brandDark mb-2">Deep Env & Credentials Checker</h3>
+                    <p class="text-sm text-zinc-500 max-w-md">Scans `.env` parameters, docker setup configurations, and exposed APIs to prevent sensitive configuration details from leaking to version control.</p>
+                </div>
+                <div class="mt-6 font-mono text-xs bg-white p-4 border border-zinc-200 rounded-lg max-w-lg">
+                    <span class="text-zinc-400"># Mock Environment Check Output</span><br/>
+                    <span class="text-danger">[-] DB_PASSWORD=******** (Complexity Check: FAIL)</span><br/>
+                    <span class="text-danger">[-] AWS_SECRET_ACCESS_KEY=******** (Plaintext secret: FAIL)</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Col-span 1 -->
+            <div class="bg-brandLight border border-zinc-200 rounded-xl p-8 flex flex-col justify-between min-h-[300px]">
+                <div>
+                    <span class="text-xs font-mono text-brandTeal font-bold tracking-wider uppercase mb-2 block">Privacy First</span>
+                    <h3 class="text-xl font-bold text-brandDark mb-2">100% Local Run</h3>
+                    <p class="text-sm text-zinc-500">All auditing steps execute on your device. Your passwords, secrets, and repository structures never leave your local workspace.</p>
+                </div>
+                <div class="flex items-center gap-3 text-zinc-600">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-success"></i>
+                    <span class="text-xs font-mono">Zero external database dependency</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Col-span 1 -->
+            <div class="bg-brandLight border border-zinc-200 rounded-xl p-8 flex flex-col justify-between min-h-[300px]">
+                <div>
+                    <span class="text-xs font-mono text-brandTeal font-bold tracking-wider uppercase mb-2 block">Vulnerability Audit</span>
+                    <h3 class="text-xl font-bold text-brandDark mb-2">Git Version History</h3>
+                    <p class="text-sm text-zinc-500">Evaluates commit parameters and structural git trees to locate historic secret additions that might still exist in your git tree.</p>
+                </div>
+                <div class="flex items-center gap-3 text-zinc-600">
+                    <i data-lucide="history" class="w-8 h-8 text-brandTeal"></i>
+                    <span class="text-xs font-mono">Rollback commit audit support</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Col-span 2 -->
+            <div class="md:col-span-2 bg-brandLight border border-zinc-200 rounded-xl p-8 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+                <div>
+                    <span class="text-xs font-mono text-brandTeal font-bold tracking-wider uppercase mb-2 block">Compliance Audit</span>
+                    <h3 class="text-xl font-bold text-brandDark mb-2">SOC 2 Readiness Index</h3>
+                    <p class="text-sm text-zinc-500 max-w-md">Get instant validation grades aligned with typical enterprise assessment matrices, helping you discover controls gaps quickly.</p>
+                </div>
+                <div class="mt-6 flex flex-wrap gap-2 max-w-lg">
+                    <span class="px-2.5 py-1 rounded bg-danger/10 text-danger border border-danger/20 font-mono text-xs">IAM policies review</span>
+                    <span class="px-2.5 py-1 rounded bg-success/10 text-success border border-success/20 font-mono text-xs">Docker containers audit</span>
+                    <span class="px-2.5 py-1 rounded bg-success/10 text-success border border-success/20 font-mono text-xs">SSL connection check</span>
+                    <span class="px-2.5 py-1 rounded bg-warning/10 text-warning border border-warning/20 font-mono text-xs">Structured audit trails</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Infinite Testimonial Marquee -->
+    <section class="py-20 bg-brandLight border-b border-zinc-200 overflow-hidden">
+        <div class="flex flex-col items-center text-center max-w-4xl mx-auto py-12 px-6 mb-8">
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-zinc-200 text-zinc-600 px-3 py-1 rounded-full mb-6">
+                Our Community
+            </span>
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-brandDark leading-relaxed max-w-3xl">
+                We make it easy for 
+                <img class="inline-block w-8 h-8 rounded-full border-2 border-white mx-1.5 align-middle shadow-sm" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" alt="avatar" /> 
+                startups and their 
+                <img class="inline-block w-8 h-8 rounded-full border-2 border-white mx-1.5 align-middle shadow-sm" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="avatar" /> 
+                engineers to audit configurations and manage SOC 2 compliance.
+            </h2>
+            
+            <!-- Logo Cloud / Tech Row -->
+            <div class="mt-8 border border-zinc-200 bg-white rounded-xl px-6 py-3.5 flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-zinc-500 shadow-sm">
+                <span class="flex items-center gap-1.5"><i data-lucide="server" class="w-3.5 h-3.5 text-brandTeal"></i> AWS</span>
+                <span class="text-zinc-200">|</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5 text-brandTeal"></i> PostgreSQL</span>
+                <span class="text-zinc-200">|</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="box" class="w-3.5 h-3.5 text-brandTeal"></i> Docker</span>
+                <span class="text-zinc-200">|</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="git-branch" class="w-3.5 h-3.5 text-brandTeal"></i> GitHub Actions</span>
+            </div>
+        </div>
+
+        <div class="relative w-full max-w-2xl mx-auto h-[260px] px-4 md:px-0">
+            <!-- Testimonial 1 -->
+            <div id="testimonial-1" class="testimonial-slide active transition-all duration-500 absolute inset-0 flex flex-col justify-between bg-white border border-zinc-200 rounded-3xl p-8 shadow-sm">
+                <p class="text-base md:text-lg text-zinc-600 italic mb-6">"Deltarq Scan identified an open DB endpoint in our AWS environment that saved us from a massive leak. Recommended for every pre-revenue startup."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-brandTeal text-sm">AH</div>
+                    <div>
+                        <h4 class="text-xs font-semibold text-brandDark">Alex Hughes</h4>
+                        <p class="text-[10px] text-zinc-500">Co-founder, Payflow</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonial 2 -->
+            <div id="testimonial-2" class="testimonial-slide opacity-0 pointer-events-none transition-all duration-500 absolute inset-0 flex flex-col justify-between bg-white border border-zinc-200 rounded-3xl p-8 shadow-sm">
+                <p class="text-base md:text-lg text-zinc-600 italic mb-6">"We integrated the scanner right into our local development routine. It runs locally and doesn't share any of our code metadata. Highly privacy-oriented."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-brandTeal text-sm">SP</div>
+                    <div>
+                        <h4 class="text-xs font-semibold text-brandDark">Sarah Patel</h4>
+                        <p class="text-[10px] text-zinc-500">VP of Engineering, VaultSafe</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div id="testimonial-3" class="testimonial-slide opacity-0 pointer-events-none transition-all duration-500 absolute inset-0 flex flex-col justify-between bg-white border border-zinc-200 rounded-3xl p-8 shadow-sm">
+                <p class="text-base md:text-lg text-zinc-600 italic mb-6">"The SOC 2 readiness rating of Deltarq scan is incredibly precise. We resolved all failing controls in less than 3 hours before starting our audit."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-brandTeal text-sm">ML</div>
+                    <div>
+                        <h4 class="text-xs font-semibold text-brandDark">Marcus Lind</h4>
+                        <p class="text-[10px] text-zinc-500">CTO, HealthHub</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 4 -->
+            <div id="testimonial-4" class="testimonial-slide opacity-0 pointer-events-none transition-all duration-500 absolute inset-0 flex flex-col justify-between bg-white border border-zinc-200 rounded-3xl p-8 shadow-sm">
+                <p class="text-base md:text-lg text-zinc-600 italic mb-6">"Running local-first is the only way our security officer allowed codebase auditing. Zero configuration, simple npx command, perfect developer experience."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-brandTeal text-sm">TK</div>
+                    <div>
+                        <h4 class="text-xs font-semibold text-brandDark">Tariq Khan</h4>
+                        <p class="text-[10px] text-zinc-500">DevSecOps, Finova</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicator dots below slider -->
+        <div class="flex justify-center gap-2 mt-8">
+            <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-brandTeal transition-all cursor-pointer" onclick="resetTestimonialTimer(1)"></span>
+            <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-zinc-200 transition-all cursor-pointer" onclick="resetTestimonialTimer(2)"></span>
+            <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-zinc-200 transition-all cursor-pointer" onclick="resetTestimonialTimer(3)"></span>
+            <span id="dot-4" class="w-2.5 h-2.5 rounded-full bg-zinc-200 transition-all cursor-pointer" onclick="resetTestimonialTimer(4)"></span>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 px-6 bg-white border-b border-zinc-200">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-[10px] font-bold uppercase tracking-widest bg-zinc-200 text-zinc-600 px-3 py-1 rounded-full mb-4 inline-block">
+                    FAQ
+                </span>
+                <h2 class="text-3xl font-extrabold text-brandDark animate-fade-in">Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="space-y-8">
+                <div class="border-b border-zinc-100 pb-6">
+                    <h3 class="text-lg font-bold text-brandDark mb-2">What is an AI-native SIEM?</h3>
+                    <p class="text-sm text-zinc-500 leading-relaxed">
+                        An AI-native SIEM (Security Information and Event Management) is a next-generation security platform built from the ground up to integrate machine learning and automation into the core of its data pipeline. Unlike legacy systems that rely on static, rule-based detection, AI-driven SIEMs use behavioral analytics to identify threats in real-time across cloud-native environments.
+                    </p>
+                </div>
+                
+                <div class="border-b border-zinc-100 pb-6">
+                    <h3 class="text-lg font-bold text-brandDark mb-2">How does DELTARQ help startups achieve SOC 2 compliance automation?</h3>
+                    <p class="text-sm text-zinc-500 leading-relaxed">
+                        DELTARQ automates evidence collection and continuous controls monitoring directly within your cloud-native developer workflow, scanning for infrastructure configuration errors, security posture drifts, and access control gaps automatically.
+                    </p>
+                </div>
+                
+                <div class="border-b border-zinc-100 pb-6">
+                    <h3 class="text-lg font-bold text-brandDark mb-2">Is DELTARQ a local-first security platform?</h3>
+                    <p class="text-sm text-zinc-500 leading-relaxed">
+                        Yes. DELTARQ SCAN runs completely local via a developer-focused CLI tool, scanning configuration parameters and git logs on your device. Your sensitive code metadata and credentials never leave your workspace, ensuring complete privacy.
+                    </p>
+                </div>
+                
+                <div class="border-b border-zinc-100 pb-6">
+                    <h3 class="text-lg font-bold text-brandDark mb-2">How does DELTARQ reduce alert fatigue?</h3>
+                    <p class="text-sm text-zinc-500 leading-relaxed">
+                        DELTARQ uses an advanced contextual threat scoring and correlation engine to aggregate related security telemetry, filtering out noise and false alerts so lean teams can focus on genuine risk patterns.
+                    </p>
+                </div>
+
+                <div class="pb-6">
+                    <h3 class="text-lg font-bold text-brandDark mb-2">Does DELTARQ support custom playbooks (SOAR)?</h3>
+                    <p class="text-sm text-zinc-500 leading-relaxed">
+                        Yes. It unifies SIEM and SOAR (Security Orchestration, Automation, and Response) to not only detect threats but also trigger automated remediation rules to contain threats and secure infrastructure in real-time.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-200 bg-white py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-zinc-500">
+            <div class="flex items-center gap-3">
+                <img src="logo.png" alt="DELTARQ Logo" class="h-6 w-auto object-contain">
+                <span class="font-extrabold text-brandDark">DELTARQ</span>
+            </div>
+            <div>
+                Deltarq-scan is open-source under the <a href="https://github.com/deltarq/deltarq-scan/blob/main/LICENSE" target="_blank" class="text-zinc-600 hover:text-brandDark underline font-mono">MIT License</a>.
+            </div>
+            <div class="flex gap-4">
+                <a href="https://github.com/deltarq/deltarq-scan" class="hover:text-brandDark transition-colors">GitHub</a>
+                <a href="https://github.com/deltarq/deltarq-scan/issues" class="hover:text-brandDark transition-colors">Report Issue</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive script for steps and terminal switching -->
+    <script>
+        lucide.createIcons();
+
+        function setTerminalState(stateNumber) {
+            // Update step buttons classes
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`step-${i}-btn`);
+                const numBox = document.getElementById(`step-${i}-num`);
+                const title = document.getElementById(`step-${i}-title`);
+                const desc = document.getElementById(`step-${i}-desc`);
+
+                if (i === stateNumber) {
+                    btn.classList.add('bg-white', 'border-zinc-200', 'shadow-sm');
+                    btn.classList.remove('bg-transparent', 'border-transparent');
+                    numBox.className = "w-8 h-8 rounded-full bg-brandTeal/20 border border-brandTeal/40 flex items-center justify-center text-brandDark font-bold text-sm shrink-0 transition-colors";
+                    title.className = "text-brandDark text-lg font-bold mb-1 transition-colors";
+                    desc.className = "text-zinc-600 text-sm transition-colors";
+                } else {
+                    btn.classList.remove('bg-white', 'border-zinc-200', 'shadow-sm');
+                    btn.classList.add('bg-transparent', 'border-transparent');
+                    numBox.className = "w-8 h-8 rounded-full bg-zinc-200 border border-zinc-300 flex items-center justify-center text-zinc-500 font-bold text-sm shrink-0 transition-colors";
+                    title.className = "text-zinc-600 text-lg font-bold mb-1 transition-colors";
+                    desc.className = "text-zinc-500 text-sm transition-colors";
+                }
+            }
+
+            // Update terminal screen views smoothly
+            for (let i = 1; i <= 3; i++) {
+                const termScreen = document.getElementById(`term-state-${i}`);
+                if (i === stateNumber) {
+                    termScreen.classList.add('active');
+                } else {
+                    termScreen.classList.remove('active');
+                }
+            }
+        }
+
+        // Testimonial Slider logic
+        let currentTestimonialIndex = 1;
+        const totalTestimonials = 4;
+        let testimonialInterval;
+
+        function showTestimonial(index) {
+            currentTestimonialIndex = index;
+            for (let i = 1; i <= totalTestimonials; i++) {
+                const slide = document.getElementById(`testimonial-${i}`);
+                const dot = document.getElementById(`dot-${i}`);
+                if (i === index) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100');
+                    dot.classList.add('bg-brandTeal');
+                    dot.classList.remove('bg-zinc-200');
+                } else {
+                    slide.classList.add('opacity-0', 'pointer-events-none');
+                    slide.classList.remove('opacity-100');
+                    dot.classList.remove('bg-brandTeal');
+                    dot.classList.add('bg-zinc-200');
+                }
+            }
+        }
+
+        function startTestimonialCycle() {
+            testimonialInterval = setInterval(() => {
+                let nextIndex = currentTestimonialIndex + 1;
+                if (nextIndex > totalTestimonials) {
+                    nextIndex = 1;
+                }
+                showTestimonial(nextIndex);
+            }, 4000);
+        }
+
+        function resetTestimonialTimer(index) {
+            clearInterval(testimonialInterval);
+            showTestimonial(index);
+            startTestimonialCycle();
+        }
+
+        // Start cycle
+        startTestimonialCycle();
+    </script>
+
+    <!-- JSON-LD Structured Data Schema Markup (Organization, Founder, CLI Tool, Product) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://deltarq-scan.vercel.app/#organization",
+          "name": "DELTARQ",
+          "url": "https://deltarq-scan.vercel.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://deltarq-scan.vercel.app/logo.png"
+          },
+          "founder": {
+            "@type": "Person",
+            "name": "Muhammad Sohaib"
+          },
+          "sameAs": [
+            "https://github.com/deltarq/deltarq-scan",
+            "https://linkedin.com/company/deltarq",
+            "https://twitter.com/deltarq"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://deltarq-scan.vercel.app/#founder",
+          "name": "Muhammad Sohaib",
+          "jobTitle": "Founder & CEO",
+          "worksFor": {
+            "@id": "https://deltarq-scan.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://deltarq-scan.vercel.app/#software",
+          "name": "DELTARQ Scan CLI",
+          "operatingSystem": "Windows, Linux, macOS",
+          "applicationCategory": "SecurityApplication",
+          "downloadUrl": "https://www.npmjs.com/package/deltarq-scan",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@id": "https://deltarq-scan.vercel.app/#organization"
+          }
+        },
+        {
+          "@type": "Product",
+          "@id": "https://deltarq-scan.vercel.app/#product",
+          "name": "DELTARQ Security Platform",
+          "description": "AI-powered security and compliance platform for SaaS startups. Helps pass enterprise security reviews without a security team.",
+          "brand": {
+            "@id": "https://deltarq-scan.vercel.app/#organization"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      ]
+    }
+    </script>
+</body>
+</html>

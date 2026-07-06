@@ -1,0 +1,6 @@
+# DELTARQ SCAN
+
+> Local-first CLI security audit tool for startups — scan your infrastructure for SOC 2 readiness gaps.
+
+## Briefs
+- [Developer Brief](https://deltarq-scan.vercel.app/llms.md)
