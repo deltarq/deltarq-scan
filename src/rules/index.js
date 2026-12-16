@@ -37,7 +37,7 @@ export function getAllRules() {
  * Get a rule by its ID
  */
 export function getRule(id) {
-  return RULES[id] || null;
+  return Object.hasOwn(RULES, id) ? RULES[id] : null;
 }
 
 /**

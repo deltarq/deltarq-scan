@@ -7,8 +7,8 @@ import readline from 'readline';
 import chalk from 'chalk';
 import { validateNoSecrets } from '../engine/anonymizer.js';
 
-const DELTARQ_API_URL = process.env.DELTARQ_API_URL || 'https://deltarq-scan.vercel.app/v1/scans';
-const DELTARQ_DASHBOARD_URL = process.env.DELTARQ_DASHBOARD_URL || 'https://deltarq-scan.vercel.app';
+const DELTARQ_API_URL = process.env.DELTARQ_API_URL || 'https://scanner.deltarq.com/v1/scans';
+const DELTARQ_DASHBOARD_URL = process.env.DELTARQ_DASHBOARD_URL || 'https://scanner.deltarq.com';
 
 /**
  * Prompt the user for consent and upload anonymous scan results
@@ -17,13 +17,13 @@ const DELTARQ_DASHBOARD_URL = process.env.DELTARQ_DASHBOARD_URL || 'https://delt
  * @returns {Promise<{ uploaded: boolean, reportUrl?: string }>}
  */
 export async function uploadWithConsent(anonymousPayload, options = {}) {
-  if (options.noUpload) {
+  if (options.noUpload || !process.stdin.isTTY || !process.stdout.isTTY) {
     return { uploaded: false };
   }
 
   console.log();
-  console.log(chalk.hex('#6C5CE7').bold('  Would you like to see your full report on the DELTARQ dashboard?'));
-  console.log(chalk.dim('  (No sensitive data is uploaded — only boolean pass/fail metadata)'));
+  console.log(chalk.hex('#6C5CE7').bold('  Share local scan metadata on the DELTARQ dashboard?'));
+  console.log(chalk.dim('  Anyone with the report link can view the metadata. Use --output for the full local report.'));
   console.log();
 
   // Show preview of what will be uploaded
@@ -33,7 +33,7 @@ export async function uploadWithConsent(anonymousPayload, options = {}) {
     console.log();
   }
 
-  const consent = await askYesNo('  [Y/n]: ');
+  const consent = await askYesNo('  [y/N]: ');
 
   if (!consent) {
     console.log();
@@ -55,8 +55,12 @@ export async function uploadWithConsent(anonymousPayload, options = {}) {
   process.stdout.write(chalk.dim('  Uploading anonymous scan metadata...  '));
 
   try {
-    const response = await fetch(DELTARQ_API_URL, {
+    const endpoint = safeUrl(DELTARQ_API_URL);
+    const dashboard = safeUrl(DELTARQ_DASHBOARD_URL);
+    const response = await fetch(endpoint, {
       method: 'POST',
+      signal: AbortSignal.timeout(10000),
+      redirect: 'error',
       headers: {
         'Content-Type': 'application/json',
         'User-Agent': `deltarq-scan/${anonymousPayload.scanner_version}`,
@@ -71,8 +75,7 @@ export async function uploadWithConsent(anonymousPayload, options = {}) {
       return { uploaded: false };
     }
 
-    const result = await response.json();
-    const reportUrl = result.report_url || `${DELTARQ_DASHBOARD_URL}/report/${anonymousPayload.scan_id}`;
+    const reportUrl = new URL(`/report/${anonymousPayload.scan_id}`, dashboard).href;
 
     console.log(chalk.green('✓ Done'));
     console.log();
@@ -88,7 +91,6 @@ export async function uploadWithConsent(anonymousPayload, options = {}) {
   } catch (err) {
     // Network error — API might be down or no internet
     console.log(chalk.yellow('⚠ Upload failed'));
-    console.log(chalk.dim(`  ${err.message}`));
     console.log(chalk.dim('  Your scan results are still available locally.'));
     console.log();
 
@@ -99,6 +101,15 @@ export async function uploadWithConsent(anonymousPayload, options = {}) {
 
     return { uploaded: false };
   }
+}
+
+function safeUrl(value) {
+  const url = new URL(value);
+  if (url.username || url.password ||
+    (url.protocol !== 'https:' && !(url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)))) {
+    throw new Error('Invalid dashboard URL');
+  }
+  return url;
 }
 
 /**
@@ -112,11 +123,12 @@ function askYesNo(prompt) {
       input: process.stdin,
       output: process.stdout,
     });
+    rl.once('close', () => resolve(false));
 
     rl.question(prompt, (answer) => {
-      rl.close();
       const normalized = answer.trim().toLowerCase();
-      resolve(normalized === '' || normalized === 'y' || normalized === 'yes');
+      resolve(normalized === 'y' || normalized === 'yes');
+      rl.close();
     });
   });
 }

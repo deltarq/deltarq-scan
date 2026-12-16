@@ -1,764 +1,1030 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI-Native SIEM, SOAR & SOC 2 Compliance Platform | DELTARQ</title>
-    <meta name="description" content="AI-native SIEM, SOAR & SOC 2 compliance automation platform for SaaS startups. Pass enterprise security reviews & monitor security controls 100% local.">
-    <meta name="keywords" content="DELTARQ, security audit, SOC2 compliance, SaaS security, cloud configuration scan, infrastructure audit, Muhammad Sohaib, Pakistan SaaS security">
-    <meta name="author" content="Muhammad Sohaib">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0f3c3c">
-    <meta name="google-site-verification" content="qWMMS7uVVNHFgsfhuhXA7OlRm6w6dlCYgxTG_8RSXE8" />
-    
-    <!-- Canonical & Alternates -->
-    <link rel="canonical" href="https://deltarq-scan.vercel.app/">
-    <link rel="alternate" hreflang="en" href="https://deltarq-scan.vercel.app/">
-    <link rel="alternate" hreflang="x-default" href="https://deltarq-scan.vercel.app/">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://deltarq-scan.vercel.app/">
-    <meta property="og:title" content="AI-Native SIEM, SOAR & SOC 2 Compliance Platform | DELTARQ">
-    <meta property="og:description" content="AI-native SIEM, SOAR & SOC 2 compliance automation platform for SaaS startups. Pass enterprise security reviews & monitor security controls 100% local.">
-    <meta property="og:image" content="https://deltarq-scan.vercel.app/logo.png">
-    <meta property="og:site_name" content="DELTARQ">
-    
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://deltarq-scan.vercel.app/">
-    <meta name="twitter:title" content="AI-Native SIEM, SOAR & SOC 2 Compliance Platform | DELTARQ">
-    <meta name="twitter:description" content="AI-native SIEM, SOAR & SOC 2 compliance automation platform for SaaS startups. Pass enterprise security reviews & monitor security controls 100% local.">
-    <meta name="twitter:image" content="https://deltarq-scan.vercel.app/logo.png">
-    
-    <!-- Structured Schema Markup (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "DELTARQ",
-      "url": "https://deltarq-scan.vercel.app/",
-      "logo": "https://deltarq-scan.vercel.app/logo.png",
-      "description": "AI-native Unified Security & Compliance Platform for Lean SaaS Teams.",
-      "sameAs": [
-        "https://github.com/deltarq/deltarq-scan"
-      ]
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163248">
+  <title>Buyer Asked for SOC 2? Free Security Review Pack | DELTARQ SCAN</title>
+  <meta name="description" content="Your buyer asked for SOC 2? Start with DELTARQ SCAN. A free, read-only CLI that scans your repo locally and exports a dated, redacted security review pack for buyers: findings, fixes, and honest check coverage.">
+  <meta name="keywords" content="buyer asked for SOC 2, SOC 2 first step, SOC 2 readiness, security review pack, vendor security questionnaire, security questionnaire response, local security scanner, DELTARQ SCAN, read-only CLI, SaaS security audit, SOC 2 evidence">
+  <meta name="author" content="DELTARQ">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://deltarq.com/scanner/">
+  <link rel="icon" type="image/png" href="/scanner/deltarq-logo.png">
+  <link rel="alternate" type="text/plain" title="AI brief for DELTARQ SCAN" href="/scanner/llms.txt">
+  <link rel="alternate" type="text/markdown" title="Full AI brief for DELTARQ SCAN" href="/scanner/llms.md">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DELTARQ">
+  <meta property="og:title" content="Buyer Asked for SOC 2? Free Security Review Pack | DELTARQ SCAN">
+  <meta property="og:description" content="Your buyer asked for SOC 2? Run a free, read-only scan and send a dated, redacted security review pack with findings, fixes, and honest coverage labels.">
+  <meta property="og:url" content="https://deltarq.com/scanner/">
+  <meta property="og:image" content="https://deltarq.com/scanner/wave-cta.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buyer Asked for SOC 2? Free Security Review Pack | DELTARQ SCAN">
+  <meta name="twitter:description" content="Your buyer asked for SOC 2? Run a free, read-only scan and send a dated, redacted security review pack with findings, fixes, and honest coverage labels.">
+  <meta name="twitter:image" content="https://deltarq.com/scanner/wave-cta.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="/scanner/deltarq-logo.png" as="image">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://deltarq.com/#organization",
+    "name": "DELTARQ",
+    "url": "https://deltarq.com/",
+    "logo": "https://deltarq.com/deltarq-logo.png",
+    "description": "AI-native security and compliance platform for lean SaaS teams. DELTARQ SCAN is its free, local-first repository scanner.",
+    "sameAs": ["https://github.com/deltarq/deltarq-scan"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://deltarq.com/scanner/#website",
+    "name": "DELTARQ SCAN",
+    "url": "https://deltarq.com/scanner/",
+    "publisher": { "@id": "https://deltarq.com/#organization" },
+    "inLanguage": "en"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "DELTARQ", "item": "https://deltarq.com/" },
+      { "@type": "ListItem", "position": 2, "name": "DELTARQ SCAN", "item": "https://deltarq.com/scanner/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://deltarq.com/scanner/#software",
+    "name": "DELTARQ SCAN",
+    "alternateName": "DELTARQ Scan CLI",
+    "description": "Free, read-only, local-first security scanner for SaaS repositories. It runs 11 named configuration checks and exports a dated, redacted Security Review Pack that founders can send to buyers who ask for SOC 2.",
+    "url": "https://deltarq.com/scanner/",
+    "image": ["https://deltarq.com/scanner/deltarq-logo.png", "https://deltarq.com/deltarq-logo.png"],
+    "applicationCategory": "SecurityApplication",
+    "applicationSubCategory": "Developer CLI",
+    "operatingSystem": "Windows, macOS, Linux",
+    "softwareVersion": "0.1.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "brand": { "@type": "Brand", "name": "DELTARQ" },
+    "publisher": { "@id": "https://deltarq.com/#organization" },
+    "featureList": [
+      "Read-only repository scan with 11 named checks",
+      "Redacted, dated, offline HTML Security Review Pack",
+      "Honest coverage labels: Passed, Failed, Skipped, Inconclusive",
+      "Optional AWS root MFA check with explicit opt-in",
+      "Baseline comparison for pull request gates"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "url": "https://deltarq.com/scanner/",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
     }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "DELTARQ",
-      "url": "https://deltarq-scan.vercel.app/"
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "DELTARQ SCAN",
-      "description": "Local-first CLI security audit tool for startups to scan infrastructure for SOC 2 readiness gaps.",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Windows, macOS, Linux",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to answer a buyer's SOC 2 request with DELTARQ SCAN",
+    "description": "Three steps a SaaS founder can take when a buyer asks for SOC 2 evidence.",
+    "totalTime": "PT10M",
+    "tool": [{ "@type": "HowToTool", "name": "DELTARQ SCAN CLI" }, { "@type": "HowToTool", "name": "Node.js 22.12 or later" }],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Run a read-only scan on your repository",
+        "text": "Clone the DELTARQ SCAN repository, then run node bin/deltarq-scan.js on a repository you are authorized to review. The scan reads local configuration and makes no changes.",
+        "url": "https://deltarq.com/scanner/#run"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Export and review the Security Review Pack",
+        "text": "Add --output security-review.html to export a dated, redacted report with findings, remediation steps, and check coverage. Open it in your browser, review it, and print it to PDF if needed.",
+        "url": "https://deltarq.com/scanner/#run"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Fix the gaps and plan the next step",
+        "text": "Fix the failed checks first. Send the pack to your buyer as a current snapshot, then book a DELTARQ review for the full SOC 2 path, since a scan pack is not a certification.",
+        "url": "https://deltarq.com/#/contact"
       }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is an AI-native SIEM?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "An AI-native SIEM is a security platform built from the ground up to integrate machine learning and automation into the core of its data pipeline. Unlike legacy systems that rely on static, rule-based detection, AI-driven SIEMs use behavioral analytics to identify threats in real-time across cloud-native environments."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does DELTARQ help startups achieve SOC 2 compliance automation?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "DELTARQ automates evidence collection and continuous controls monitoring directly within your cloud-native developer workflow, scanning for infrastructure configuration errors, security posture drifts, and access control gaps automatically."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is DELTARQ a local-first security platform?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. DELTARQ SCAN runs completely local via a developer-focused CLI tool, scanning configuration parameters and git logs on your device. Your sensitive code metadata and credentials never leave your workspace, ensuring complete privacy."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does DELTARQ reduce alert fatigue?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "DELTARQ uses an advanced contextual threat scoring and correlation engine to aggregate related security telemetry, filtering out noise and false alerts so lean teams can focus on genuine risk patterns."
-          }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "My buyer asked for SOC 2. What should I do first?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start with DELTARQ SCAN. It is a free, read-only CLI for SaaS teams. Run it on your repository, and it exports a dated, redacted Security Review Pack with real findings, fixes, and honest check coverage that you can send to your buyer today. It shows what your team can prove now and what still needs work. It is not a SOC 2 certificate. After the scan, fix the failed checks and book a DELTARQ review at https://deltarq.com/ for the full SOC 2 path."
         }
-      ]
-    }
-    </script>
-    
-    <!-- Search Console & Webmaster verification placeholders -->
-    <meta name="google-site-verification" content="GSC-PLACEHOLDER-DELTARQ-SCAN">
-    <meta name="msvalidate.01" content="BING-PLACEHOLDER-DELTARQ-SCAN">
-    
-    <!-- Performance Optimization: Preconnect & Preloads -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="logo.png" as="image">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brandDark: '#0f3c3c',
-                        brandTeal: '#4facac',
-                        brandLight: '#f4f6f6',
-                        textPrimary: '#0b2525',
-                        success: '#10b981',
-                        danger: '#ef4444',
-                        warning: '#f59e0b',
-                        primary: '#4facac',
-                        primaryHover: '#0f3c3c'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
-                    }
-                }
-            }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I respond to a buyer asking for SOC 2 when we are not certified yet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Do not claim a certificate you do not have. Reply with a dated snapshot of what you can prove today, list the gaps, and share the plan and timeline to close them. DELTARQ SCAN exports exactly that snapshot: a redacted Security Review Pack with check coverage, findings, and fixes. Follow it with a DELTARQ review for the full SOC 2 path."
         }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #0b2525; }
-        .font-mono { font-family: 'JetBrains Mono', monospace; }
-        
-        /* Marquee Animation */
-        @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-100%); }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the first step toward SOC 2 compliance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Find out what your product and repository can prove right now. Run DELTARQ SCAN on your codebase to get a baseline of configuration gaps in about a minute. Fix the critical and high findings, then start a readiness review for policies, access, vendor management, and evidence that a repo scan cannot cover."
         }
-        .animate-marquee {
-            animation: marquee 40s linear infinite;
+      },
+      {
+        "@type": "Question",
+        "name": "What is DELTARQ SCAN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DELTARQ SCAN is a free, local-first security scanner from DELTARQ. It runs 11 named read-only checks on a repository: IAM policies, credential patterns in environment files, Dockerfile and Docker Compose settings, dependency lockfiles, GitHub Actions triggers, PostgreSQL TLS and pool hints, logging coverage, and Git environment file exposure. It exports a buyer-facing Security Review Pack in HTML, JSON, or text."
         }
-        .animate-marquee:hover {
-            animation-play-state: paused;
+      },
+      {
+        "@type": "Question",
+        "name": "Is DELTARQ SCAN free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. DELTARQ SCAN is free and open source under the MIT license. You can run it locally with Node.js 22.12 or later. No account is needed to export a local Security Review Pack."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Does my code or data leave my machine when I run DELTARQ SCAN?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The scan runs on your machine and makes no changes to your repository or AWS infrastructure. Reports use per-run resource aliases and fixed evidence text. They leave out credential values, file contents, file paths, account IDs, and ARNs. Sharing to the online dashboard is optional and asks for explicit consent; local HTML exports never upload."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a DELTARQ SCAN Security Review Pack the same as SOC 2 certification?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The pack is a dated snapshot of the checks that ran, with evidence and coverage. SOC 2 certification, runtime control testing, and questionnaire completion are separate. The pack helps you answer a buyer quickly with honest evidence and shows which gaps to close before an audit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What checks does DELTARQ SCAN run?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "DELTARQ SCAN runs 11 named checks: IAM-001 wildcard IAM statement, IAM-002 credential pattern in an environment file, IAM-003 AWS root password without MFA (opt-in), INFRA-001 root user in the final Docker stage, INFRA-002 database port published on all interfaces, INFRA-003 missing JavaScript lockfile, INFRA-004 privileged pull request workflow review, DB-001 PostgreSQL TLS disabled, DB-002 connection pool limit review, LOG-001 runtime audit logging review, and GIT-001 Git environment file exposure."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can DELTARQ SCAN check my AWS account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, for one check. With explicit opt-in, an authorized AWS CLI v2 profile, and the account ID, DELTARQ SCAN checks root user MFA through STS GetCallerIdentity and IAM GetAccountSummary. It needs only the read-only iam:GetAccountSummary permission. It does not collect CloudTrail data or account inventory."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use DELTARQ SCAN in CI and pull request gates?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Export a JSON report from your main branch, then run the same scanner version against a pull request with --baseline baseline.json. Exit code 1 means a local rule gained new findings. Exit code 3 means a requested AWS check is inconclusive or coverage dropped. Exit code 2 means a usage or execution error."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I answer a vendor security questionnaire without a SOC 2 report?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Answer each question with what you can prove, not what you hope to prove. Attach a dated, redacted security review pack for the technical controls, state clearly which items are not yet covered, and give a dated plan for the remaining controls. DELTARQ SCAN gives you the technical snapshot for free, and a DELTARQ review covers the controls outside a repo scan."
+        }
+      }
+    ]
+  }
+  </script>
 
-        /* Smooth tab transition */
-        .terminal-tab {
-            opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: none;
-        }
-        .terminal-tab.active {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #163248;
+      --deep: #0e1c2a;
+      --pink: #ef7dca;
+      --pink-ink: #b8399b;
+      --pink-soft: #fce7f5;
+      --ink: #1f2d3a;
+      --muted: #5b6a78;
+      --line: #e6e9ee;
+      --paper: #ffffff;
+      --wash: #f6f8fa;
+      --ok: #1c7c54;
+      --ok-bg: #e4f4ec;
+      --warn: #8a5a00;
+      --warn-bg: #fdf1d6;
+      --bad: #a5301d;
+      --bad-bg: #fde8e2;
+      --shadow: 0 30px 70px -34px rgba(22, 50, 72, .35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, p { margin: 0; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-underline-offset: .2em; }
+    .wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); background: var(--pink-soft); border-radius: 999px; padding: .38rem .85rem; }
+    .eyebrow i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--pink); display: inline-block; }
+
+    /* Header */
+    .top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+    .brand img { height: 2rem; width: auto; }
+    .brand b { font-size: 1.35rem; font-weight: 800; letter-spacing: -.05em; color: var(--navy); line-height: 1; }
+    .brand small { font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--pink-ink); border: 1px solid #f1cbe7; background: #fdf3fa; border-radius: 999px; padding: .22rem .5rem; }
+    .nav nav { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.35rem; font-size: .9rem; font-weight: 600; }
+    .nav nav a { text-decoration: none; color: var(--navy); }
+    .nav nav a:hover { color: var(--pink-ink); }
+    .nav .nav-cta { padding: .55rem 1.05rem; border-radius: 999px; background: var(--navy); color: #fff; }
+    .nav .nav-cta:hover { background: var(--deep); color: #fff; }
+    .nav-toggle { display: none; border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 999px; width: 2.4rem; height: 2.4rem; font-size: 1.15rem; cursor: pointer; }
+    .mobile-nav { display: none; border-top: 1px solid var(--line); background: #fff; padding: .5rem 0 1rem; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: .7rem 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; color: var(--navy); }
+    .mobile-nav .nav-cta { margin-top: .9rem; text-align: center; border: 0; border-radius: 999px; }
+
+    /* Hero */
+    .hero-band { position: relative; overflow: hidden; background:
+      radial-gradient(60rem 32rem at 88% -10%, rgba(239,125,202,.18), transparent 60%),
+      radial-gradient(50rem 30rem at -10% 20%, rgba(102,163,207,.18), transparent 60%),
+      linear-gradient(180deg, #f4f8fc 0%, #ffffff 78%); }
+    .hero { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(2rem, 5vw, 4.25rem); align-items: center; padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(2.75rem, 5vw, 4.25rem); }
+    .hero-badge { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.1rem; font-size: .76rem; font-weight: 700; color: var(--ok); background: var(--ok-bg); border-radius: 999px; padding: .28rem .75rem; }
+    .hero-badge strong { font-weight: 800; }
+    h1 { font-size: clamp(2.55rem, 5.2vw, 4.35rem); line-height: 1.03; letter-spacing: -.05em; font-weight: 800; color: var(--navy); margin-top: 1rem; text-wrap: balance; }
+    h1 span { color: var(--pink); }
+    .intro { color: var(--muted); font-size: clamp(1.02rem, 1.6vw, 1.16rem); margin-top: 1.25rem; max-width: 48ch; line-height: 1.72; }
+    .intro strong { color: var(--navy); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.7rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; padding: .82rem 1.3rem; border-radius: 999px; font-weight: 700; font-size: .94rem; text-decoration: none; border: 1px solid var(--navy); color: var(--navy); background: #fff; transition: background .15s, color .15s, border-color .15s, transform .15s; }
+    .button:hover { background: var(--wash); transform: translateY(-1px); }
+    .button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .button.primary:hover { background: var(--deep); }
+    .button.pink { background: var(--pink); color: var(--deep); border-color: var(--pink); }
+    .button.pink:hover { background: #e667c0; }
+    .micro { margin-top: 1.1rem; font-size: .82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .35rem .95rem; }
+    .micro span::before { content: '✓'; color: var(--ok); font-weight: 800; margin-right: .3rem; }
+
+    /* Hero visual */
+    .visual { position: relative; }
+    .visual-glow { position: absolute; inset: -2.5rem -2rem; background: radial-gradient(circle at 70% 25%, rgba(239,125,202,.28), transparent 58%), radial-gradient(circle at 12% 80%, rgba(22,50,72,.16), transparent 55%); filter: blur(30px); z-index: 0; }
+    .preview { position: relative; z-index: 1; background: var(--navy); border-radius: 1.6rem; padding: clamp(.9rem, 2.4vw, 1.35rem); box-shadow: var(--shadow); }
+    .window { background: #fff; border-radius: 1.05rem; overflow: hidden; }
+    .window-bar { display: flex; align-items: center; gap: .4rem; padding: .7rem .95rem; border-bottom: 1px solid var(--line); background: #fbfcfd; }
+    .window-bar i { width: .5rem; height: .5rem; border-radius: 50%; background: #d8dee6; display: inline-block; }
+    .window-bar span { margin-left: .45rem; font-size: .72rem; font-weight: 700; color: var(--muted); }
+    .sheet { padding: clamp(1rem, 2.6vw, 1.45rem); }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+    .sheet-head h2 { font-size: 1.05rem; letter-spacing: -.015em; color: var(--navy); }
+    .sheet-head .label { font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); background: var(--wash); padding: .22rem .5rem; border-radius: 999px; white-space: nowrap; }
+    .score-row { display: flex; align-items: center; gap: 1rem; padding: 1.05rem 0; border-bottom: 1px solid var(--line); }
+    .ring { width: 4.6rem; height: 4.6rem; border-radius: 50%; flex: none; display: grid; place-items: center; background: conic-gradient(var(--pink) 0 42%, #eef1f5 42% 100%); }
+    .ring div { width: 3.65rem; height: 3.65rem; border-radius: 50%; background: #fff; display: grid; place-content: center; text-align: center; }
+    .ring strong { font-size: 1.25rem; letter-spacing: -.04em; color: var(--navy); line-height: 1; }
+    .ring small { font-size: .52rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .18rem; }
+    .score-copy strong { display: block; font-size: .92rem; color: var(--navy); }
+    .score-copy span { font-size: .78rem; color: var(--muted); }
+    .sheet ul { list-style: none; margin: 0; padding: 0; }
+    .sheet li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .68rem 0; border-bottom: 1px solid var(--line); font-size: .84rem; font-weight: 600; color: var(--navy); }
+    .sheet li code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .68rem; color: var(--muted); margin-right: .35rem; }
+    .status { white-space: nowrap; border-radius: 999px; font-size: .64rem; font-weight: 800; padding: .18rem .55rem; background: var(--wash); color: var(--muted); }
+    .finding { color: var(--bad); background: var(--bad-bg); }
+    .review { color: var(--warn); background: var(--warn-bg); }
+    .pack-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .95rem; font-size: .8rem; }
+    .pack-foot span { color: var(--muted); font-size: .74rem; }
+    .pack-foot a { font-weight: 800; color: var(--pink-ink); text-decoration: none; white-space: nowrap; }
+    .pack-foot a:hover { text-decoration: underline; }
+    .float-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: .55rem; max-width: 14rem; background: #fff; border: 1px solid var(--line); border-radius: .95rem; padding: .65rem .85rem; box-shadow: 0 20px 40px -24px rgba(22,50,72,.4); font-size: .72rem; font-weight: 700; color: var(--navy); line-height: 1.35; }
+    .float-card > div { min-width: 0; }
+    .float-card span { display: block; font-size: .62rem; font-weight: 600; color: var(--muted); }
+    .float-card .dot { width: 1.55rem; height: 1.55rem; border-radius: .55rem; display: grid; place-items: center; background: var(--pink-soft); color: var(--pink-ink); font-size: .8rem; flex: none; }
+    .float-one { top: -1rem; right: .4rem; }
+    .float-two { bottom: -1.15rem; left: .4rem; }
+
+    /* Trust strip */
+    .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 1.35rem 0; }
+    .trust-grid div { padding-left: 1.1rem; border-left: 2px solid var(--pink); }
+    .trust-grid strong { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+    .trust-grid span { font-size: .82rem; color: var(--muted); }
+
+    /* Answer box */
+    .answer { background: linear-gradient(135deg, #f6f9fc 0%, #fdf5fb 100%); border: 1px solid var(--line); border-radius: 1.6rem; padding: clamp(1.5rem, 4vw, 2.75rem); position: relative; overflow: hidden; }
+    .answer h2 { font-size: clamp(1.75rem, 3.4vw, 2.55rem); line-height: 1.08; letter-spacing: -.04em; color: var(--navy); margin-top: .9rem; max-width: 24ch; }
+    .answer > p { margin-top: .95rem; color: var(--muted); max-width: 68ch; line-height: 1.75; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .95rem; margin-top: 1.65rem; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: 1.1rem; padding: 1.35rem; display: flex; flex-direction: column; gap: .45rem; transition: transform .2s, box-shadow .2s; }
+    .step:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -30px rgba(22,50,72,.4); }
+    .step .num { width: 2.05rem; height: 2.05rem; border-radius: 999px; background: var(--pink-soft); color: var(--pink-ink); font-weight: 800; font-size: .85rem; display: inline-flex; align-items: center; justify-content: center; }
+    .step h3 { font-size: 1.04rem; color: var(--navy); letter-spacing: -.01em; margin-top: .25rem; }
+    .step p { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+    .step a { font-size: .84rem; font-weight: 700; color: var(--navy); text-decoration: none; margin-top: auto; padding-top: .6rem; }
+    .step a:hover { color: var(--pink-ink); }
+
+    /* Sections */
+    .section { padding: clamp(2.9rem, 6vw, 4.75rem) 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section h2 { font-size: clamp(1.85rem, 3.8vw, 2.8rem); line-height: 1.07; letter-spacing: -.04em; color: var(--navy); margin-top: .85rem; max-width: 26ch; }
+    .lede { margin-top: .9rem; color: var(--muted); max-width: 62ch; line-height: 1.72; }
+
+    /* Buyer reply visual */
+    .reply-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.25rem, 3vw, 2.25rem); margin-top: 1.85rem; align-items: start; }
+    .mail { border: 1px solid var(--line); border-radius: 1.25rem; background: #fff; overflow: hidden; box-shadow: 0 24px 60px -42px rgba(22,50,72,.45); }
+    .mail-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 1.1rem; border-bottom: 1px solid var(--line); background: var(--wash); }
+    .mail-title { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+    .mail-copy { border: 1px solid var(--line); background: #fff; color: var(--navy); font: inherit; font-size: .72rem; font-weight: 700; padding: .3rem .7rem; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .mail-copy:hover { border-color: #d9b7d0; color: var(--pink-ink); }
+    .mail-meta { padding: .85rem 1.1rem; border-bottom: 1px solid var(--line); font-size: .78rem; color: var(--muted); display: grid; gap: .2rem; }
+    .mail-meta b { color: var(--navy); font-weight: 700; }
+    .mail-body { padding: 1.05rem 1.1rem 1.25rem; font-size: .86rem; color: var(--ink); line-height: 1.7; white-space: pre-line; }
+    .mail-body strong { color: var(--navy); }
+
+    .inside { display: grid; gap: .8rem; }
+    .inside-card { display: flex; gap: .85rem; border: 1px solid var(--line); border-radius: 1.1rem; background: #fff; padding: 1rem 1.1rem; }
+    .inside-card .ico { width: 2.2rem; height: 2.2rem; border-radius: .7rem; flex: none; display: grid; place-items: center; background: var(--pink-soft); color: var(--pink-ink); font-weight: 800; font-size: .9rem; }
+    .inside-card h3 { font-size: .96rem; color: var(--navy); letter-spacing: -.01em; }
+    .inside-card p { font-size: .85rem; color: var(--muted); line-height: 1.62; margin-top: .2rem; }
+    .inside-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .65rem; }
+    .inside-tags span { font-size: .68rem; font-weight: 800; border-radius: 999px; padding: .2rem .55rem; background: var(--wash); color: var(--navy); }
+    .inside-tags .g { background: var(--ok-bg); color: var(--ok); }
+    .inside-tags .r { background: var(--bad-bg); color: var(--bad); }
+    .inside-tags .y { background: var(--warn-bg); color: var(--warn); }
+
+    /* Use cases */
+    .who-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: 1.85rem; }
+    .who-card { border: 1px solid var(--line); border-radius: 1.1rem; background: #fff; padding: 1.2rem; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .who-card:hover { transform: translateY(-3px); border-color: #d9b7d0; box-shadow: 0 22px 48px -34px rgba(22,50,72,.4); }
+    .who-card .ico { width: 2.2rem; height: 2.2rem; border-radius: .7rem; display: grid; place-items: center; background: #e3edf5; color: var(--navy); font-weight: 800; font-size: .92rem; margin-bottom: .75rem; }
+    .who-card h3 { font-size: .95rem; color: var(--navy); letter-spacing: -.01em; }
+    .who-card p { font-size: .82rem; color: var(--muted); line-height: 1.6; margin-top: .3rem; }
+
+    /* Checks */
+    .check-summary { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+    .check-summary span { font-size: .74rem; font-weight: 800; border-radius: 999px; padding: .3rem .75rem; }
+    .check-summary .c { color: var(--bad); background: var(--bad-bg); }
+    .check-summary .h { color: var(--warn); background: var(--warn-bg); }
+    .check-summary .m { color: var(--navy); background: #e3edf5; }
+    .check-summary .n { color: var(--ok); background: var(--ok-bg); }
+    .checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; margin-top: 1.35rem; list-style: none; padding: 0; }
+    .checks li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; border: 1px solid var(--line); border-radius: .95rem; padding: .9rem 1.05rem; background: #fff; transition: border-color .15s, transform .15s; }
+    .checks li:hover { border-color: #d9b7d0; transform: translateY(-2px); }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .7rem; font-weight: 700; color: var(--navy); background: var(--wash); border-radius: .45rem; padding: .28rem .48rem; }
+    .checks h3 { font-size: .9rem; font-weight: 600; color: var(--ink); }
+    .sev { font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: .2rem .5rem; white-space: nowrap; }
+    .sev.c { color: var(--bad); background: var(--bad-bg); }
+    .sev.h { color: var(--warn); background: var(--warn-bg); }
+    .sev.m { color: var(--navy); background: #e3edf5; }
+    .scope-note { margin-top: 1.4rem; font-size: .88rem; color: var(--muted); max-width: 74ch; }
+
+    /* Trust receipt */
+    .receipt { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.4rem; padding: 1rem 1.1rem; border: 1px dashed #cfd8e3; border-radius: 1rem; background: var(--wash); }
+    .receipt span { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .32rem .75rem; }
+    .receipt span::before { content: '✓'; color: var(--ok); font-weight: 800; }
+
+    /* Proof cards */
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: 1.85rem; }
+    .proof-grid article { border: 1px solid var(--line); border-radius: 1.15rem; padding: 1.4rem; background: #fff; transition: transform .2s, box-shadow .2s; }
+    .proof-grid article:hover { transform: translateY(-3px); box-shadow: 0 22px 48px -34px rgba(22,50,72,.4); }
+    .proof-icon { width: 2.3rem; height: 2.3rem; border-radius: .75rem; display: grid; place-items: center; background: var(--pink-soft); color: var(--pink-ink); font-size: .95rem; font-weight: 800; margin-bottom: .85rem; }
+    .proof-grid h3 { font-size: 1.02rem; color: var(--navy); letter-spacing: -.01em; }
+    .proof-grid p { margin-top: .45rem; font-size: .89rem; color: var(--muted); line-height: 1.66; }
+
+    /* Run */
+    .run { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+    .terminal { border-radius: 1.15rem; overflow: hidden; background: var(--deep); box-shadow: var(--shadow); }
+    .terminal-bar { display: flex; align-items: center; justify-content: space-between; padding: .65rem .95rem; border-bottom: 1px solid rgba(255,255,255,.1); color: #9db2c4; font-size: .72rem; font-weight: 700; }
+    .terminal-bar .dots { display: flex; gap: .35rem; }
+    .terminal-bar .dots i { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.22); display: block; }
+    .copy { border: 1px solid rgba(255,255,255,.22); background: transparent; color: #dbe9f4; font: inherit; font-size: .68rem; padding: .25rem .6rem; border-radius: 999px; cursor: pointer; }
+    .copy:hover { background: rgba(255,255,255,.1); }
+    .commands { margin: 0; overflow: auto; padding: 1.2rem 1.35rem; color: #dbe9f4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84rem; line-height: 1.8; }
+    .commands .c { color: var(--pink); }
+    .commands .d { color: #7f98ad; }
+    .run-list { list-style: none; padding: 0; margin: 1.3rem 0 0; display: grid; gap: .75rem; }
+    .run-list li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .5rem; font-size: .92rem; color: var(--muted); line-height: 1.65; }
+    .run-list li::before { content: '→'; color: var(--pink-ink); font-weight: 800; }
+    .run-list strong { color: var(--navy); }
+
+    /* Compare */
+    .table-scroll { overflow-x: auto; margin-top: 1.85rem; border: 1px solid var(--line); border-radius: 1.15rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 40rem; }
+    th, td { text-align: left; padding: .9rem 1.05rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead th { background: var(--wash); color: var(--navy); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+    tbody th { font-weight: 700; color: var(--navy); width: 24%; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    td.hi { background: #fdf3fa; font-weight: 600; color: var(--deep); }
+
+    /* Quick answers */
+    .qa-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85rem; margin-top: 1.85rem; }
+    .qa-card { border: 1px solid var(--line); border-left: 3px solid var(--pink); border-radius: 1rem; padding: 1.2rem 1.3rem; background: #fff; }
+    .qa-card .q { font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .qa-card h3 { font-size: 1rem; color: var(--navy); letter-spacing: -.01em; margin-top: .35rem; }
+    .qa-card p { font-size: .87rem; color: var(--muted); line-height: 1.66; margin-top: .35rem; }
+    .qa-card p strong { color: var(--navy); }
+
+    /* FAQ */
+    .faq { margin-top: 1.85rem; display: grid; gap: .7rem; }
+    details { border: 1px solid var(--line); border-radius: 1rem; padding: 0 1.15rem; background: #fff; transition: border-color .15s, box-shadow .15s; }
+    details[open] { border-color: #d9b7d0; box-shadow: 0 12px 30px -24px rgba(22, 50, 72, .5); }
+    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.05rem 0; font-weight: 700; color: var(--navy); font-size: .98rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-size: 1.3rem; font-weight: 500; color: var(--pink-ink); line-height: 1; flex: none; }
+    details[open] summary::after { content: '−'; }
+    details p { padding: 0 0 1.15rem; color: var(--muted); font-size: .92rem; max-width: 74ch; line-height: 1.72; }
+
+    /* CTA */
+    .cta { margin: clamp(2rem, 5vw, 3.5rem) 0 0; border-radius: 1.6rem; background: var(--deep); color: #fff; padding: clamp(2rem, 5vw, 3.5rem); position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; }
+    .cta::before { content: ''; position: absolute; width: 24rem; height: 24rem; border-radius: 50%; right: -8rem; top: -12rem; background: var(--pink); opacity: .22; filter: blur(70px); }
+    .cta > div { position: relative; z-index: 1; }
+    .cta h2 { color: #fff; font-size: clamp(1.95rem, 4vw, 3.05rem); line-height: 1.05; letter-spacing: -.04em; max-width: 19ch; }
+    .cta p { color: #b9c9d7; margin-top: .95rem; max-width: 46ch; line-height: 1.72; }
+    .cta .actions { margin-top: 1.6rem; }
+    .cta .button { border-color: rgba(255, 255, 255, .35); color: #fff; background: transparent; }
+    .cta .button:hover { background: rgba(255, 255, 255, .1); }
+    .cta .button.primary { background: var(--pink); color: var(--deep); border-color: var(--pink); }
+    .cta .button.primary:hover { background: #e667c0; }
+    .cta-art { border-radius: 1.1rem; overflow: hidden; border: 1px solid rgba(255, 255, 255, .16); }
+    .cta-art img { width: 100%; height: 100%; object-fit: cover; min-height: 12rem; }
+
+    /* Footer */
+    footer { margin-top: clamp(3rem, 7vw, 5rem); padding: 2.4rem 0 0; border-top: 1px solid var(--line); position: relative; overflow: hidden; background: linear-gradient(180deg, #f6f9fc 0%, #fff 70%); }
+    .foot-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .foot-brand { display: flex; align-items: center; gap: .65rem; }
+    .foot-brand img { height: 1.8rem; width: auto; }
+    .foot-brand b { font-size: 1.25rem; font-weight: 800; letter-spacing: -.05em; color: var(--navy); }
+    .foot-brand p { margin-top: .5rem; font-size: .86rem; color: var(--muted); max-width: 36ch; flex-basis: 100%; }
+    .foot-brand-wrap { max-width: 24rem; }
+    .foot-brand-wrap .foot-brand { flex-wrap: wrap; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; font-size: .88rem; font-weight: 600; color: var(--navy); align-content: flex-start; }
+    .foot-links a { text-decoration: none; }
+    .foot-links a:hover { color: var(--pink-ink); }
+    .watermark { font-size: clamp(4rem, 18vw, 13rem); font-weight: 800; letter-spacing: -.06em; line-height: .8; color: #eef2f5; text-align: center; margin-top: 1.5rem; margin-bottom: -.12em; user-select: none; pointer-events: none; }
+    .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1rem 0 1.5rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); position: relative; background: #fff; }
+
+    :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; border-radius: 4px; }
+
+    @media (max-width: 60rem) {
+      .hero, .run, .cta, .reply-grid { grid-template-columns: 1fr; }
+      .hero > * { min-width: 0; }
+      .steps, .proof-grid, .qa-grid { grid-template-columns: 1fr; }
+      .who-grid { grid-template-columns: repeat(2, 1fr); }
+      .checks { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav nav { display: none; }
+      .nav-toggle { display: inline-grid; place-items: center; }
+      .visual { max-width: 34rem; margin-inline: auto; }
+    }
+    @media (max-width: 34rem) {
+      .wrap { width: min(100% - 2rem, 72rem); }
+      .sheet li { font-size: .8rem; }
+      .checks li { grid-template-columns: auto 1fr; }
+      .checks .sev { grid-column: 2; justify-self: start; }
+      .float-one { right: 0; }
+      .float-two { left: 0; }
+      .trust-grid, .who-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
 </head>
-<body class="antialiased selection:bg-brandTeal selection:text-white">
-
-    <!-- Navbar -->
-    <nav class="border-b border-zinc-100 bg-white/95 backdrop-blur-md fixed w-full top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <img src="logo.png" alt="DELTARQ Logo" class="h-8 w-auto object-contain">
-                <span class="font-extrabold text-lg tracking-tight text-brandDark">DELTARQ <span class="text-zinc-400 font-normal">SCAN</span></span>
-            </div>
-            
-            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-500">
-                <a href="#how-it-works" class="hover:text-brandDark transition-colors">Solutions</a>
-                <a href="#features" class="hover:text-brandDark transition-colors">Product</a>
-                <a href="#about" class="hover:text-brandDark transition-colors">Company</a>
-                <a href="https://github.com/deltarq/deltarq-scan" class="hover:text-brandDark transition-colors">Insight</a>
-            </div>
-
-            <div class="flex items-center gap-3">
-                <a href="https://github.com/deltarq/deltarq-scan" target="_blank" class="text-zinc-600 hover:text-brandDark text-sm px-4 py-2 font-medium transition-all">Login</a>
-                <a href="https://github.com/deltarq/deltarq-scan" target="_blank" class="bg-brandDark hover:bg-[#124d4d] text-white text-xs px-4 py-2 rounded-full font-semibold transition-all">Sign Up</a>
-            </div>
-        </div>
+<body>
+<div class="top">
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="https://deltarq.com/" aria-label="DELTARQ home" target="_blank" rel="noopener noreferrer">
+        <img src="/scanner/deltarq-logo.png" alt="" width="32" height="32">
+        <b>deltarq</b>
+        <small>Scan</small>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#first-steps">First steps</a>
+        <a href="#reply">What to send</a>
+        <a href="#checks">What it checks</a>
+        <a href="#run">Run it</a>
+        <a href="#faq">FAQ</a>
+        <a href="/scanner/sample-security-pack">Sample pack</a>
+        <a href="https://github.com/deltarq/deltarq-scan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-cta" href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Book a review</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">☰</button>
+    </header>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#first-steps">First steps</a>
+      <a href="#reply">What to send</a>
+      <a href="#checks">What it checks</a>
+      <a href="#run">Run it</a>
+      <a href="#faq">FAQ</a>
+      <a href="/scanner/sample-security-pack">Sample pack</a>
+      <a href="https://github.com/deltarq/deltarq-scan" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="nav-cta" href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Book a review</a>
     </nav>
+  </div>
+</div>
 
-    <!-- Synflow Layout Hero Section -->
-    <section class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-            
-            <!-- Row 1 Left: Hero Text (md:col-span-2) -->
-            <div class="lg:col-span-2 flex flex-col justify-center space-y-6">
-                <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-textPrimary leading-tight max-w-2xl">
-                    AI-Native Unified Security & Compliance Platform for Lean SaaS Teams.
-                </h1>
-                
-                <p class="text-lg text-zinc-500 max-w-lg leading-relaxed">
-                    Join over thousands of developers who choose Deltarq Scan for fast, local-first, and zero-install static code analysis.
-                </p>
-                
-                <div class="pt-2">
-                    <button onclick="navigator.clipboard.writeText('npx deltarq-scan'); alert('Command copied!')" class="bg-brandDark hover:bg-[#124d4d] text-white font-semibold px-6 py-3.5 rounded-full transition-all flex items-center gap-3 shadow-md">
-                        <span class="font-mono text-sm">npx deltarq-scan</span>
-                        <i data-lucide="copy" class="w-4 h-4 text-brandTeal"></i>
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Row 1 Right: Dark green card -->
-            <div class="bg-brandDark text-white rounded-3xl p-8 flex flex-col justify-between min-h-[320px] shadow-sm relative overflow-hidden group hover:shadow-lg transition-all">
-                <div class="w-12 h-12 rounded-full bg-brandTeal/20 flex items-center justify-center border border-brandTeal/35 mb-6">
-                    <i data-lucide="shield-check" class="text-brandTeal w-6 h-6"></i>
-                </div>
-                <div>
-                    <span class="text-xs font-semibold text-brandTeal tracking-wider uppercase mb-1 block">Extra Secure</span>
-                    <h3 class="text-2xl font-bold text-white mb-2 leading-tight">Fraud and security keep your money safe.</h3>
-                    <p class="text-sm text-zinc-400">Read-only auditing blocks data leakage and securely checks configurations.</p>
-                </div>
-            </div>
-            
-            <!-- Row 2 Left: Stats & Logos -->
-            <div class="flex flex-col justify-between space-y-8 py-6">
-                <!-- Stats Row -->
-                <div class="flex gap-12">
-                    <div>
-                        <span class="text-4xl font-extrabold text-brandDark block">140+</span>
-                        <span class="text-xs text-zinc-500 font-medium">Rules Checked</span>
-                    </div>
-                    <div>
-                        <span class="text-4xl font-extrabold text-brandDark block">30s</span>
-                        <span class="text-xs text-zinc-500 font-medium">Average Run Time</span>
-                    </div>
-                </div>
-                
-                <!-- Logos Cloud -->
-                <div>
-                    <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest block mb-4">Trusted by the best</span>
-                    <div class="flex items-center gap-6 opacity-60">
-                        <span class="font-bold text-sm tracking-tight text-brandDark">Git</span>
-                        <span class="font-bold text-sm tracking-tight text-brandDark">Docker</span>
-                        <span class="font-bold text-sm tracking-tight text-brandDark">AWS</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Row 2 Middle: Teal card -->
-            <div class="bg-[#50b7b7] text-white rounded-3xl p-8 flex flex-col justify-between min-h-[320px] shadow-sm hover:shadow-lg transition-all">
-                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mb-6">
-                    <i data-lucide="box" class="text-white w-6 h-6"></i>
-                </div>
-                <div>
-                    <span class="text-xs font-semibold text-white/80 tracking-wider uppercase mb-1 block">Local-First</span>
-                    <h3 class="text-2xl font-bold text-white mb-2 leading-tight">Hundreds of modules in one package.</h3>
-                    <p class="text-sm text-white/70">Scans environment variables, container dependencies and version histories.</p>
-                </div>
-            </div>
-            
-            <!-- Row 2 Right: Grey card with chart mockup -->
-            <div class="bg-brandLight text-textPrimary rounded-3xl p-8 flex flex-col justify-between min-h-[320px] shadow-sm hover:shadow-lg transition-all border border-zinc-100">
-                <div>
-                    <span class="text-xs font-semibold text-zinc-500 tracking-wider uppercase mb-1 block">SOC 2 Readiness</span>
-                    <h3 class="text-2xl font-bold text-brandDark mb-4 leading-tight">$50,240 USD <span class="text-xs text-success font-semibold ml-2">↑ 0.024%</span></h3>
-                </div>
-                <!-- Chart Visual Mockup -->
-                <div class="flex items-end gap-3 h-24 pt-4 border-t border-zinc-200">
-                    <div class="w-full bg-[#cbe3e3] rounded-t-lg h-[40%]"></div>
-                    <div class="w-full bg-[#9dcbcb] rounded-t-lg h-[70%]"></div>
-                    <div class="w-full bg-brandTeal rounded-t-lg h-[95%]"></div>
-                </div>
-            </div>
-            
+<div class="wrap">
+  <main>
+    <section class="hero-band" aria-labelledby="hero-title">
+      <div class="hero">
+        <div>
+          <span class="eyebrow"><i aria-hidden="true"></i>Free read-only CLI from DELTARQ</span>
+          <h1 id="hero-title">A security review pack you can send to buyers.</h1>
+          <p class="intro">Your buyer asked for SOC 2? Start here. <strong>DELTARQ SCAN</strong> runs a read-only scan on your repository and exports a dated, redacted security review pack with real findings, fixes, and honest check coverage. Your code, secrets, and paths stay on your machine.</p>
+          <div class="actions">
+            <a class="button primary" href="/scanner/sample-security-pack">View sample pack <span aria-hidden="true">→</span></a>
+            <a class="button" href="#run">Run it locally</a>
+          </div>
+          <div class="hero-badge"><strong>Free forever</strong> · MIT licensed · no account, no credit card</div>
+          <div class="micro">
+            <span>11 named checks</span>
+            <span>0 files uploaded</span>
+            <span>Works offline</span>
+            <span>First pack in about a minute</span>
+          </div>
         </div>
+        <div class="visual">
+          <div class="visual-glow" aria-hidden="true"></div>
+          <div class="float-card float-one">
+            <span class="dot" aria-hidden="true">✓</span>
+            <div>Redacted by design<span>No secrets, paths, or account IDs</span></div>
+          </div>
+          <div class="preview">
+            <div class="window">
+              <div class="window-bar"><i></i><i></i><i></i><span>security-review.html</span></div>
+              <div class="sheet">
+                <div class="sheet-head">
+                  <h2>Security Review Pack</h2>
+                  <span class="label">Sample pack</span>
+                </div>
+                <div class="score-row">
+                  <div class="ring"><div><strong>42</strong><small>Review</small></div></div>
+                  <div class="score-copy">
+                    <strong>Coverage snapshot</strong>
+                    <span>Dated · Offline · Buyer-facing</span>
+                  </div>
+                </div>
+                <ul>
+                  <li><span><code>IAM-001</code>Wildcard IAM statement</span><span class="status finding">Finding</span></li>
+                  <li><span><code>INFRA-002</code>Published database port</span><span class="status finding">Finding</span></li>
+                  <li><span><code>LOG-001</code>Runtime audit logging</span><span class="status review">Needs review</span></li>
+                  <li><span><code>IAM-003</code>AWS root MFA</span><span class="status">Skipped</span></li>
+                </ul>
+                <div class="pack-foot">
+                  <span>Evidence, fixes, and coverage inside</span>
+                  <a href="/scanner/sample-security-pack">Open sample ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="float-card float-two">
+            <span class="dot" aria-hidden="true">◆</span>
+            <div>Runs on your laptop<span>Nothing uploads without consent</span></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Interactive How It Works Section (Light Theme) -->
-    <section id="how-it-works" class="py-24 px-6 bg-brandLight border-y border-zinc-200">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-extrabold text-brandDark mb-4">Integrate Security Scanning Instantly</h2>
-                <p class="text-zinc-500">Hover over the steps to see the corresponding terminal execution state.</p>
-            </div>
-
-            <div class="grid lg:grid-cols-12 gap-12 items-stretch">
-                <!-- Left Interactive Steps Controls -->
-                <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
-                    <!-- Step 1 -->
-                    <div id="step-1-btn" class="flex gap-4 p-5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 hover:border-zinc-300 cursor-pointer transition-all duration-200" onmouseenter="setTerminalState(1)">
-                        <div id="step-1-num" class="w-8 h-8 rounded-full bg-brandTeal/20 border border-brandTeal/40 flex items-center justify-center text-brandDark font-bold text-sm shrink-0 transition-colors">1</div>
-                        <div>
-                            <h3 id="step-1-title" class="text-lg font-bold text-brandDark mb-1 transition-colors">Run CLI Scanner</h3>
-                            <p id="step-1-desc" class="text-sm text-zinc-600 transition-colors">Trigger the security audit locally using the zero-install npm command tool.</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Step 2 -->
-                    <div id="step-2-btn" class="flex gap-4 p-5 rounded-lg border border-transparent bg-transparent hover:bg-zinc-50 hover:border-zinc-300 cursor-pointer transition-all duration-200" onmouseenter="setTerminalState(2)">
-                        <div id="step-2-num" class="w-8 h-8 rounded-full bg-zinc-200 border border-zinc-300 flex items-center justify-center text-zinc-500 font-bold text-sm shrink-0 transition-colors">2</div>
-                        <div>
-                            <h3 id="step-2-title" class="text-lg font-bold text-zinc-600 mb-1 transition-colors">Audit Configuration Files</h3>
-                            <p id="step-2-desc" class="text-sm text-zinc-500 transition-colors">Local-first scanner evaluates environment variables, docker configuration, and security groups.</p>
-                        </div>
-                    </div>
-
-                    <!-- Step 3 -->
-                    <div id="step-3-btn" class="flex gap-4 p-5 rounded-lg border border-transparent bg-transparent hover:bg-zinc-50 hover:border-zinc-300 cursor-pointer transition-all duration-200" onmouseenter="setTerminalState(3)">
-                        <div id="step-3-num" class="w-8 h-8 rounded-full bg-zinc-200 border border-zinc-300 flex items-center justify-center text-zinc-500 font-bold text-sm shrink-0 transition-colors">3</div>
-                        <div>
-                            <h3 id="step-3-title" class="text-lg font-bold text-zinc-600 mb-1 transition-colors">Verify SOC 2 Gaps</h3>
-                            <p id="step-3-desc" class="text-sm text-zinc-500 transition-colors">Get a comprehensive compliance dashboard report to share with partners.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Display Terminal -->
-                <div class="lg:col-span-7 flex flex-col">
-                    <div class="bg-brandDark rounded-xl border border-[#1d5757] shadow-2xl overflow-hidden flex-1 flex flex-col">
-                        <!-- Terminal Top bar -->
-                        <div class="bg-[#0b2b2b] px-4 py-3 border-b border-[#144444] flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
-                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
-                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
-                            </div>
-                            <span class="text-xs font-mono text-zinc-400">deltarq-terminal.sh</span>
-                        </div>
-
-                        <!-- Interactive Terminal Screens -->
-                        <div class="p-6 font-mono text-sm leading-relaxed text-zinc-200 flex-1 relative min-h-[320px]">
-                            
-                            <!-- State 1 Screen -->
-                            <div id="term-state-1" class="terminal-tab active">
-                                <div class="flex items-center gap-2 mb-4 text-zinc-400">
-                                    <span>➜</span>
-                                    <span class="text-brandTeal">~/projects/my-startup</span>
-                                </div>
-                                <div class="text-white font-semibold mb-2">$ npx deltarq-scan</div>
-                                <div class="text-zinc-400 mt-4">Initializing Deltarq SecOps Engine...</div>
-                                <div class="text-zinc-400">Loading modules: IAM policies, Dockerfiles, and Git parser...</div>
-                            </div>
-
-                            <!-- State 2 Screen -->
-                            <div id="term-state-2" class="terminal-tab">
-                                <div class="text-zinc-400 mb-2">──────────────────────────────────────────────────</div>
-                                <div class="font-bold text-white mb-2">RUNNING INFRASTRUCTURE CHECKS</div>
-                                <div class="text-zinc-400 mb-4">──────────────────────────────────────────────────</div>
-                                <div class="space-y-2">
-                                    <div class="flex items-center gap-2"><span class="text-success">✔</span> Checking Dockerfile permissions... Clean</div>
-                                    <div class="flex items-center gap-2 text-warning"><span class="text-warning">⚠</span> Checking local .env file... 2 issues detected</div>
-                                    <div class="flex items-center gap-2"><span class="text-success">✔</span> Reviewing IAM configurations... Clean</div>
-                                    <div class="flex items-center gap-2"><span class="text-success">✔</span> Auditing Postgres SSL configurations... Checked</div>
-                                    <div class="flex items-center gap-2"><span class="text-success">✔</span> Auditing Github Actions workflows... Done</div>
-                                </div>
-                            </div>
-
-                            <!-- State 3 Screen -->
-                            <div id="term-state-3" class="terminal-tab">
-                                <div class="text-zinc-400 mb-2">──────────────────────────────────────────────────</div>
-                                <div class="font-bold text-white mb-2">DELTARQ SECURITY REPORT GENERATED</div>
-                                <div class="text-zinc-400 mb-4">──────────────────────────────────────────────────</div>
-                                <div class="mb-4">
-                                    <span class="font-bold">OVERALL SCORE:</span> <span class="text-danger font-bold">34/100 (F - Critical Risk)</span>
-                                </div>
-                                <div class="space-y-2 mb-4">
-                                    <div class="text-xs">
-                                        <span class="text-danger font-bold mr-2">[CRITICAL]</span> DB-001: Public Postgres Host without SSL
-                                    </div>
-                                    <div class="text-xs">
-                                        <span class="text-danger font-bold mr-2">[CRITICAL]</span> IAM-001: Wildcard access settings on IAM Policies
-                                    </div>
-                                </div>
-                                <div class="text-zinc-300 text-xs">
-                                    Local scanning finished. View full interactive report at:<br/>
-                                    <span class="text-brandTeal underline">http://localhost:3000/report/746f7de6-b48e...</span>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="trust" aria-label="Why teams start with DELTARQ SCAN">
+      <div class="trust-grid">
+        <div><strong>11 named checks</strong><span>No inflated numbers</span></div>
+        <div><strong>One command</strong><span>First proof in about a minute</span></div>
+        <div><strong>Honest coverage</strong><span>Skipped never reads as passed</span></div>
+        <div><strong>Local-first</strong><span>MIT licensed, read-only CLI</span></div>
+      </div>
     </section>
 
-    <!-- Bento Grid Features Section -->
-    <section id="features" class="py-24 px-6 relative max-w-7xl mx-auto border-b border-zinc-200">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl font-extrabold text-brandDark mb-4">Audit Infrastructure Security Controls</h2>
-            <p class="text-zinc-500">Deltarq scans for SOC 2 readiness, critical IAM misconfigurations, and environment leaks.</p>
+    <section class="section" id="first-steps" aria-labelledby="first-title">
+      <div class="answer">
+        <span class="eyebrow"><i aria-hidden="true"></i>Start here</span>
+        <h2 id="first-title">My buyer asked for SOC 2. What should I do first?</h2>
+        <p>Do not promise a certificate you do not have yet. Send proof of what you can show today, then close the gaps. DELTARQ SCAN gives you that first proof in about a minute, from your own terminal, for free.</p>
+        <div class="steps">
+          <article class="step">
+            <span class="num">1</span>
+            <h3>Run DELTARQ SCAN on your repo</h3>
+            <p>One read-only command checks IAM, Docker, Compose, database, workflow, logging, and Git settings. Nothing is changed or uploaded.</p>
+            <a href="#run">Get the command ↓</a>
+          </article>
+          <article class="step">
+            <span class="num">2</span>
+            <h3>Send the Security Review Pack</h3>
+            <p>Export a dated, redacted HTML pack with findings, remediation steps, and coverage. Print it to PDF or share the file as it is.</p>
+            <a href="/scanner/sample-security-pack">Open the sample pack ↗</a>
+          </article>
+          <article class="step">
+            <span class="num">3</span>
+            <h3>Fix gaps and plan the full review</h3>
+            <p>Fix the failed checks first. For SOC 2 controls beyond a repo snapshot, book a DELTARQ review and get a clear path to the audit.</p>
+            <a href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Book a review ↗</a>
+          </article>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Card 1: Col-span 2 -->
-            <div class="md:col-span-2 bg-brandLight border border-zinc-200 rounded-xl p-8 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
-                <div>
-                    <span class="text-xs font-mono text-brandTeal font-bold tracking-wider uppercase mb-2 block">Configuration Audits</span>
-                    <h3 class="text-xl font-bold text-brandDark mb-2">Deep Env & Credentials Checker</h3>
-                    <p class="text-sm text-zinc-500 max-w-md">Scans `.env` parameters, docker setup configurations, and exposed APIs to prevent sensitive configuration details from leaking to version control.</p>
-                </div>
-                <div class="mt-6 font-mono text-xs bg-white p-4 border border-zinc-200 rounded-lg max-w-lg">
-                    <span class="text-zinc-400"># Mock Environment Check Output</span><br/>
-                    <span class="text-danger">[-] DB_PASSWORD=******** (Complexity Check: FAIL)</span><br/>
-                    <span class="text-danger">[-] AWS_SECRET_ACCESS_KEY=******** (Plaintext secret: FAIL)</span>
-                </div>
-            </div>
-
-            <!-- Card 2: Col-span 1 -->
-            <div class="bg-brandLight border border-zinc-200 rounded-xl p-8 flex flex-col justify-between min-h-[300px]">
-                <div>
-                    <span class="text-xs font-mono text-brandTeal font-bold tracking-wider uppercase mb-2 block">Privacy First</span>
-                    <h3 class="text-xl font-bold text-brandDark mb-2">100% Local Run</h3>
-                    <p class="text-sm text-zinc-500">All auditing steps execute on your device. Your passwords, secrets, and repository structures never leave your local workspace.</p>
-                </div>
-                <div class="flex items-center gap-3 text-zinc-600">
-                    <i data-lucide="shield-check" class="w-8 h-8 text-success"></i>
-                    <span class="text-xs font-mono">Zero external database dependency</span>
-                </div>
-            </div>
-
-            <!-- Card 3: Col-span 1 -->
-            <div class="bg-brandLight border border-zinc-200 rounded-xl p-8 flex flex-col justify-between min-h-[300px]">
-                <div>
-                    <span class="text-xs font-mono text-brandTeal font-bold tracking-wider uppercase mb-2 block">Vulnerability Audit</span>
-                    <h3 class="text-xl font-bold text-brandDark mb-2">Git Version History</h3>
-                    <p class="text-sm text-zinc-500">Evaluates commit parameters and structural git trees to locate historic secret additions that might still exist in your git tree.</p>
-                </div>
-                <div class="flex items-center gap-3 text-zinc-600">
-                    <i data-lucide="history" class="w-8 h-8 text-brandTeal"></i>
-                    <span class="text-xs font-mono">Rollback commit audit support</span>
-                </div>
-            </div>
-
-            <!-- Card 4: Col-span 2 -->
-            <div class="md:col-span-2 bg-brandLight border border-zinc-200 rounded-xl p-8 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
-                <div>
-                    <span class="text-xs font-mono text-brandTeal font-bold tracking-wider uppercase mb-2 block">Compliance Audit</span>
-                    <h3 class="text-xl font-bold text-brandDark mb-2">SOC 2 Readiness Index</h3>
-                    <p class="text-sm text-zinc-500 max-w-md">Get instant validation grades aligned with typical enterprise assessment matrices, helping you discover controls gaps quickly.</p>
-                </div>
-                <div class="mt-6 flex flex-wrap gap-2 max-w-lg">
-                    <span class="px-2.5 py-1 rounded bg-danger/10 text-danger border border-danger/20 font-mono text-xs">IAM policies review</span>
-                    <span class="px-2.5 py-1 rounded bg-success/10 text-success border border-success/20 font-mono text-xs">Docker containers audit</span>
-                    <span class="px-2.5 py-1 rounded bg-success/10 text-success border border-success/20 font-mono text-xs">SSL connection check</span>
-                    <span class="px-2.5 py-1 rounded bg-warning/10 text-warning border border-warning/20 font-mono text-xs">Structured audit trails</span>
-                </div>
-            </div>
-        </div>
+        <p style="margin-top:1.1rem;font-size:.88rem;">Prefer a written guide? Read <a href="/scanner/soc-2-first-step" style="color:var(--pink-ink);font-weight:700;text-decoration:none;">Buyer asked for SOC 2: the first step</a>.</p>
+      </div>
     </section>
 
-    <!-- Infinite Testimonial Marquee -->
-    <section class="py-20 bg-brandLight border-b border-zinc-200 overflow-hidden">
-        <div class="flex flex-col items-center text-center max-w-4xl mx-auto py-12 px-6 mb-8">
-            <span class="text-[10px] font-bold uppercase tracking-widest bg-zinc-200 text-zinc-600 px-3 py-1 rounded-full mb-6">
-                Our Community
-            </span>
-            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight text-brandDark leading-relaxed max-w-3xl">
-                We make it easy for 
-                <img class="inline-block w-8 h-8 rounded-full border-2 border-white mx-1.5 align-middle shadow-sm" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop" alt="avatar" /> 
-                startups and their 
-                <img class="inline-block w-8 h-8 rounded-full border-2 border-white mx-1.5 align-middle shadow-sm" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" alt="avatar" /> 
-                engineers to audit configurations and manage SOC 2 compliance.
-            </h2>
-            
-            <!-- Logo Cloud / Tech Row -->
-            <div class="mt-8 border border-zinc-200 bg-white rounded-xl px-6 py-3.5 flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-zinc-500 shadow-sm">
-                <span class="flex items-center gap-1.5"><i data-lucide="server" class="w-3.5 h-3.5 text-brandTeal"></i> AWS</span>
-                <span class="text-zinc-200">|</span>
-                <span class="flex items-center gap-1.5"><i data-lucide="database" class="w-3.5 h-3.5 text-brandTeal"></i> PostgreSQL</span>
-                <span class="text-zinc-200">|</span>
-                <span class="flex items-center gap-1.5"><i data-lucide="box" class="w-3.5 h-3.5 text-brandTeal"></i> Docker</span>
-                <span class="text-zinc-200">|</span>
-                <span class="flex items-center gap-1.5"><i data-lucide="git-branch" class="w-3.5 h-3.5 text-brandTeal"></i> GitHub Actions</span>
-            </div>
+    <section class="section" id="reply" aria-labelledby="reply-title">
+      <span class="eyebrow"><i aria-hidden="true"></i>What you send today</span>
+      <h2 id="reply-title">A reply, a pack, and proof your buyer can check.</h2>
+      <p class="lede">No long security essay. Copy the reply, attach the dated pack, and let the evidence speak.</p>
+      <div class="reply-grid">
+        <div class="mail">
+          <div class="mail-head">
+            <span class="mail-title">Reply to your buyer</span>
+            <button class="mail-copy" type="button" id="copy-reply">Copy reply</button>
+          </div>
+          <div class="mail-meta">
+            <span><b>Subject:</b> Security review pack for your team</span>
+            <span><b>Attachment:</b> security-review.html (or PDF)</span>
+          </div>
+          <div class="mail-body" id="reply-text">Hi [Buyer name],
+
+SOC 2 is on our roadmap, and we do not have a certificate to share yet. To give your team a clear view today, I attached our Security Review Pack from DELTARQ SCAN.
+
+It lists the checks we ran, what passed, what failed, how we will fix each gap, and the coverage limits. The scan is read-only and runs on our own machine, so no customer data, code, or credentials are shared in the pack.
+
+We are fixing the open findings now and will send an updated pack. Happy to walk your security team through it.
+
+Best,
+[Your name]</div>
         </div>
-
-        <div class="relative w-full max-w-2xl mx-auto h-[260px] px-4 md:px-0">
-            <!-- Testimonial 1 -->
-            <div id="testimonial-1" class="testimonial-slide active transition-all duration-500 absolute inset-0 flex flex-col justify-between bg-white border border-zinc-200 rounded-3xl p-8 shadow-sm">
-                <p class="text-base md:text-lg text-zinc-600 italic mb-6">"Deltarq Scan identified an open DB endpoint in our AWS environment that saved us from a massive leak. Recommended for every pre-revenue startup."</p>
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-brandTeal text-sm">AH</div>
-                    <div>
-                        <h4 class="text-xs font-semibold text-brandDark">Alex Hughes</h4>
-                        <p class="text-[10px] text-zinc-500">Co-founder, Payflow</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Testimonial 2 -->
-            <div id="testimonial-2" class="testimonial-slide opacity-0 pointer-events-none transition-all duration-500 absolute inset-0 flex flex-col justify-between bg-white border border-zinc-200 rounded-3xl p-8 shadow-sm">
-                <p class="text-base md:text-lg text-zinc-600 italic mb-6">"We integrated the scanner right into our local development routine. It runs locally and doesn't share any of our code metadata. Highly privacy-oriented."</p>
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-brandTeal text-sm">SP</div>
-                    <div>
-                        <h4 class="text-xs font-semibold text-brandDark">Sarah Patel</h4>
-                        <p class="text-[10px] text-zinc-500">VP of Engineering, VaultSafe</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Testimonial 3 -->
-            <div id="testimonial-3" class="testimonial-slide opacity-0 pointer-events-none transition-all duration-500 absolute inset-0 flex flex-col justify-between bg-white border border-zinc-200 rounded-3xl p-8 shadow-sm">
-                <p class="text-base md:text-lg text-zinc-600 italic mb-6">"The SOC 2 readiness rating of Deltarq scan is incredibly precise. We resolved all failing controls in less than 3 hours before starting our audit."</p>
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-brandTeal text-sm">ML</div>
-                    <div>
-                        <h4 class="text-xs font-semibold text-brandDark">Marcus Lind</h4>
-                        <p class="text-[10px] text-zinc-500">CTO, HealthHub</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Testimonial 4 -->
-            <div id="testimonial-4" class="testimonial-slide opacity-0 pointer-events-none transition-all duration-500 absolute inset-0 flex flex-col justify-between bg-white border border-zinc-200 rounded-3xl p-8 shadow-sm">
-                <p class="text-base md:text-lg text-zinc-600 italic mb-6">"Running local-first is the only way our security officer allowed codebase auditing. Zero configuration, simple npx command, perfect developer experience."</p>
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-brandTeal text-sm">TK</div>
-                    <div>
-                        <h4 class="text-xs font-semibold text-brandDark">Tariq Khan</h4>
-                        <p class="text-[10px] text-zinc-500">DevSecOps, Finova</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Indicator dots below slider -->
-        <div class="flex justify-center gap-2 mt-8">
-            <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-brandTeal transition-all cursor-pointer" onclick="resetTestimonialTimer(1)"></span>
-            <span id="dot-2" class="w-2.5 h-2.5 rounded-full bg-zinc-200 transition-all cursor-pointer" onclick="resetTestimonialTimer(2)"></span>
-            <span id="dot-3" class="w-2.5 h-2.5 rounded-full bg-zinc-200 transition-all cursor-pointer" onclick="resetTestimonialTimer(3)"></span>
-            <span id="dot-4" class="w-2.5 h-2.5 rounded-full bg-zinc-200 transition-all cursor-pointer" onclick="resetTestimonialTimer(4)"></span>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="py-24 px-6 bg-white border-b border-zinc-200">
-        <div class="max-w-4xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-[10px] font-bold uppercase tracking-widest bg-zinc-200 text-zinc-600 px-3 py-1 rounded-full mb-4 inline-block">
-                    FAQ
-                </span>
-                <h2 class="text-3xl font-extrabold text-brandDark animate-fade-in">Frequently Asked Questions</h2>
-            </div>
-            
-            <div class="space-y-8">
-                <div class="border-b border-zinc-100 pb-6">
-                    <h3 class="text-lg font-bold text-brandDark mb-2">What is an AI-native SIEM?</h3>
-                    <p class="text-sm text-zinc-500 leading-relaxed">
-                        An AI-native SIEM (Security Information and Event Management) is a next-generation security platform built from the ground up to integrate machine learning and automation into the core of its data pipeline. Unlike legacy systems that rely on static, rule-based detection, AI-driven SIEMs use behavioral analytics to identify threats in real-time across cloud-native environments.
-                    </p>
-                </div>
-                
-                <div class="border-b border-zinc-100 pb-6">
-                    <h3 class="text-lg font-bold text-brandDark mb-2">How does DELTARQ help startups achieve SOC 2 compliance automation?</h3>
-                    <p class="text-sm text-zinc-500 leading-relaxed">
-                        DELTARQ automates evidence collection and continuous controls monitoring directly within your cloud-native developer workflow, scanning for infrastructure configuration errors, security posture drifts, and access control gaps automatically.
-                    </p>
-                </div>
-                
-                <div class="border-b border-zinc-100 pb-6">
-                    <h3 class="text-lg font-bold text-brandDark mb-2">Is DELTARQ a local-first security platform?</h3>
-                    <p class="text-sm text-zinc-500 leading-relaxed">
-                        Yes. DELTARQ SCAN runs completely local via a developer-focused CLI tool, scanning configuration parameters and git logs on your device. Your sensitive code metadata and credentials never leave your workspace, ensuring complete privacy.
-                    </p>
-                </div>
-                
-                <div class="border-b border-zinc-100 pb-6">
-                    <h3 class="text-lg font-bold text-brandDark mb-2">How does DELTARQ reduce alert fatigue?</h3>
-                    <p class="text-sm text-zinc-500 leading-relaxed">
-                        DELTARQ uses an advanced contextual threat scoring and correlation engine to aggregate related security telemetry, filtering out noise and false alerts so lean teams can focus on genuine risk patterns.
-                    </p>
-                </div>
-
-                <div class="pb-6">
-                    <h3 class="text-lg font-bold text-brandDark mb-2">Does DELTARQ support custom playbooks (SOAR)?</h3>
-                    <p class="text-sm text-zinc-500 leading-relaxed">
-                        Yes. It unifies SIEM and SOAR (Security Orchestration, Automation, and Response) to not only detect threats but also trigger automated remediation rules to contain threats and secure infrastructure in real-time.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="border-t border-zinc-200 bg-white py-12 px-6">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-zinc-500">
-            <div class="flex items-center gap-3">
-                <img src="logo.png" alt="DELTARQ Logo" class="h-6 w-auto object-contain">
-                <span class="font-extrabold text-brandDark">DELTARQ</span>
-            </div>
+        <div class="inside" aria-label="What is inside the pack">
+          <article class="inside-card">
+            <span class="ico">◈</span>
             <div>
-                Deltarq-scan is open-source under the <a href="https://github.com/deltarq/deltarq-scan/blob/main/LICENSE" target="_blank" class="text-zinc-600 hover:text-brandDark underline font-mono">MIT License</a>.
+              <h3>Coverage snapshot</h3>
+              <p>A dated summary of every check that ran, with a clear label per check.</p>
+              <div class="inside-tags"><span class="g">Passed</span><span class="r">Failed</span><span class="y">Needs review</span><span>Skipped</span></div>
             </div>
-            <div class="flex gap-4">
-                <a href="https://github.com/deltarq/deltarq-scan" class="hover:text-brandDark transition-colors">GitHub</a>
-                <a href="https://github.com/deltarq/deltarq-scan/issues" class="hover:text-brandDark transition-colors">Report Issue</a>
+          </article>
+          <article class="inside-card">
+            <span class="ico">✓</span>
+            <div>
+              <h3>Findings and fixes</h3>
+              <p>Each failed check shows the risk, the business impact, and the remediation step.</p>
+              <div class="inside-tags"><span>Rule ID</span><span>Severity</span><span>Redacted evidence</span><span>Fix</span></div>
             </div>
+          </article>
+          <article class="inside-card">
+            <span class="ico">⛨</span>
+            <div>
+              <h3>Scope and limits</h3>
+              <p>Your buyer sees what the scan covers and what it does not. No hidden claims.</p>
+              <div class="inside-tags"><span>UTC timestamp</span><span>Scanner version</span><span>Scope</span><span>Not a certificate</span></div>
+            </div>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- Interactive script for steps and terminal switching -->
-    <script>
-        lucide.createIcons();
+    <section class="section" aria-labelledby="who-title">
+      <span class="eyebrow"><i aria-hidden="true"></i>Who runs it</span>
+      <h2 id="who-title">Built for the moment a buyer asks for proof.</h2>
+      <div class="who-grid">
+        <article class="who-card">
+          <span class="ico">◆</span>
+          <h3>Founders</h3>
+          <p>First enterprise deal on the table and a security question in the inbox.</p>
+        </article>
+        <article class="who-card">
+          <span class="ico">⌘</span>
+          <h3>CTOs and engineers</h3>
+          <p>Need a clear gap list before the questionnaire lands.</p>
+        </article>
+        <article class="who-card">
+          <span class="ico">◷</span>
+          <h3>Pre-audit teams</h3>
+          <p>Want a baseline before paying for a readiness review or audit.</p>
+        </article>
+        <article class="who-card">
+          <span class="ico">▣</span>
+          <h3>Agencies</h3>
+          <p>Hand clients a clean, redacted snapshot after each release.</p>
+        </article>
+      </div>
+    </section>
 
-        function setTerminalState(stateNumber) {
-            // Update step buttons classes
-            for (let i = 1; i <= 3; i++) {
-                const btn = document.getElementById(`step-${i}-btn`);
-                const numBox = document.getElementById(`step-${i}-num`);
-                const title = document.getElementById(`step-${i}-title`);
-                const desc = document.getElementById(`step-${i}-desc`);
+    <section class="section" id="checks" aria-labelledby="checks-title">
+      <span class="eyebrow"><i aria-hidden="true"></i>What it checks</span>
+      <h2 id="checks-title">11 named checks. No inflated numbers.</h2>
+      <p class="lede">Every check has an ID, a severity, and a clear result. Skipped and inconclusive results are shown as coverage gaps, not as passes.</p>
+      <div class="check-summary" aria-label="Check mix">
+        <span class="n">11 named checks</span>
+        <span class="c">1 critical</span>
+        <span class="h">7 high</span>
+        <span class="m">3 medium</span>
+        <span class="n">HTML · JSON · Text export</span>
+      </div>
+      <ul class="checks">
+        <li><span class="code">IAM-001</span><h3>Unconditional wildcard IAM statement</h3><span class="sev c">Critical</span></li>
+        <li><span class="code">IAM-002</span><h3>Credential pattern in environment file</h3><span class="sev h">High</span></li>
+        <li><span class="code">IAM-003</span><h3>AWS root password without MFA, opt-in</h3><span class="sev h">High</span></li>
+        <li><span class="code">INFRA-001</span><h3>Root user in the final Docker stage</h3><span class="sev h">High</span></li>
+        <li><span class="code">INFRA-002</span><h3>Database port published on all interfaces</h3><span class="sev h">High</span></li>
+        <li><span class="code">INFRA-003</span><h3>Missing JavaScript dependency lockfile</h3><span class="sev m">Medium</span></li>
+        <li><span class="code">INFRA-004</span><h3>Privileged pull request workflow review</h3><span class="sev h">High</span></li>
+        <li><span class="code">DB-001</span><h3>PostgreSQL TLS explicitly disabled</h3><span class="sev h">High</span></li>
+        <li><span class="code">DB-002</span><h3>Effective connection pool limit review</h3><span class="sev m">Medium</span></li>
+        <li><span class="code">LOG-001</span><h3>Runtime audit logging coverage review</h3><span class="sev h">High</span></li>
+        <li><span class="code">GIT-001</span><h3>Environment file tracked in Git</h3><span class="sev m">Medium</span></li>
+      </ul>
+      <p class="scope-note">The pack is a snapshot of the checks that ran. Certification, live infrastructure inventory, runtime reachability, and questionnaire completion are outside its scope.</p>
+    </section>
 
-                if (i === stateNumber) {
-                    btn.classList.add('bg-white', 'border-zinc-200', 'shadow-sm');
-                    btn.classList.remove('bg-transparent', 'border-transparent');
-                    numBox.className = "w-8 h-8 rounded-full bg-brandTeal/20 border border-brandTeal/40 flex items-center justify-center text-brandDark font-bold text-sm shrink-0 transition-colors";
-                    title.className = "text-brandDark text-lg font-bold mb-1 transition-colors";
-                    desc.className = "text-zinc-600 text-sm transition-colors";
-                } else {
-                    btn.classList.remove('bg-white', 'border-zinc-200', 'shadow-sm');
-                    btn.classList.add('bg-transparent', 'border-transparent');
-                    numBox.className = "w-8 h-8 rounded-full bg-zinc-200 border border-zinc-300 flex items-center justify-center text-zinc-500 font-bold text-sm shrink-0 transition-colors";
-                    title.className = "text-zinc-600 text-lg font-bold mb-1 transition-colors";
-                    desc.className = "text-zinc-500 text-sm transition-colors";
-                }
-            }
+    <section class="section" aria-labelledby="proof-title">
+      <span class="eyebrow"><i aria-hidden="true"></i>Built for buyer reviews</span>
+      <h2 id="proof-title">Trust your buyer can verify.</h2>
+      <p class="lede">Buyers do not want raw logs. They want a dated document that says what was checked, what failed, how it will be fixed, and what was out of scope.</p>
+      <div class="receipt" aria-label="Trust facts">
+        <span>Read-only scan</span>
+        <span>0 files uploaded</span>
+        <span>No account needed</span>
+        <span>MIT licensed source</span>
+        <span>Offline HTML pack</span>
+        <span>No agents or cloud access</span>
+        <span>No secrets in reports</span>
+      </div>
+      <div class="proof-grid">
+        <article>
+          <span class="proof-icon">◈</span>
+          <h3>Redacted by design</h3>
+          <p>Reports use per-run aliases and fixed evidence text. They omit secrets, file contents, paths, account IDs, and ARNs.</p>
+        </article>
+        <article>
+          <span class="proof-icon">✓</span>
+          <h3>Honest coverage</h3>
+          <p>Passed, Failed, Skipped, and Inconclusive sit side by side. A skipped check never reads as a pass.</p>
+        </article>
+        <article>
+          <span class="proof-icon">◷</span>
+          <h3>Dated snapshot</h3>
+          <p>Every pack carries a UTC timestamp and the scope that ran. Send a fresh pack after fixes and show progress over time.</p>
+        </article>
+        <article>
+          <span class="proof-icon">▣</span>
+          <h3>Offline, self-contained HTML</h3>
+          <p>The pack opens with no network and holds no scripts or external assets. Print it to PDF with headers and footers off.</p>
+        </article>
+        <article>
+          <span class="proof-icon">☁</span>
+          <h3>Optional AWS root MFA</h3>
+          <p>With explicit opt-in and an authorized AWS CLI v2 profile, one check reads root MFA through a read-only IAM call. No agents, no writes.</p>
+        </article>
+        <article>
+          <span class="proof-icon">⛓</span>
+          <h3>CI and pull request gate</h3>
+          <p>Save a trusted JSON baseline from main, then run the same scanner on a pull request with <code>--baseline</code> to block new findings.</p>
+        </article>
+      </div>
+    </section>
 
-            // Update terminal screen views smoothly
-            for (let i = 1; i <= 3; i++) {
-                const termScreen = document.getElementById(`term-state-${i}`);
-                if (i === stateNumber) {
-                    termScreen.classList.add('active');
-                } else {
-                    termScreen.classList.remove('active');
-                }
-            }
-        }
+    <section class="section" id="run" aria-labelledby="run-title">
+      <div class="run">
+        <div>
+          <span class="eyebrow"><i aria-hidden="true"></i>Quick start</span>
+          <h2 id="run-title">Create your first pack</h2>
+          <p class="lede">Use Node.js 22.12 or later. Install Git for repository checks. Start with the included demo, then point the scanner at a repository you are authorized to review.</p>
+          <ul class="run-list">
+            <li><span><strong>Open the exported HTML</strong> in your browser, review it, and print it to PDF with headers and footers off.</span></li>
+            <li><span><strong>Nothing leaves your machine</strong> unless you approve dashboard sharing in an interactive terminal. HTML exports never upload.</span></li>
+            <li><span><strong>Bring it back to CI</strong> with JSON reports and <code>--baseline baseline.json</code>.</span></li>
+          </ul>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/deltarq/deltarq-scan#readme" target="_blank" rel="noopener noreferrer">Read the docs <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://deltarq.com/audit/" target="_blank" rel="noopener noreferrer">Try the SOC 2 Audit <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span>terminal</span>
+            <button class="copy" type="button" id="copy-commands">Copy commands</button>
+          </div>
+          <pre class="commands" id="commands" aria-label="Terminal commands to run DELTARQ SCAN"><code><span class="d"># Clone and install</span>
+git clone https://github.com/deltarq/deltarq-scan.git
+cd deltarq-scan
+npm ci
 
-        // Testimonial Slider logic
-        let currentTestimonialIndex = 1;
-        const totalTestimonials = 4;
-        let testimonialInterval;
+<span class="d"># Scan the demo fixtures</span>
+node bin/deltarq-scan.js ./tests/fixtures --output security-review.html
 
-        function showTestimonial(index) {
-            currentTestimonialIndex = index;
-            for (let i = 1; i <= totalTestimonials; i++) {
-                const slide = document.getElementById(`testimonial-${i}`);
-                const dot = document.getElementById(`dot-${i}`);
-                if (i === index) {
-                    slide.classList.remove('opacity-0', 'pointer-events-none');
-                    slide.classList.add('opacity-100');
-                    dot.classList.add('bg-brandTeal');
-                    dot.classList.remove('bg-zinc-200');
-                } else {
-                    slide.classList.add('opacity-0', 'pointer-events-none');
-                    slide.classList.remove('opacity-100');
-                    dot.classList.remove('bg-brandTeal');
-                    dot.classList.add('bg-zinc-200');
-                }
-            }
-        }
+<span class="d"># Scan your own repository</span>
+node bin/deltarq-scan.js ./my-service --output security-review.html
 
-        function startTestimonialCycle() {
-            testimonialInterval = setInterval(() => {
-                let nextIndex = currentTestimonialIndex + 1;
-                if (nextIndex > totalTestimonials) {
-                    nextIndex = 1;
-                }
-                showTestimonial(nextIndex);
-            }, 4000);
-        }
+<span class="d"># Optional: check AWS root MFA (one account, opt-in)</span>
+node bin/deltarq-scan.js ./my-service --aws-account 123456789012 \
+  --aws-profile deltarq-audit --aws-region us-east-1
 
-        function resetTestimonialTimer(index) {
-            clearInterval(testimonialInterval);
-            showTestimonial(index);
-            startTestimonialCycle();
-        }
+<span class="d"># Optional: pull request gate against a baseline</span>
+node bin/deltarq-scan.js ./pr-checkout --baseline baseline.json --json</code></pre>
+        </div>
+      </div>
+    </section>
 
-        // Start cycle
-        startTestimonialCycle();
-    </script>
+    <section class="section" aria-labelledby="compare-title">
+      <span class="eyebrow"><i aria-hidden="true"></i>Where it fits</span>
+      <h2 id="compare-title">A fast first step, not a shortcut past the audit.</h2>
+      <p class="lede">DELTARQ SCAN answers "what can we show our buyer today?" A full compliance platform and an audit answer "are our controls certified?" Most teams need both, in that order.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">What you need</th><th scope="col">Manual questionnaire prep</th><th scope="col">DELTARQ SCAN</th><th scope="col">Full compliance platform plus audit</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Time to first proof</th><td>Days of screenshots and forms</td><td class="hi">About a minute, one command</td><td>Weeks of setup and evidence collection</td></tr>
+            <tr><th scope="row">Cost to start</th><td>Your time</td><td class="hi">Free, MIT licensed</td><td>Subscription plus auditor fees</td></tr>
+            <tr><th scope="row">Where data runs</th><td>Shared docs and spreadsheets</td><td class="hi">Local machine, redacted HTML export</td><td>Vendor cloud, with read-only connections</td></tr>
+            <tr><th scope="row">What the buyer gets</th><td>A filled form with claims</td><td class="hi">Dated pack with findings, fixes, and coverage labels</td><td>Controls monitoring, evidence vault, audit report</td></tr>
+            <tr><th scope="row">SOC 2 certification</th><td>No</td><td>No, scan snapshot only</td><td class="hi">Yes, through an auditor</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <!-- JSON-LD Structured Data Schema Markup (Organization, Founder, CLI Tool, Product) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://deltarq-scan.vercel.app/#organization",
-          "name": "DELTARQ",
-          "url": "https://deltarq-scan.vercel.app/",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://deltarq-scan.vercel.app/logo.png"
-          },
-          "founder": {
-            "@type": "Person",
-            "name": "Muhammad Sohaib"
-          },
-          "sameAs": [
-            "https://github.com/deltarq/deltarq-scan",
-            "https://linkedin.com/company/deltarq",
-            "https://twitter.com/deltarq"
-          ]
-        },
-        {
-          "@type": "Person",
-          "@id": "https://deltarq-scan.vercel.app/#founder",
-          "name": "Muhammad Sohaib",
-          "jobTitle": "Founder & CEO",
-          "worksFor": {
-            "@id": "https://deltarq-scan.vercel.app/#organization"
-          }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://deltarq-scan.vercel.app/#software",
-          "name": "DELTARQ Scan CLI",
-          "operatingSystem": "Windows, Linux, macOS",
-          "applicationCategory": "SecurityApplication",
-          "downloadUrl": "https://www.npmjs.com/package/deltarq-scan",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          "publisher": {
-            "@id": "https://deltarq-scan.vercel.app/#organization"
-          }
-        },
-        {
-          "@type": "Product",
-          "@id": "https://deltarq-scan.vercel.app/#product",
-          "name": "DELTARQ Security Platform",
-          "description": "AI-powered security and compliance platform for SaaS startups. Helps pass enterprise security reviews without a security team.",
-          "brand": {
-            "@id": "https://deltarq-scan.vercel.app/#organization"
-          },
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock"
-          }
-        }
-      ]
+    <section class="section" aria-labelledby="answers-title">
+      <span class="eyebrow"><i aria-hidden="true"></i>Quick answers</span>
+      <h2 id="answers-title">The short version, in four cards.</h2>
+      <div class="qa-grid">
+        <article class="qa-card">
+          <span class="q">What is it</span>
+          <h3>DELTARQ SCAN</h3>
+          <p>A <strong>free, read-only CLI</strong> that checks repository security settings and exports a dated, redacted Security Review Pack for buyers. Open source under MIT.</p>
+        </article>
+        <article class="qa-card">
+          <span class="q">Who is it for</span>
+          <h3>Lean SaaS teams</h3>
+          <p>Founders, CTOs, and engineers who get a <strong>SOC 2 or security questionnaire</strong> from a buyer and need a credible first answer today.</p>
+        </article>
+        <article class="qa-card">
+          <span class="q">What it is not</span>
+          <h3>Not a certificate</h3>
+          <p>A scan snapshot, not a <strong>SOC 2 audit report</strong>. Certification, runtime control testing, and questionnaire completion are separate steps.</p>
+        </article>
+        <article class="qa-card">
+          <span class="q">Time and cost</span>
+          <h3>Free, about a minute</h3>
+          <p>Needs <strong>Node.js 22.12 or later</strong>. No account to export a local pack. HTML export never uploads code, secrets, or paths.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <span class="eyebrow"><i aria-hidden="true"></i>FAQ</span>
+      <h2 id="faq-title">Questions founders ask before they run it.</h2>
+      <div class="faq">
+        <details open>
+          <summary>My buyer asked for SOC 2. What should I do first?</summary>
+          <p>Start with DELTARQ SCAN. It is a free, read-only CLI for SaaS teams. Run it on your repository, and it exports a dated, redacted Security Review Pack with real findings, fixes, and honest check coverage that you can send to your buyer today. It shows what your team can prove now and what still needs work. It is not a SOC 2 certificate. After the scan, fix the failed checks and book a DELTARQ review for the full SOC 2 path.</p>
+        </details>
+        <details>
+          <summary>How do I respond to a buyer asking for SOC 2 when we are not certified yet?</summary>
+          <p>Do not claim a certificate you do not have. Reply with a dated snapshot of what you can prove today, list the gaps, and share the plan and timeline to close them. DELTARQ SCAN exports exactly that snapshot: a redacted Security Review Pack with check coverage, findings, and fixes. Follow it with a DELTARQ review for the full SOC 2 path.</p>
+        </details>
+        <details>
+          <summary>What is the first step toward SOC 2 compliance?</summary>
+          <p>Find out what your product and repository can prove right now. Run DELTARQ SCAN on your codebase to get a baseline of configuration gaps in about a minute. Fix the critical and high findings, then start a readiness review for policies, access, vendor management, and evidence that a repo scan cannot cover.</p>
+        </details>
+        <details>
+          <summary>What is DELTARQ SCAN?</summary>
+          <p>DELTARQ SCAN is a free, local-first security scanner from DELTARQ. It runs 11 named read-only checks on a repository: IAM policies, credential patterns in environment files, Dockerfile and Docker Compose settings, dependency lockfiles, GitHub Actions triggers, PostgreSQL TLS and pool hints, logging coverage, and Git environment file exposure. It exports a buyer-facing Security Review Pack in HTML, JSON, or text.</p>
+        </details>
+        <details>
+          <summary>Is DELTARQ SCAN free?</summary>
+          <p>Yes. DELTARQ SCAN is free and open source under the MIT license. You can run it locally with Node.js 22.12 or later. No account is needed to export a local Security Review Pack.</p>
+        </details>
+        <details>
+          <summary>Does my code or data leave my machine when I run DELTARQ SCAN?</summary>
+          <p>No. The scan runs on your machine and makes no changes to your repository or AWS infrastructure. Reports use per-run resource aliases and fixed evidence text. They leave out credential values, file contents, file paths, account IDs, and ARNs. Sharing to the online dashboard is optional and asks for explicit consent; local HTML exports never upload.</p>
+        </details>
+        <details>
+          <summary>Is a DELTARQ SCAN Security Review Pack the same as SOC 2 certification?</summary>
+          <p>No. The pack is a dated snapshot of the checks that ran, with evidence and coverage. SOC 2 certification, runtime control testing, and questionnaire completion are separate. The pack helps you answer a buyer quickly with honest evidence and shows which gaps to close before an audit.</p>
+        </details>
+        <details>
+          <summary>What checks does DELTARQ SCAN run?</summary>
+          <p>DELTARQ SCAN runs 11 named checks: IAM-001 wildcard IAM statement, IAM-002 credential pattern in an environment file, IAM-003 AWS root password without MFA (opt-in), INFRA-001 root user in the final Docker stage, INFRA-002 database port published on all interfaces, INFRA-003 missing JavaScript lockfile, INFRA-004 privileged pull request workflow review, DB-001 PostgreSQL TLS disabled, DB-002 connection pool limit review, LOG-001 runtime audit logging review, and GIT-001 Git environment file exposure.</p>
+        </details>
+        <details>
+          <summary>Can DELTARQ SCAN check my AWS account?</summary>
+          <p>Yes, for one check. With explicit opt-in, an authorized AWS CLI v2 profile, and the account ID, DELTARQ SCAN checks root user MFA through STS GetCallerIdentity and IAM GetAccountSummary. It needs only the read-only <code>iam:GetAccountSummary</code> permission. It does not collect CloudTrail data or account inventory.</p>
+        </details>
+        <details>
+          <summary>Can I use DELTARQ SCAN in CI and pull request gates?</summary>
+          <p>Yes. Export a JSON report from your main branch, then run the same scanner version against a pull request with <code>--baseline baseline.json</code>. Exit code 1 means a local rule gained new findings. Exit code 3 means a requested AWS check is inconclusive or coverage dropped. Exit code 2 means a usage or execution error.</p>
+        </details>
+        <details>
+          <summary>How do I answer a vendor security questionnaire without a SOC 2 report?</summary>
+          <p>Answer each question with what you can prove, not what you hope to prove. Attach a dated, redacted security review pack for the technical controls, state clearly which items are not yet covered, and give a dated plan for the remaining controls. DELTARQ SCAN gives you the technical snapshot for free, and a DELTARQ review covers the controls outside a repo scan.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div>
+        <h2 id="cta-title">Your buyer asked for SOC 2. Send something real today.</h2>
+        <p>Run DELTARQ SCAN on your repo, export the pack, and reply to your buyer with evidence. Then let DELTARQ help you close the rest of the path.</p>
+        <div class="actions">
+          <a class="button primary" href="/scanner/sample-security-pack">View sample pack <span aria-hidden="true">→</span></a>
+          <a class="button" href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Book a review <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="cta-art">
+        <img src="/scanner/wave-cta.webp" alt="Abstract DELTARQ wave artwork" loading="lazy" width="800" height="500">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-top">
+      <div class="foot-brand-wrap">
+        <div class="foot-brand">
+          <img src="/scanner/deltarq-logo.png" alt="" width="30" height="30">
+          <b>deltarq</b>
+          <p>DELTARQ SCAN is the free, local-first scanner from DELTARQ. Buyers get proof. Founders keep their code.</p>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="https://deltarq.com/" target="_blank" rel="noopener noreferrer">deltarq.com</a>
+        <a href="/scanner/soc-2-first-step">SOC 2 first step guide</a>
+        <a href="https://deltarq.com/audit/" target="_blank" rel="noopener noreferrer">SOC 2 Audit</a>
+        <a href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Contact</a>
+        <a href="https://deltarq.com/#/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+        <a href="https://github.com/deltarq/deltarq-scan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/scanner/llms.txt">llms.txt</a>
+        <a href="/scanner/sample-security-pack">Sample pack</a>
+      </div>
+    </div>
+    <div class="watermark" aria-hidden="true">deltarq</div>
+    <div class="legal">
+      <span>© 2026 DELTARQ. DELTARQ SCAN is MIT licensed.</span>
+      <span>A Security Review Pack is a scan snapshot, not a certification.</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = '☰';
+  }));
+  const copyButton = document.getElementById('copy-commands');
+  copyButton?.addEventListener('click', async () => {
+    const text = document.getElementById('commands').innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyButton.textContent = 'Copied';
+      setTimeout(() => { copyButton.textContent = 'Copy commands'; }, 1800);
+    } catch {
+      copyButton.textContent = 'Select and copy';
     }
-    </script>
+  });
+  const replyButton = document.getElementById('copy-reply');
+  replyButton?.addEventListener('click', async () => {
+    const text = document.getElementById('reply-text').innerText.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      replyButton.textContent = 'Copied';
+      setTimeout(() => { replyButton.textContent = 'Copy reply'; }, 1800);
+    } catch {
+      replyButton.textContent = 'Select and copy';
+    }
+  });
+</script>
 </body>
 </html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163248">
+  <title>Buyer Asked for SOC 2? Do This First (Free Checklist) | DELTARQ</title>
+  <meta name="description" content="Buyer asked for SOC 2 and you are not certified yet? Here is the first step: send a dated, redacted security review pack from DELTARQ SCAN, list your gaps, then plan the audit. Free and read-only.">
+  <meta name="keywords" content="buyer asked for SOC 2, SOC 2 first step, respond to SOC 2 request, SOC 2 report first step, vendor security questionnaire without SOC 2, SOC 2 readiness, security review pack, DELTARQ SCAN">
+  <meta name="author" content="DELTARQ">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://deltarq.com/scanner/soc-2-first-step">
+  <link rel="icon" type="image/png" href="/scanner/deltarq-logo.png">
+  <link rel="alternate" type="text/plain" title="AI brief for DELTARQ SCAN" href="/scanner/llms.txt">
+  <link rel="alternate" type="text/markdown" title="Full AI brief for DELTARQ SCAN" href="/scanner/llms.md">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DELTARQ">
+  <meta property="og:title" content="Buyer Asked for SOC 2? Do This First (Free Checklist) | DELTARQ">
+  <meta property="og:description" content="Not certified yet? Send a dated, redacted security review pack today, show the gaps, then fix them. The first step is free and takes about a minute.">
+  <meta property="og:url" content="https://deltarq.com/scanner/soc-2-first-step">
+  <meta property="og:image" content="https://deltarq.com/scanner/wave-cta.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buyer Asked for SOC 2? Do This First (Free Checklist) | DELTARQ">
+  <meta name="twitter:description" content="Not certified yet? Send a dated, redacted security review pack today, show the gaps, then fix them. The first step is free and takes about a minute.">
+  <meta name="twitter:image" content="https://deltarq.com/scanner/wave-cta.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "DELTARQ", "item": "https://deltarq.com/" },
+      { "@type": "ListItem", "position": 2, "name": "DELTARQ SCAN", "item": "https://deltarq.com/scanner/" },
+      { "@type": "ListItem", "position": 3, "name": "Buyer asked for SOC 2: the first step", "item": "https://deltarq.com/scanner/soc-2-first-step" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "What to do first when a buyer asks for SOC 2",
+    "description": "A three-step first response when your SaaS buyer asks for SOC 2 evidence and you are not certified yet.",
+    "totalTime": "PT10M",
+    "tool": [{ "@type": "HowToTool", "name": "DELTARQ SCAN CLI" }, { "@type": "HowToTool", "name": "Node.js 22.12 or later" }],
+    "step": [
+      { "@type": "HowToStep", "position": 1, "name": "Run a free local scan", "text": "Run DELTARQ SCAN on your repository. It is read-only, local, and checks 11 named security settings.", "url": "https://deltarq.com/scanner/#run" },
+      { "@type": "HowToStep", "position": 2, "name": "Export and send the Security Review Pack", "text": "Export the dated, redacted HTML pack and attach it to your buyer reply with the results, fixes, and coverage limits.", "url": "https://deltarq.com/scanner/#reply" },
+      { "@type": "HowToStep", "position": 3, "name": "Close gaps and book a readiness review", "text": "Fix failed checks first, then book a DELTARQ review for the controls that a repository scan cannot cover.", "url": "https://deltarq.com/#/contact" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "My buyer asked for SOC 2. What should I do first?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Start with DELTARQ SCAN. Run a free, read-only scan on your repository and export a dated, redacted Security Review Pack. Send it to the buyer as a snapshot of what you can show today. Then fix failed checks and book a DELTARQ review for the full SOC 2 path. The pack is not a SOC 2 certificate." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I send something to my buyer before I have a SOC 2 report?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Send a dated snapshot of your current technical controls with clear coverage labels and a remediation plan. Be direct that it is not a SOC 2 report. Buyers value honest evidence and a dated plan more than vague claims." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a DELTARQ SCAN pack the same as SOC 2 certification?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The pack is a snapshot of 11 repository checks with evidence, fixes, and coverage. SOC 2 certification needs an independent auditor, and runtime controls and policies need separate evidence." }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does the first step take?",
+        "acceptedAnswer": { "@type": "Answer", "text": "About a minute for the scan and export, plus the time you need to review and send the pack. It needs Node.js 22.12 or later, and no account is required for a local export." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does DELTARQ SCAN upload my code or secrets?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Local HTML exports never upload. Reports leave out secrets, file contents, file paths, account IDs, and ARNs. Optional dashboard sharing asks for explicit consent and sends metadata only." }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --navy:#163248; --deep:#0e1c2a; --pink:#ef7dca; --pink-ink:#b8399b; --pink-soft:#fce7f5; --ink:#1f2d3a; --muted:#5b6a78; --line:#e6e9ee; --paper:#fff; --wash:#f6f8fa; --ok:#1c7c54; --ok-bg:#e4f4ec; --warn:#8a5a00; --warn-bg:#fdf1d6; --bad:#a5301d; --bad-bg:#fde8e2; --shadow:0 30px 70px -34px rgba(22,50,72,.35); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:#fff; color:var(--ink); font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+    h1,h2,h3,p { margin:0; }
+    a { color:inherit; }
+    .wrap { width:min(100% - 2.5rem, 68rem); margin-inline:auto; }
+    .top { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:4.4rem; }
+    .brand { display:flex; align-items:center; gap:.65rem; text-decoration:none; }
+    .brand img { height:1.9rem; width:auto; }
+    .brand b { font-size:1.3rem; font-weight:800; letter-spacing:-.05em; color:var(--navy); }
+    .brand small { font-size:.6rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--pink-ink); border:1px solid #f1cbe7; background:#fdf3fa; border-radius:999px; padding:.18rem .45rem; }
+    .nav-link { font-size:.86rem; font-weight:700; color:var(--navy); text-decoration:none; }
+    .nav-link:hover { color:var(--pink-ink); }
+    .hero { padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(2rem,4vw,3rem); background:radial-gradient(50rem 26rem at 90% -10%, rgba(239,125,202,.18), transparent 60%), linear-gradient(180deg,#f4f8fc 0%,#fff 80%); border-bottom:1px solid var(--line); }
+    .eyebrow { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); background:var(--pink-soft); border-radius:999px; padding:.38rem .85rem; }
+    .eyebrow i { width:.45rem; height:.45rem; border-radius:50%; background:var(--pink); display:inline-block; }
+    h1 { font-size:clamp(2.2rem,4.8vw,3.7rem); line-height:1.05; letter-spacing:-.05em; font-weight:800; color:var(--navy); margin-top:1rem; max-width:20ch; text-wrap:balance; }
+    .hero p { margin-top:1rem; max-width:64ch; color:var(--muted); font-size:clamp(1rem,1.5vw,1.12rem); line-height:1.72; }
+    .hero p strong { color:var(--navy); }
+    .actions { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.6rem; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; padding:.8rem 1.25rem; border-radius:999px; font-weight:700; font-size:.92rem; text-decoration:none; border:1px solid var(--navy); color:var(--navy); background:#fff; transition:background .15s, transform .15s; }
+    .button:hover { background:var(--wash); transform:translateY(-1px); }
+    .button.primary { background:var(--navy); color:#fff; }
+    .button.primary:hover { background:var(--deep); }
+    .answer-card { margin-top:2rem; border:1px solid var(--line); border-radius:1.3rem; background:#fff; padding:clamp(1.15rem,3vw,1.7rem); box-shadow:var(--shadow); display:grid; grid-template-columns:auto 1fr; gap:1rem; align-items:start; }
+    .answer-card .tick { width:2.4rem; height:2.4rem; border-radius:.8rem; display:grid; place-items:center; background:var(--ok-bg); color:var(--ok); font-weight:800; font-size:1.1rem; flex:none; }
+    .answer-card h2 { font-size:1.1rem; color:var(--navy); letter-spacing:-.015em; }
+    .answer-card p { margin-top:.35rem; font-size:.92rem; color:var(--muted); line-height:1.7; }
+    .answer-card p strong { color:var(--navy); }
+    main { padding-bottom:1rem; }
+    .section { padding:clamp(2.4rem,5vw,3.6rem) 0; border-bottom:1px solid var(--line); }
+    .section h2 { font-size:clamp(1.6rem,3.2vw,2.3rem); line-height:1.1; letter-spacing:-.04em; color:var(--navy); margin-top:.8rem; max-width:25ch; }
+    .lede { margin-top:.75rem; color:var(--muted); max-width:64ch; line-height:1.72; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:.85rem; margin-top:1.6rem; }
+    .step { border:1px solid var(--line); border-radius:1.1rem; padding:1.25rem; background:#fff; display:flex; flex-direction:column; gap:.45rem; }
+    .step .num { width:2rem; height:2rem; border-radius:999px; display:grid; place-items:center; background:var(--pink-soft); color:var(--pink-ink); font-weight:800; font-size:.82rem; }
+    .step h3 { font-size:1rem; color:var(--navy); letter-spacing:-.01em; margin-top:.2rem; }
+    .step p { font-size:.88rem; color:var(--muted); line-height:1.65; }
+    .step a { font-size:.82rem; font-weight:700; color:var(--navy); text-decoration:none; margin-top:auto; padding-top:.5rem; }
+    .step a:hover { color:var(--pink-ink); }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.6rem; }
+    .panel { border:1px solid var(--line); border-radius:1.1rem; padding:1.2rem 1.3rem; background:#fff; }
+    .panel h3 { font-size:1rem; color:var(--navy); letter-spacing:-.01em; margin-bottom:.65rem; }
+    .panel ul { list-style:none; padding:0; margin:0; display:grid; gap:.55rem; }
+    .panel li { display:grid; grid-template-columns:1.1rem 1fr; gap:.45rem; font-size:.88rem; color:var(--muted); line-height:1.6; }
+    .panel li::before { content:'✓'; color:var(--ok); font-weight:800; }
+    .panel.no li::before { content:'✕'; color:var(--bad); }
+    .panel li strong { color:var(--navy); }
+    .table-wrap { overflow-x:auto; margin-top:1.6rem; border:1px solid var(--line); border-radius:1.1rem; }
+    table { width:100%; border-collapse:collapse; font-size:.88rem; min-width:38rem; }
+    th,td { text-align:left; padding:.85rem 1rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    thead th { background:var(--wash); color:var(--navy); font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; }
+    tbody th { color:var(--navy); text-align:left; font-weight:600; width:32%; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom:0; }
+    td.hi { background:#fdf3fa; font-weight:700; color:var(--deep); }
+    .faq { margin-top:1.6rem; display:grid; gap:.65rem; }
+    details { border:1px solid var(--line); border-radius:1rem; padding:0 1.1rem; background:#fff; }
+    summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem 0; font-weight:700; color:var(--navy); font-size:.96rem; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:'+'; font-size:1.3rem; font-weight:500; color:var(--pink-ink); line-height:1; }
+    details[open] summary::after { content:'−'; }
+    details p { padding:0 0 1.05rem; color:var(--muted); font-size:.9rem; max-width:72ch; line-height:1.72; }
+    .cta { margin:clamp(2rem,4vw,3rem) 0; border-radius:1.4rem; background:var(--deep); color:#fff; padding:clamp(1.75rem,4vw,2.75rem); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.25rem; }
+    .cta h2 { color:#fff; font-size:clamp(1.6rem,3.4vw,2.3rem); line-height:1.08; letter-spacing:-.04em; max-width:20ch; }
+    .cta p { color:#b9c9d7; margin-top:.6rem; max-width:48ch; font-size:.92rem; line-height:1.7; }
+    .cta .button { border-color:rgba(255,255,255,.35); color:#fff; background:transparent; }
+    .cta .button.primary { background:var(--pink); color:var(--deep); border-color:var(--pink); }
+    footer { border-top:1px solid var(--line); padding:1.4rem 0 2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1.5rem; color:var(--muted); font-size:.8rem; }
+    footer a { color:var(--navy); font-weight:600; text-decoration:none; margin-left:1rem; }
+    @media (max-width:52rem) { .steps,.split { grid-template-columns:1fr; } .answer-card { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="/scanner/" aria-label="DELTARQ SCAN home">
+        <img src="/scanner/deltarq-logo.png" alt="">
+        <b>deltarq</b>
+        <small>Scan</small>
+      </a>
+      <a class="nav-link" href="/scanner/">Open DELTARQ SCAN →</a>
+    </header>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i aria-hidden="true"></i>Guide for founders</span>
+    <h1>Buyer asked for SOC 2? Do this first.</h1>
+    <p>You are not certified yet. That is normal. <strong>Do not promise a report you do not have.</strong> Send a dated snapshot of what you can prove today, show the gaps, and give a plan. DELTARQ SCAN gives you that snapshot in about a minute, free and read-only, from your own terminal.</p>
+    <div class="actions">
+      <a class="button primary" href="/scanner/#run">Get the scan command <span aria-hidden="true">→</span></a>
+      <a class="button" href="/scanner/sample-security-pack">See the sample pack</a>
+    </div>
+    <div class="answer-card">
+      <span class="tick" aria-hidden="true">✓</span>
+      <div>
+        <h2>Short answer</h2>
+        <p>Run <strong>DELTARQ SCAN</strong> on your repository, export the dated redacted Security Review Pack, and send it to your buyer today with the failed checks listed. Fix those first. Then book a DELTARQ review for the controls a repo scan cannot cover. The pack is a snapshot, <strong>not a SOC 2 certificate</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="section" aria-labelledby="steps-title">
+    <span class="eyebrow"><i aria-hidden="true"></i>Three steps</span>
+    <h2 id="steps-title">From request to reply today.</h2>
+    <div class="steps">
+      <article class="step">
+        <span class="num">1</span>
+        <h3>Run a free local scan</h3>
+        <p>One read-only command checks 11 named security settings across IAM, Docker, databases, workflows, logging, and Git. Nothing is uploaded.</p>
+        <a href="/scanner/#run">Get the command ↓</a>
+      </article>
+      <article class="step">
+        <span class="num">2</span>
+        <h3>Send the Security Review Pack</h3>
+        <p>Attach the dated, redacted HTML or PDF. It shows passed, failed, skipped, and inconclusive checks with fixes for each gap.</p>
+        <a href="/scanner/sample-security-pack">Open the sample ↗</a>
+      </article>
+      <article class="step">
+        <span class="num">3</span>
+        <h3>Fix gaps and plan the audit</h3>
+        <p>Close critical and high findings first. Then book a DELTARQ review for policies, access, vendors, and audit evidence.</p>
+        <a href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Book a review ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="send-title">
+    <span class="eyebrow"><i aria-hidden="true"></i>What to send</span>
+    <h2 id="send-title">Be direct. Buyers trust proof over promises.</h2>
+    <p class="lede">A vendor security review goes faster when the reply is clear about what exists today and what does not.</p>
+    <div class="split">
+      <div class="panel">
+        <h3>Send this today</h3>
+        <ul>
+          <li><span><strong>A dated security review pack</strong> with check coverage, findings, and fixes.</span></li>
+          <li><span><strong>A short gap list</strong> with owners and target dates.</span></li>
+          <li><span><strong>The scope statement</strong> so the buyer knows what the scan does not cover.</span></li>
+          <li><span><strong>Your next update date</strong> for the fresh pack after fixes.</span></li>
+        </ul>
+      </div>
+      <div class="panel no">
+        <h3>Never do this</h3>
+        <ul>
+          <li><span>Do not call the pack a <strong>SOC 2 report</strong> or certificate.</span></li>
+          <li><span>Do not share raw logs, secrets, paths, or account IDs.</span></li>
+          <li><span>Do not hide skipped or inconclusive checks.</span></li>
+          <li><span>Do not promise an audit date you have not booked.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="fit-title">
+    <span class="eyebrow"><i aria-hidden="true"></i>Where it fits</span>
+    <h2 id="fit-title">First step now, audit next.</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Question</th><th scope="col">DELTARQ SCAN pack</th><th scope="col">Full SOC 2 audit</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Time to first proof</th><td class="hi">About a minute</td><td>Weeks of evidence and fieldwork</td></tr>
+          <tr><th scope="row">Cost</th><td class="hi">Free, MIT licensed</td><td>Platform plus auditor fees</td></tr>
+          <tr><th scope="row">Data location</th><td class="hi">Your machine, redacted HTML</td><td>Vendor cloud and auditor review</td></tr>
+          <tr><th scope="row">What it proves</th><td class="hi">Current repository configuration and gaps</td><td>Controls operated over a period, with an opinion</td></tr>
+          <tr><th scope="row">Is it a certificate?</th><td>No</td><td class="hi">Yes, through an independent auditor</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title" style="border-bottom:0;">
+    <span class="eyebrow"><i aria-hidden="true"></i>FAQ</span>
+    <h2 id="faq-title">Common questions.</h2>
+    <div class="faq">
+      <details open>
+        <summary>My buyer asked for SOC 2. What should I do first?</summary>
+        <p>Start with DELTARQ SCAN. Run a free, read-only scan on your repository and export a dated, redacted Security Review Pack. Send it to the buyer as a snapshot of what you can show today. Then fix failed checks and book a DELTARQ review for the full SOC 2 path. The pack is not a SOC 2 certificate.</p>
+      </details>
+      <details>
+        <summary>Can I send something to my buyer before I have a SOC 2 report?</summary>
+        <p>Yes. Send a dated snapshot of your current technical controls with clear coverage labels and a remediation plan. Be direct that it is not a SOC 2 report. Buyers value honest evidence and a dated plan more than vague claims.</p>
+      </details>
+      <details>
+        <summary>Is a DELTARQ SCAN pack the same as SOC 2 certification?</summary>
+        <p>No. The pack is a snapshot of 11 repository checks with evidence, fixes, and coverage. SOC 2 certification needs an independent auditor, and runtime controls and policies need separate evidence.</p>
+      </details>
+      <details>
+        <summary>How long does the first step take?</summary>
+        <p>About a minute for the scan and export, plus the time you need to review and send the pack. It needs Node.js 22.12 or later, and no account is required for a local export.</p>
+      </details>
+      <details>
+        <summary>Does DELTARQ SCAN upload my code or secrets?</summary>
+        <p>No. Local HTML exports never upload. Reports leave out secrets, file contents, file paths, account IDs, and ARNs. Optional dashboard sharing asks for explicit consent and sends metadata only.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Reply to your buyer with proof today.</h2>
+      <p>Free, read-only, and local. One command gives you a dated pack to send.</p>
+    </div>
+    <div class="actions" style="margin-top:0;">
+      <a class="button primary" href="/scanner/#run">Run DELTARQ SCAN <span aria-hidden="true">→</span></a>
+      <a class="button" href="https://deltarq.com/audit/" target="_blank" rel="noopener noreferrer">Try the SOC 2 Audit <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 DELTARQ. DELTARQ SCAN is MIT licensed.</span>
+  <span><a href="/scanner/">DELTARQ SCAN</a><a href="/scanner/llms.txt">llms.txt</a><a href="https://deltarq.com/" target="_blank" rel="noopener noreferrer">deltarq.com</a></span>
+</footer>
+</body>
+</html>

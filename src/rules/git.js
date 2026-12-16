@@ -1,14 +1,9 @@
-/**
- * Git Configuration & Secret Exposure rules
- * Checks for gitignore configuration and git history leaks
- */
-
 export const GIT_001 = {
   id: 'GIT-001',
-  name: 'Git Secret & Config Exposure',
+  name: 'Git environment file exposure',
   severity: 'MEDIUM',
-  category: 'Git Configuration',
-  description: 'Secrets or sensitive files are tracked in git or not excluded in .gitignore, exposing credentials in repository history.',
-  remediation: 'Add .env and credential files to .gitignore and purge any existing secrets from git history using git-filter-repo.',
+  description: 'The root .env ignore check or the tracked and historical .env path check detected a configuration risk. File contents were not inspected by this check.',
+  impact: 'An environment file added to Git can distribute usable secrets to clones, forks, or integrations.',
+  remediation: 'Ignore environment files and keep templates free of secrets. If a tracked file contained usable credentials, revoke or rotate them and review repository history.',
   sopLink: 'https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning',
 };

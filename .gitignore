@@ -4,6 +4,9 @@ node_modules/
 !.env.example
 dist/
 coverage/
+deltarq-report.txt
+deltarq-report.json
+security-review.html
 *.log
 .DS_Store
 Thumbs.db

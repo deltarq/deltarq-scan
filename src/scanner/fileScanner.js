@@ -1,422 +1,172 @@
-/**
- * File Scanner — Scans .env, Dockerfile, docker-compose.yml for security issues
- * This is the core scanner that checks local config files
- */
-
-import path from 'path';
+import { lstatSync } from 'node:fs';
+import path from 'node:path';
+import { parseEnv } from 'node:util';
+import { isIP } from 'node:net';
 import yaml from 'js-yaml';
-import { readFileSafe, findFiles, parseEnvContent, fileExists } from '../utils/fileUtils.js';
+import { readFileSafe, findFiles } from '../utils/fileUtils.js';
 
-/**
- * Run all file-based scans on the target directory
- * @param {string} targetDir - The project root directory
- * @returns {Promise<Array<{ rule: string, severity: string, passed: boolean, detail: string }>>}
- */
-export async function runFileScanner(targetDir) {
-  const findings = [];
+const databasePorts = new Set([5432, 3306, 27017, 6379, 1433]);
 
-  // Scan .env files
-  const envFindings = await scanEnvFiles(targetDir);
-  findings.push(...envFindings);
-
-  // Scan Dockerfiles
-  const dockerFindings = await scanDockerfiles(targetDir);
-  findings.push(...dockerFindings);
-
-  // Scan docker-compose files
-  const composeFindings = await scanDockerCompose(targetDir);
-  findings.push(...composeFindings);
-
-  // Scan for audit logging patterns
-  const logFindings = await scanForAuditLogs(targetDir);
-  findings.push(...logFindings);
-
-  // Scan lockfiles (INFRA-003)
-  const lockFindings = await scanLockfiles(targetDir);
-  findings.push(...lockFindings);
-
-  // Scan CI pipelines (INFRA-004)
-  const ciFindings = await scanCIPipelines(targetDir);
-  findings.push(...ciFindings);
-
-  return findings;
-}
-
-/**
- * Scan .env files for database and credential issues
- */
-async function scanEnvFiles(targetDir) {
-  const findings = [];
-  const envFiles = await findFiles(targetDir, ['.env', '.env.*', '**/.env', '!.env.example']);
-
-  for (const envFile of envFiles) {
-    const content = readFileSafe(envFile);
-    if (!content) continue;
-
-    const parsed = parseEnvContent(content);
-    const relPath = path.relative(targetDir, envFile);
-
-    // DB-001: Check DATABASE_URL for sslmode=disable or public host
-    const dbUrl = parsed.DATABASE_URL || parsed.DB_URL || parsed.POSTGRES_URL;
-    if (dbUrl) {
-      const hasSSLDisabled = dbUrl.includes('sslmode=disable') || !dbUrl.includes('sslmode');
-      const isPublicHost = !isPrivateHost(dbUrl);
-
-      if (hasSSLDisabled && isPublicHost) {
-        findings.push({
-          rule: 'DB-001',
-          severity: 'CRITICAL',
-          passed: false,
-          detail: `Unencrypted DB connection on public host found in ${relPath}`,
-          file: relPath,
-        });
-      }
-    }
-
-    // Also check POSTGRES_HOST directly
-    const pgHost = parsed.POSTGRES_HOST || parsed.DB_HOST;
-    const pgSSL = parsed.POSTGRES_SSLMODE || parsed.DB_SSLMODE;
-    if (pgHost && !isPrivateHost(`host://${pgHost}`) && (!pgSSL || pgSSL === 'disable')) {
-      findings.push({
-        rule: 'DB-001',
-        severity: 'CRITICAL',
-        passed: false,
-        detail: `Postgres host "${pgHost}" appears publicly accessible without SSL in ${relPath}`,
-        file: relPath,
-      });
-    }
-
-    // IAM-002: Check for hardcoded Cloud/API Secrets (AWS, Stripe, Slack, GitHub)
-    const hasAccessKey = parsed.AWS_ACCESS_KEY_ID || parsed.AWS_ACCESS_KEY;
-    const hasSecretKey = parsed.AWS_SECRET_ACCESS_KEY || parsed.AWS_SECRET_KEY;
-    let foundSecret = null;
-
-    if (hasAccessKey && hasSecretKey) foundSecret = 'AWS credentials';
-
-    if (!foundSecret) {
-      // Check values against regex patterns
-      const stripePattern = /^sk_live_[a-zA-Z0-9]+$/;
-      const slackPattern = /^xox[bap]-[0-9A-Za-z\-]+$/;
-      const githubPattern = /^gh[po]_[a-zA-Z0-9]{36}$/;
-
-      for (const value of Object.values(parsed)) {
-        if (stripePattern.test(value)) { foundSecret = 'Stripe Live Secret'; break; }
-        if (slackPattern.test(value)) { foundSecret = 'Slack Token'; break; }
-        if (githubPattern.test(value)) { foundSecret = 'GitHub Token'; break; }
-      }
-    }
-
-    if (foundSecret) {
-      findings.push({
-        rule: 'IAM-002',
-        severity: 'HIGH',
-        passed: false,
-        detail: `Hardcoded ${foundSecret} found in ${relPath}`,
-        file: relPath,
-      });
-    }
-
-    // DB-002: Check for connection pool config
-    const hasPoolMax = parsed.DB_POOL_MAX || parsed.POOL_MAX || parsed.DB_POOL_SIZE;
-    if (dbUrl && !hasPoolMax) {
-      // Check if there's any pool config hint in the .env
-      const envContent = content.toLowerCase();
-      const hasPoolConfig = envContent.includes('pool_max') ||
-                           envContent.includes('pool_size') ||
-                           envContent.includes('max_connections');
-      if (!hasPoolConfig) {
-        findings.push({
-          rule: 'DB-002',
-          severity: 'MEDIUM',
-          passed: false,
-          detail: `No connection pool limit configured in ${relPath}`,
-          file: relPath,
-        });
-      }
-    }
-  }
-
-  return findings;
-}
-
-/**
- * Scan Dockerfiles for security issues
- */
-async function scanDockerfiles(targetDir) {
-  const findings = [];
-  const dockerfiles = await findFiles(targetDir, ['Dockerfile', 'Dockerfile.*', '**/Dockerfile']);
-
-  for (const dockerfile of dockerfiles) {
-    const content = readFileSafe(dockerfile);
-    if (!content) continue;
-
-    const relPath = path.relative(targetDir, dockerfile);
-
-    // INFRA-001: Check for USER directive
-    const lines = content.split('\n');
-    const hasUserDirective = lines.some(line => {
-      const trimmed = line.trim();
-      return trimmed.startsWith('USER ') && !trimmed.startsWith('#');
-    });
-
-    if (!hasUserDirective) {
-      findings.push({
-        rule: 'INFRA-001',
-        severity: 'CRITICAL',
-        passed: false,
-        detail: `No USER directive in ${relPath} — container runs as root`,
-        file: relPath,
-      });
-    }
-  }
-
-  return findings;
-}
-
-/**
- * Scan docker-compose files for exposed ports
- */
-async function scanDockerCompose(targetDir) {
-  const findings = [];
-  const composeFiles = await findFiles(targetDir, [
-    'docker-compose.yml',
-    'docker-compose.yaml',
-    'docker-compose.*.yml',
-    'docker-compose.*.yaml',
-    'compose.yml',
-    'compose.yaml',
-  ]);
-
-  for (const composeFile of composeFiles) {
-    const content = readFileSafe(composeFile);
-    if (!content) continue;
-
-    const relPath = path.relative(targetDir, composeFile);
-
+export async function inspectFiles(targetDir, rule, resource, patterns, inspect) {
+  const checks = [];
+  for (const file of await findFiles(targetDir, patterns)) {
+    let outcome;
     try {
-      const compose = yaml.load(content);
-      if (!compose || !compose.services) continue;
-
-      for (const [serviceName, service] of Object.entries(compose.services)) {
-        if (!service.ports) continue;
-
-        for (const portMapping of service.ports) {
-          const portStr = String(portMapping);
-
-          // INFRA-002: Check if DB ports are exposed to all interfaces
-          const dbPorts = ['5432', '3306', '27017', '6379', '1433'];
-          const isDBPort = dbPorts.some(p => portStr.includes(p));
-          const isBoundToAll = !portStr.startsWith('127.0.0.1:') &&
-                               !portStr.startsWith('localhost:');
-
-          if (isDBPort && isBoundToAll) {
-            findings.push({
-              rule: 'INFRA-002',
-              severity: 'HIGH',
-              passed: false,
-              detail: `Service "${serviceName}" exposes port ${portStr} to all interfaces in ${relPath}`,
-              file: relPath,
-            });
-          }
-        }
-      }
+      const content = readFileSafe(file);
+      outcome = content === null ? ['inconclusive', 'unreadable'] : inspect(content, file);
     } catch {
-      // YAML parse error — skip this file
+      outcome = ['inconclusive', 'unreadable'];
+    }
+    if (outcome) {
+      const [status, observation] = outcome;
+      checks.push({ rule, resource, file, status, observation });
     }
   }
-
-  return findings;
+  return checks.length ? checks : [{ rule, status: 'skipped', observation: 'no-input' }];
 }
 
-/**
- * Scan source files for audit logging patterns
- */
-async function scanForAuditLogs(targetDir) {
-  const findings = [];
+function inspectSecrets(content, file) {
+  if (/\.(?:example|sample|template|dist)$/i.test(file)) return null;
+  const env = parseEnv(content);
+  const accessKey = env.AWS_ACCESS_KEY_ID ?? env.AWS_ACCESS_KEY ?? '';
+  const secretKey = env.AWS_SECRET_ACCESS_KEY ?? env.AWS_SECRET_KEY ?? '';
+  if (/^(?:AKIA|ASIA)[A-Z0-9]{16}$/.test(accessKey) && /^[A-Za-z0-9/+]{40}$/.test(secretKey)) {
+    return ['failed', 'secret-aws'];
+  }
+  for (const value of Object.values(env)) {
+    if (/^sk_live_[a-zA-Z0-9]+$/.test(value)) return ['failed', 'secret-stripe'];
+    if (/^xox[bap]-[0-9A-Za-z-]+$/.test(value)) return ['failed', 'secret-slack'];
+    if (/^gh[po]_[a-zA-Z0-9]{36}$/.test(value)) return ['failed', 'secret-github'];
+  }
+  return ['passed', 'secret-no-match'];
+}
 
-  // Look for common logging config files/patterns
-  const sourceFiles = await findFiles(targetDir, [
-    '**/*.js',
-    '**/*.ts',
-    '**/*.py',
-    '**/logging.conf',
-    '**/logger.*',
+function inspectDatabaseTls(content, file) {
+  if (/\.(?:example|sample|template|dist)$/i.test(file)) return null;
+  const env = parseEnv(content);
+  const connection = env.POSTGRES_URL ?? env.DATABASE_URL ?? env.DB_URL;
+  let mode = env.POSTGRES_SSLMODE ?? env.DB_SSLMODE ?? env.PGSSLMODE;
+  if (connection) {
+    if (!/^postgres(?:ql)?:\/\//i.test(connection)) {
+      return /^[a-z][a-z0-9+.-]*:\/\//i.test(connection) ? null : ['inconclusive', 'postgres-unknown'];
+    }
+    if (connection.includes('${')) return ['inconclusive', 'postgres-unknown'];
+    mode = new URL(connection).searchParams.get('sslmode');
+  } else if (!env.POSTGRES_HOST && !env.PGHOST) {
+    return null;
+  }
+  if (mode === 'disable') return ['failed', 'postgres-tls-disabled'];
+  if (['require', 'verify-ca', 'verify-full'].includes(mode)) return ['passed', 'postgres-tls-required'];
+  return ['inconclusive', 'postgres-unknown'];
+}
+
+function inspectDockerfile(content) {
+  if (/^\s*#\s*escape\s*=\s*`/im.test(content)) return ['inconclusive', 'docker-user-unknown'];
+  const lines = content.replace(/\\\r?\n/g, ' ').split(/\r?\n/);
+  const stages = new Map();
+  let user;
+  let stage;
+  let fromSeen = false;
+  for (const line of lines) {
+    const from = line.match(/^\s*FROM\s+(?:--platform=\S+\s+)?(\S+)(?:\s+AS\s+(\S+))?/i);
+    if (from) {
+      if (stage) stages.set(stage, user);
+      fromSeen = true;
+      user = stages.get(from[1].toLowerCase());
+      stage = from[2]?.toLowerCase();
+    }
+    const instruction = line.match(/^\s*USER\s+([^:\s]+)/i);
+    if (instruction && fromSeen) user = instruction[1];
+    if (/^\s*(RUN|COPY|ADD)\s/i.test(line) && line.includes('<<')) {
+      return ['inconclusive', 'docker-user-unknown'];
+    }
+  }
+  if (/^(?:root|0+)$/i.test(user ?? '')) return ['failed', 'docker-root'];
+  if (/^[0-9]+$/.test(user ?? '')) return ['passed', 'docker-nonroot'];
+  return ['inconclusive', 'docker-user-unknown'];
+}
+
+function portMatch(mapping) {
+  let host;
+  let target;
+  if (typeof mapping === 'object' && mapping !== null) {
+    if (mapping.mode && !['host', 'ingress'].includes(mapping.mode)) return 'unknown';
+    host = mapping.host_ip;
+    target = mapping.target;
+  } else {
+    const match = String(mapping).match(/^(?:(\[[^\]]+\]|[^:]+):)?(?:(\d+):)?(\d+)(?:\/(?:tcp|udp))?$/);
+    if (!match) return 'unknown';
+    [, host, , target] = match;
+    if (host && /^\d+$/.test(host)) host = undefined;
+  }
+  if (!/^\d+$/.test(String(target))) return 'unknown';
+  if (!databasePorts.has(Number(target))) return 'other';
+  if (host === undefined || ['0.0.0.0', '::', '[::]'].includes(host)) return 'all';
+  if (isIP(String(host).replace(/^\[|\]$/g, ''))) return 'specific';
+  return 'unknown';
+}
+
+function inspectCompose(content) {
+  const compose = yaml.load(content);
+  if (!compose?.services || typeof compose.services !== 'object') throw new Error();
+  let unknown = false;
+  for (const service of Object.values(compose.services)) {
+    if (!service || typeof service !== 'object') throw new Error();
+    if (service.network_mode === 'host' || service.extends) {
+      unknown = true;
+      continue;
+    }
+    if (service.ports === undefined) continue;
+    if (!Array.isArray(service.ports)) throw new Error();
+    for (const mapping of service.ports) {
+      const match = portMatch(mapping);
+      if (match === 'all') return ['failed', 'compose-all-interfaces'];
+      if (match === 'unknown') unknown = true;
+    }
+  }
+  return unknown ? ['inconclusive', 'compose-unknown'] : ['passed', 'compose-no-match'];
+}
+
+function inspectLockfiles(content, file) {
+  const manifest = JSON.parse(content);
+  if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) throw new Error();
+  const lockfiles = ['package-lock.json', 'npm-shrinkwrap.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'];
+  const hasLockfile = lockfiles.some(name => {
+    // The presence check covers binary lockfiles as well.
+    try {
+      return lstatSync(path.join(path.dirname(file), name)).isFile();
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      return false;
+    }
+  });
+  return hasLockfile ? ['passed', 'lock-present'] : ['failed', 'lock-missing'];
+}
+
+function inspectWorkflow(content) {
+  const workflow = yaml.load(content);
+  const triggers = workflow?.on;
+  if (!triggers) throw new Error();
+  const hasPrivilegedTrigger = triggers === 'pull_request_target' ||
+    (Array.isArray(triggers) && triggers.includes('pull_request_target')) ||
+    (typeof triggers === 'object' && Object.hasOwn(triggers, 'pull_request_target'));
+  return hasPrivilegedTrigger ? ['inconclusive', 'workflow-review'] : ['passed', 'workflow-no-trigger'];
+}
+
+const envFiles = ['**/.env', '**/.env.*'];
+export async function runFileScanner(targetDir) {
+  const checks = await Promise.all([
+    inspectFiles(targetDir, 'IAM-002', 'Environment file', envFiles, inspectSecrets),
+    inspectFiles(targetDir, 'DB-001', 'Environment file', envFiles, inspectDatabaseTls),
+    inspectFiles(targetDir, 'INFRA-001', 'Dockerfile', ['**/Dockerfile', '**/Dockerfile.*'], inspectDockerfile),
+    inspectFiles(targetDir, 'INFRA-002', 'Compose file',
+      ['**/{docker-compose,compose}.{yml,yaml}', '**/{docker-compose,compose}.*.{yml,yaml}'], inspectCompose),
+    inspectFiles(targetDir, 'INFRA-003', 'Package manifest', ['package.json'], inspectLockfiles),
+    inspectFiles(targetDir, 'INFRA-004', 'Workflow file', ['.github/workflows/*.{yml,yaml}'], inspectWorkflow),
   ]);
-
-  // Only run the audit trail checks if the project actually contains source code or manifest files
-  const hasCodeFiles = sourceFiles.length > 0 ||
-                       fileExists(path.join(targetDir, 'package.json')) ||
-                       fileExists(path.join(targetDir, 'requirements.txt')) ||
-                       fileExists(path.join(targetDir, 'pyproject.toml')) ||
-                       fileExists(path.join(targetDir, 'go.mod')) ||
-                       fileExists(path.join(targetDir, 'Gemfile')) ||
-                       fileExists(path.join(targetDir, 'Dockerfile'));
-
-  if (!hasCodeFiles) {
-    return findings;
-  }
-
-  // Known audit/logging library patterns
-  const auditPatterns = [
-    'winston',
-    'morgan',
-    'pino',
-    'bunyan',
-    'log4js',
-    'audit',
-    'access.log',
-    'structlog',
-    'loguru',
-    'logging.config',
-    'AuditLog',
-    'auditLog',
-    'audit_log',
-  ];
-
-  let foundAuditLog = false;
-
-  for (const file of sourceFiles) {
-    const content = readFileSafe(file);
-    if (!content) continue;
-
-    for (const pattern of auditPatterns) {
-      if (content.includes(pattern)) {
-        foundAuditLog = true;
-        break;
-      }
-    }
-    if (foundAuditLog) break;
-  }
-
-  // Also check package.json for logging dependencies
-  if (!foundAuditLog) {
-    const pkgJson = readFileSafe(path.join(targetDir, 'package.json'));
-    if (pkgJson) {
-      try {
-        const pkg = JSON.parse(pkgJson);
-        const allDeps = {
-          ...pkg.dependencies,
-          ...pkg.devDependencies,
-        };
-        for (const pattern of auditPatterns) {
-          if (allDeps[pattern]) {
-            foundAuditLog = true;
-            break;
-          }
-        }
-      } catch {
-        // JSON parse error
-      }
-    }
-  }
-
-  // Check requirements.txt for Python projects
-  if (!foundAuditLog) {
-    const reqTxt = readFileSafe(path.join(targetDir, 'requirements.txt'));
-    if (reqTxt) {
-      for (const pattern of auditPatterns) {
-        if (reqTxt.toLowerCase().includes(pattern)) {
-          foundAuditLog = true;
-          break;
-        }
-      }
-    }
-  }
-
-  if (!foundAuditLog) {
-    findings.push({
-      rule: 'LOG-001',
-      severity: 'HIGH',
-      passed: false,
-      detail: 'No structured audit trail or logging library detected in project',
-      file: null,
-    });
-  }
-
-  return findings;
-}
-
-/**
- * Scan for missing lockfiles (Supply Chain Security)
- */
-async function scanLockfiles(targetDir) {
-  const findings = [];
-  const hasPkgJson = fileExists(path.join(targetDir, 'package.json'));
-
-  if (hasPkgJson) {
-    const hasNpmLock = fileExists(path.join(targetDir, 'package-lock.json'));
-    const hasYarnLock = fileExists(path.join(targetDir, 'yarn.lock'));
-    const hasPnpmLock = fileExists(path.join(targetDir, 'pnpm-lock.yaml'));
-
-    if (!hasNpmLock && !hasYarnLock && !hasPnpmLock) {
-      findings.push({
-        rule: 'INFRA-003',
-        severity: 'HIGH',
-        passed: false,
-        detail: 'package.json exists but no lockfile found — builds are non-deterministic',
-        file: 'package.json',
-      });
-    }
-  }
-  return findings;
-}
-
-/**
- * Scan CI/CD pipelines for dangerous triggers
- */
-async function scanCIPipelines(targetDir) {
-  const findings = [];
-  const workflows = await findFiles(targetDir, ['.github/workflows/*.yml', '.github/workflows/*.yaml']);
-
-  for (const workflow of workflows) {
-    const content = readFileSafe(workflow);
-    if (!content) continue;
-
-    const relPath = path.relative(targetDir, workflow);
-    if (content.includes('pull_request_target:')) {
-      findings.push({
-        rule: 'INFRA-004',
-        severity: 'CRITICAL',
-        passed: false,
-        detail: `Dangerous "pull_request_target" trigger used in ${relPath}`,
-        file: relPath,
-      });
-    }
-  }
-  return findings;
-}
-
-/**
- * Check if a host in a connection URL is private (localhost, 127.0.0.1, etc.)
- */
-function isPrivateHost(url) {
-  const privatePatterns = [
-    '127.0.0.1',
-    'localhost',
-    '0.0.0.0',
-    '10.',
-    '172.16.',
-    '172.17.',
-    '172.18.',
-    '172.19.',
-    '172.20.',
-    '172.21.',
-    '172.22.',
-    '172.23.',
-    '172.24.',
-    '172.25.',
-    '172.26.',
-    '172.27.',
-    '172.28.',
-    '172.29.',
-    '172.30.',
-    '172.31.',
-    '192.168.',
-    '.internal',
-    '.local',
-    'rds.amazonaws.com',  // RDS endpoints are private within VPC
-  ];
-
-  const urlLower = url.toLowerCase();
-  return privatePatterns.some(p => urlLower.includes(p));
+  const sources = await findFiles(targetDir, ['**/*.{js,ts,py,go,rb}', 'package.json', 'requirements.txt', 'pyproject.toml']);
+  checks.push([sources.length
+    ? { rule: 'LOG-001', resource: 'Application', status: 'inconclusive', observation: 'logging-review' }
+    : { rule: 'LOG-001', status: 'skipped', observation: 'no-input' }]);
+  return checks.flat();
 }

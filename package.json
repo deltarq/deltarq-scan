@@ -1,12 +1,16 @@
 {
   "name": "deltarq-scan",
-  "version": "0.1.0",
-  "description": "Local-first CLI security audit tool for startups — scan your infrastructure for SOC 2 readiness gaps",
+  "version": "0.1.1",
+  "description": "Free, read-only local security scanner with 11 named checks and a dated, redacted security review pack for buyers who ask for SOC 2",
   "type": "module",
   "bin": {
     "deltarq-scan": "bin/deltarq-scan.js"
   },
   "main": "bin/deltarq-scan.js",
+  "files": [
+    "bin/",
+    "src/"
+  ],
   "scripts": {
     "scan": "node bin/deltarq-scan.js",
     "test": "vitest run",
@@ -28,24 +32,25 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.108.2",
     "chalk": "^5.3.0",
-    "cli-table3": "^0.6.5",
-    "clsx": "^2.1.1",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "framer-motion": "^12.40.0",
-    "glob": "^10.4.5",
+    "glob": "^15.0.5",
     "js-yaml": "^4.1.0",
-    "lucide-react": "^1.21.0",
-    "ora": "^8.1.1",
-    "recharts": "^3.8.1",
-    "tailwind-merge": "^3.6.0",
     "uuid": "^14.0.1"
   },
   "devDependencies": {
     "vitest": "^4.1.10"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deltarq/deltarq-scan.git"
+  },
+  "homepage": "https://github.com/deltarq/deltarq-scan#readme",
+  "bugs": {
+    "url": "https://github.com/deltarq/deltarq-scan/issues"
   }
 }

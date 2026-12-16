@@ -1,785 +1,374 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
-
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DELTARQ Security Audit Report | SaaS Infrastructure Compliance</title>
-  <meta name="description" content="View compliance gaps, threat scenarios, and actionable remediation steps for codebase security audits. Private report powered by DELTARQ.">
-  <meta name="author" content="Muhammad Sohaib">
-  
-  <!-- Security boundary: Protect private scan details from indexing -->
+  <title>Shared Scan Summary | DELTARQ SCAN</title>
+  <meta name="description" content="View the findings shared from a DELTARQ SCAN.">
+  <meta name="author" content="DELTARQ">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#09090b">
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#f5f3ff',
-              100: '#ede9fe',
-              500: '#8b5cf6',
-              600: '#7c3aed',
-              700: '#6d28d9',
-              900: '#4c1d95',
-            },
-            background: '#09090b',
-            card: '#18181b',
-            muted: '#27272a'
-          }
-        }
-      }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#163248">
+  <link rel="icon" type="image/png" href="/scanner/deltarq-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      background-color: #09090b;
-      color: #fafafa;
-    }
-
-    .glass-card {
-      background: rgba(24, 24, 27, 0.6);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    /* Modern Slider */
-    input[type=range] {
-      -webkit-appearance: none;
-      width: 100%;
-      background: transparent;
-    }
-
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      height: 20px;
-      width: 20px;
-      border-radius: 50%;
-      background: #8b5cf6;
-      cursor: pointer;
-      margin-top: -8px;
-      box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
-      border: 2px solid #09090b;
-    }
-
-    input[type=range]::-webkit-slider-runnable-track {
-      width: 100%;
-      height: 4px;
-      cursor: pointer;
-      background: #27272a;
-      border-radius: 2px;
-    }
-
-    .form-input {
-      background-color: #09090b;
-      border: 1px solid #27272a;
-      color: #fafafa;
-      transition: all 0.2s ease;
-    }
-
-    .form-input:focus {
-      outline: none;
-      border-color: #8b5cf6;
-      box-shadow: 0 0 0 1px #8b5cf6;
-    }
-
-    /* Score Arc */
-    .score-arc {
-      stroke-dasharray: 283;
-      stroke-dashoffset: 283;
-      transition: stroke-dashoffset 1s ease-out;
-    }
-
-    /* Custom Scrollbar for lead capture card */
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 4px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 2px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.25);
-    }
+    :root { --navy:#163248; --deep:#0e1c2a; --pink:#ef7dca; --pink-ink:#b8399b; --pink-soft:#fce7f5; --ink:#1f2d3a; --muted:#5b6a78; --line:#e6e9ee; --paper:#fff; --wash:#f6f8fa; --ok:#1c7c54; --ok-bg:#e4f4ec; --warn:#8a5a00; --warn-bg:#fdf1d6; --bad:#a5301d; --bad-bg:#fde8e2; }
+    * { box-sizing: border-box; }
+    body { margin:0; background: radial-gradient(60rem 30rem at 90% -10%, rgba(239,125,202,.12), transparent 60%), linear-gradient(180deg,#f4f8fc 0%,#fff 60%); color:var(--ink); font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+    h1,h2,h3,h4,p { margin:0; }
+    a { color:inherit; }
+    .wrap { width:min(100% - 2.5rem, 74rem); margin-inline:auto; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:1rem; min-height:4.4rem; }
+    .brand { display:flex; align-items:center; gap:.65rem; text-decoration:none; }
+    .brand img { height:1.85rem; width:auto; }
+    .brand b { font-size:1.25rem; font-weight:800; letter-spacing:-.05em; color:var(--navy); }
+    .brand small { font-size:.6rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--pink-ink); border:1px solid #f1cbe7; background:#fdf3fa; border-radius:999px; padding:.18rem .45rem; }
+    .scan-pill { display:inline-flex; align-items:center; gap:.5rem; padding:.4rem .8rem; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:.72rem; font-weight:700; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    .scan-pill i { width:.45rem; height:.45rem; border-radius:50%; background:var(--pink); display:inline-block; }
+    .top { border-bottom:1px solid var(--line); background:rgba(255,255,255,.85); backdrop-filter:blur(12px); position:sticky; top:0; z-index:20; }
+    main { display:flex; flex-direction:column; gap:1.25rem; padding:2rem 0 3rem; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:1.4rem; padding:clamp(1.15rem,3vw,2rem); box-shadow:0 26px 60px -44px rgba(22,50,72,.4); }
+    .card-head h1 { font-size:clamp(1.65rem,3.6vw,2.3rem); line-height:1.1; letter-spacing:-.035em; color:var(--navy); }
+    .card-head p { margin-top:.55rem; color:var(--muted); font-size:.92rem; max-width:64ch; }
+    .card-head a { color:var(--pink-ink); font-weight:700; text-decoration:none; }
+    .card-head a:hover { text-decoration:underline; }
+    #loading-state, #error-state { text-align:center; padding:3.5rem 1rem; }
+    .spinner { width:2.5rem; height:2.5rem; border-radius:50%; border:3px solid #f1d3e9; border-top-color:var(--pink); margin:0 auto .85rem; animation:spin 1s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    #error-state h2 { color:var(--navy); font-size:1.3rem; }
+    #error-state p { color:var(--muted); max-width:42ch; margin:.5rem auto 0; font-size:.92rem; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:.85rem; margin-top:1.5rem; }
+    .metric { background:var(--wash); border:1px solid var(--line); border-radius:1rem; padding:1.15rem; display:flex; flex-direction:column; justify-content:center; }
+    .metric .label { font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:.5rem; }
+    .metric .value { font-size:1.35rem; font-weight:800; letter-spacing:-.03em; color:var(--navy); line-height:1.15; }
+    .metric .sub { font-size:.76rem; color:var(--muted); margin-top:.2rem; }
+    .score { align-items:center; text-align:center; gap:.5rem; }
+    .ring-wrap { position:relative; width:7.5rem; height:7.5rem; }
+    .ring-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
+    .ring-wrap .ring-bg { stroke:#e8edf2; }
+    #score-ring { transition:stroke-dashoffset 1s ease-out; }
+    .ring-value { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .ring-value strong { font-size:2rem; letter-spacing:-.05em; color:var(--navy); line-height:1; }
+    .ring-value span { font-size:.58rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:.2rem; }
+    .findings-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin:1.75rem 0 .9rem; }
+    .findings-head h2 { font-size:1.15rem; letter-spacing:-.02em; color:var(--navy); }
+    .tag { display:inline-flex; align-items:center; border:1px solid var(--line); background:var(--wash); color:var(--muted); border-radius:999px; padding:.25rem .7rem; font-size:.7rem; font-weight:700; }
+    .findings { display:grid; gap:.75rem; }
+    .finding-card { border:1px solid var(--line); border-radius:1rem; padding:1.15rem; background:#fff; }
+    .finding-meta { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin-bottom:.45rem; }
+    .sev-badge { font-size:.6rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; border-radius:999px; padding:.2rem .55rem; }
+    .sev-badge.critical { color:var(--bad); background:var(--bad-bg); }
+    .sev-badge.high { color:var(--warn); background:var(--warn-bg); }
+    .sev-badge.medium { color:var(--navy); background:#e3edf5; }
+    .rule-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.7rem; font-weight:700; color:var(--muted); background:var(--wash); border-radius:.4rem; padding:.2rem .5rem; }
+    .finding-card h3 { font-size:1.02rem; letter-spacing:-.01em; color:var(--navy); }
+    .finding-row { margin-top:.6rem; font-size:.88rem; color:var(--muted); line-height:1.68; }
+    .finding-row b { color:var(--navy); font-weight:700; margin-right:.3rem; }
+    .finding-card a { display:inline-block; margin-top:.7rem; font-size:.82rem; font-weight:700; color:var(--pink-ink); text-decoration:none; }
+    .finding-card a:hover { text-decoration:underline; }
+    .empty { border:1px dashed var(--line); border-radius:1rem; padding:1.5rem; color:var(--muted); font-size:.9rem; text-align:center; }
+    .grid-2 { display:grid; grid-template-columns:1fr .85fr; gap:1.25rem; align-items:start; }
+    .lead h2 { font-size:1.25rem; letter-spacing:-.02em; color:var(--navy); }
+    .lead > p { margin-top:.35rem; font-size:.86rem; color:var(--muted); }
+    .lead form { margin-top:1.15rem; display:grid; gap:.85rem; }
+    .field-row { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+    label { display:block; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:.3rem; }
+    label .req { color:var(--pink-ink); }
+    input, select { width:100%; border:1px solid var(--line); background:var(--wash); color:var(--ink); border-radius:.7rem; padding:.7rem .8rem; font:inherit; font-size:.86rem; outline:none; transition:border-color .15s, box-shadow .15s; }
+    input:focus, select:focus { border-color:var(--pink); box-shadow:0 0 0 3px rgba(239,125,202,.18); background:#fff; }
+    .submit { border:0; border-radius:999px; background:var(--navy); color:#fff; font:inherit; font-size:.92rem; font-weight:700; padding:.85rem 1.1rem; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; transition:background .15s; }
+    .submit:hover { background:var(--deep); }
+    .submit:disabled { opacity:.65; cursor:wait; }
+    .lead-note { font-size:.74rem; color:var(--muted); }
+    .success { text-align:center; padding:1rem 0; }
+    .success .tick { width:2.8rem; height:2.8rem; border-radius:50%; background:var(--ok-bg); color:var(--ok); display:grid; place-items:center; margin:0 auto .7rem; font-weight:800; font-size:1.15rem; }
+    .success h3 { color:var(--navy); font-size:1.15rem; }
+    .success p { color:var(--muted); font-size:.86rem; margin-top:.3rem; }
+    .success a { display:inline-flex; justify-content:center; width:100%; margin-top:1rem; border-radius:999px; background:var(--pink); color:var(--deep); font-weight:800; font-size:.86rem; padding:.8rem 1rem; text-decoration:none; }
+    .success a:hover { background:#e667c0; }
+    footer { border-top:1px solid var(--line); padding:1.2rem 0 2rem; color:var(--muted); font-size:.76rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.4rem 1rem; }
+    footer a { color:var(--navy); font-weight:600; text-decoration:none; }
+    @media (max-width: 56rem) { .grid-2 { grid-template-columns:1fr; } }
+    @media (max-width: 40rem) { .metrics { grid-template-columns:1fr; } .field-row { grid-template-columns:1fr; } }
   </style>
 </head>
-
-<body
-  class="antialiased min-h-screen flex flex-col bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMDkwOTBiIj48L3JlY3Q+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxODE4MWIiPjwvcmVjdD4KPC9zdmc+')]">
-
-  <!-- Navbar -->
-  <nav class="border-b border-white/10 glass-card sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <a href="https://deltarq.vercel.app" target="_blank" class="flex items-center gap-2">
-        <img src="/logo.png" alt="DELTARQ Logo" class="h-12 w-auto object-contain">
+<body>
+<div class="top">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/scanner/" aria-label="DELTARQ SCAN home">
+        <img src="/scanner/deltarq-logo.png" alt="">
+        <b>deltarq</b>
+        <small>Scan</small>
       </a>
-      <div class="flex items-center gap-4">
-        <div
-          class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-zinc-400 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="scan-id-display">Loading...</span>
-        </div>
+      <span class="scan-pill"><i></i><span id="scan-id-display">Loading...</span></span>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <h1>Shared Scan Summary</h1>
+        <p>This page shows only the metadata and rule findings a scan shared. For evidence, remediation details, and full coverage, export a <a href="/scanner/sample-security-pack">Security Review Pack</a> from the CLI on your machine.</p>
       </div>
-    </div>
-  </nav>
 
-  <main class="flex-grow flex flex-col lg:flex-row max-w-7xl mx-auto w-full p-6 gap-8 pt-10">
+      <div id="loading-state">
+        <div class="spinner"></div>
+        <p style="color:var(--muted);font-size:.9rem;">Loading shared scan metadata...</p>
+      </div>
 
-    <!-- LEFT: Report View -->
-    <div class="flex-1 space-y-6">
-      <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
-        <!-- Glow effect -->
-        <div class="absolute -top-24 -right-24 w-48 h-48 bg-brand-500/20 rounded-full blur-[80px]"></div>
-
-        <div class="relative z-10">
-          <h1 class="text-3xl font-bold mb-2 tracking-tight">Security Audit Results</h1>
-          <p class="text-zinc-400 mb-8">Comprehensive infrastructure scan generated by DELTARQ CLI</p>
-
-          <div id="loading-state" class="text-center py-20">
-            <div
-              class="inline-block w-12 h-12 border-4 border-brand-500/30 border-t-brand-500 rounded-full animate-spin mb-4">
-            </div>
-            <p class="text-zinc-400 font-medium">Analyzing scan metadata...</p>
-          </div>
-
-          <div id="report-content" class="hidden space-y-10">
-
-            <!-- Metrics Row -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <!-- Score Gauge -->
-              <div
-                class="bg-black/40 border border-white/5 rounded-xl p-6 flex flex-col items-center justify-center relative">
-                <svg class="w-32 h-32 transform -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="45" fill="none" stroke="#27272a" stroke-width="8" />
-                  <circle id="score-ring" cx="50" cy="50" r="45" fill="none" stroke="#ef4444" stroke-width="8"
-                    stroke-dasharray="283" stroke-dashoffset="283" class="score-arc" />
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span class="text-4xl font-bold tracking-tighter" id="score-value">0</span>
-                  <span class="text-[10px] text-zinc-500 font-bold uppercase tracking-widest mt-1">Score</span>
-                </div>
-              </div>
-
-              <!-- Enterprise Readiness -->
-              <div class="bg-black/40 border border-white/5 rounded-xl p-6 flex flex-col justify-center">
-                <h3 class="text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Enterprise Status</h3>
-                <div class="flex items-center gap-3">
-                  <div id="enterprise-icon-bg"
-                    class="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500">
-                    <svg id="enterprise-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
-                      </path>
-                    </svg>
-                  </div>
-                  <div>
-                    <div id="enterprise-label" class="text-lg font-bold text-white">Not Ready</div>
-                    <div class="text-sm text-zinc-500">Blocks procurement</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Gap Count -->
-              <div class="bg-black/40 border border-white/5 rounded-xl p-6 flex flex-col justify-center">
-                <h3 class="text-zinc-400 text-xs font-bold uppercase tracking-wider mb-2">Compliance Gaps</h3>
-                <div class="flex items-baseline gap-2">
-                  <span class="text-4xl font-bold" id="gap-count">0</span>
-                  <span class="text-sm text-zinc-500 font-medium">SOC 2 Controls Failing</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Findings Section -->
-            <div>
-              <div class="flex items-center justify-between mb-6">
-                <h3 class="text-xl font-bold">Identified Vulnerabilities</h3>
-                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-medium text-zinc-400"
-                  id="project-type">Unknown Project</span>
-              </div>
-              <div id="findings-list" class="space-y-3">
-                <!-- Injected via JS -->
-              </div>
-            </div>
-          </div>
-
-          <div id="error-state" class="hidden text-center py-20">
-            <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
-                </path>
+      <div id="report-content" hidden>
+        <div class="metrics">
+          <div class="metric score">
+            <div class="ring-wrap">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="ring-bg" cx="50" cy="50" r="42" fill="none" stroke-width="8" />
+                <circle id="score-ring" cx="50" cy="50" r="42" fill="none" stroke="#ef7dca" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" />
               </svg>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-2">Scan Not Found</h3>
-            <p class="text-zinc-400 max-w-md mx-auto">The requested report ID does not exist. Ensure your CLI
-              successfully uploaded the scan data.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- RIGHT: Lead Capture -->
-    <div class="w-full lg:w-[450px]">
-      <div class="glass-card rounded-2xl p-5 lg:p-6 sticky top-20 max-h-[calc(100vh-6.5rem)] overflow-y-auto custom-scrollbar shadow-2xl">
-
-        <div class="mb-4">
-          <h2 class="text-xl font-bold mb-1">Fix these gaps with DELTARQ</h2>
-          <p class="text-xs text-zinc-400 leading-relaxed">Book a technical discovery call to review your audit report
-            and get a tailored remediation plan.</p>
-        </div>
-
-        <form id="lead-form" class="space-y-4">
-          <div class="space-y-3">
-            <div>
-              <label class="block text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1">Company Name</label>
-              <input type="text" id="company" class="w-full px-3.5 py-2.5 rounded-lg form-input text-xs"
-                placeholder="e.g., Alpha Tech Inc.">
-            </div>
-
-            <div>
-              <label class="block text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1">Business Email
-                <span class="text-red-500">*</span></label>
-              <input type="email" id="email" required class="w-full px-3.5 py-2.5 rounded-lg form-input text-xs"
-                placeholder="name@company.com">
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1">Industry</label>
-                <select id="industry" class="w-full px-3.5 py-2.5 rounded-lg form-input text-xs appearance-none"
-                  style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2371717a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 0.75rem top 50%; background-size: 0.85rem auto;">
-                  <option value="" disabled selected>Select</option>
-                  <option value="SaaS">SaaS</option>
-                  <option value="Fintech">Fintech</option>
-                  <option value="Healthcare">Healthcare</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[9px] font-bold text-zinc-500 uppercase tracking-widest mb-1">Your Role</label>
-                <select id="role" class="w-full px-3.5 py-2.5 rounded-lg form-input text-xs appearance-none"
-                  style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2371717a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 0.75rem top 50%; background-size: 0.85rem auto;">
-                  <option value="" disabled selected>Select</option>
-                  <option value="Founder/CEO">Founder / CEO</option>
-                  <option value="CTO">CTO / VP Eng</option>
-                  <option value="Developer">Developer</option>
-                </select>
+              <div class="ring-value">
+                <strong id="score-value">0</strong>
+                <span>Score</span>
               </div>
             </div>
+            <div class="sub">Rule-based score from shared findings</div>
           </div>
-
-          <div class="border-t border-white/5 my-4"></div>
-
-          <!-- Interactive Risk Calculator -->
-          <div class="bg-black/30 border border-white/5 rounded-xl p-4">
-            <div class="flex justify-between items-center mb-3">
-              <label class="block text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Average Deal Size</label>
-              <div
-                class="px-2 py-0.5 bg-brand-500/10 border border-brand-500/20 rounded text-brand-400 font-mono text-[11px] font-bold"
-                id="deal-size-display">$50k</div>
-            </div>
-
-            <input type="range" id="deal-size" min="0" max="3" step="1" value="0" class="mb-3">
-
-            <div class="p-2.5 bg-red-500/10 border border-red-500/20 rounded-lg flex items-start gap-2.5">
-              <svg class="w-4 h-4 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
-                </path>
-              </svg>
-              <p class="text-[11px] text-red-200 leading-relaxed">
-                InfoSec deficiencies expose an estimated <span id="arr-risk"
-                  class="text-red-400 font-bold">$235,000</span> of active ARR to compliance-driven churn.
-              </p>
-            </div>
+          <div class="metric">
+            <span class="label">Project type</span>
+            <span class="value" id="project-type">Unknown</span>
+            <span class="sub">Detected from the scanned repository</span>
           </div>
-
-          <button type="submit" id="submit-btn"
-            class="w-full py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 mt-4 bg-zinc-800 text-zinc-400 hover:text-white border border-white/5 text-sm">
-            Begin Technical Discovery
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-            </svg>
-          </button>
-        </form>
-
-        <div id="success-state" class="hidden text-center py-4">
-          <div
-            class="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-3 border border-emerald-500/20">
-            <svg class="w-6 h-6 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-            </svg>
+          <div class="metric">
+            <span class="label">Shared findings</span>
+            <span class="value" id="gap-count">0</span>
+            <span class="sub">Rules with shared findings</span>
           </div>
-          <h3 class="text-lg font-bold text-white mb-1.5">Request Received</h3>
-          <p class="text-zinc-400 text-xs mb-4">A DELTARQ engineer will reach out shortly.</p>
-
-          <div class="border-t border-white/5 my-3"></div>
-
-          <p class="text-[10px] text-brand-400 font-bold uppercase tracking-widest mb-2">Skip the Wait</p>
-          <a href="https://calendar.app.google/ExhxfcYvbV5PKMs36" target="_blank"
-            class="w-full py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-500 text-white shadow-[0_0_20px_rgba(139,92,246,0.3)] border border-brand-500 text-sm">
-            Book 20-Min Review Instantly
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-            </svg>
-          </a>
         </div>
 
+        <div class="findings-head">
+          <h2>Reported configuration findings</h2>
+          <span class="tag">Metadata only · no secrets shared</span>
+        </div>
+        <div id="findings-list" class="findings"></div>
       </div>
-    </div>
+
+      <div id="error-state" hidden>
+        <h2>Scan not found</h2>
+        <p>This report ID does not exist or the scan was not shared. Run the CLI again, or open the sample pack to see the expected format.</p>
+        <p style="margin-top:1rem;"><a href="/scanner/sample-security-pack" style="color:var(--pink-ink);font-weight:700;">Open the sample pack</a></p>
+      </div>
+    </section>
+
+    <section class="card lead" id="lead-card">
+      <h2>Fix these gaps with DELTARQ</h2>
+      <p>Share your details and a DELTARQ engineer can review these findings with you and outline the path to a full SOC 2 review.</p>
+
+      <form id="lead-form">
+        <div>
+          <label for="company">Company name</label>
+          <input type="text" id="company" placeholder="e.g. Alpha Tech Inc." autocomplete="organization">
+        </div>
+        <div>
+          <label for="email">Business email <span class="req">*</span></label>
+          <input type="email" id="email" required placeholder="name@company.com" autocomplete="email">
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="industry">Industry</label>
+            <select id="industry">
+              <option value="">Select</option>
+              <option value="SaaS">SaaS</option>
+              <option value="Fintech">Fintech</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="role">Your role</label>
+            <select id="role">
+              <option value="">Select</option>
+              <option value="Founder/CEO">Founder / CEO</option>
+              <option value="CTO">CTO / VP Eng</option>
+              <option value="Developer">Developer</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="deal-size">Typical deal size</label>
+          <select id="deal-size">
+            <option value="">Prefer not to share</option>
+            <option value="$50k">$50k</option>
+            <option value="$100k">$100k</option>
+            <option value="$250k">$250k</option>
+            <option value="$500k+">$500k+</option>
+          </select>
+        </div>
+        <p class="lead-note">We use these details only to contact you about this scan. See the <a href="https://deltarq.com/#/privacy" style="color:var(--navy);" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
+        <p id="form-error" class="lead-note" style="color:var(--bad);display:none;" role="alert"></p>
+        <button type="submit" id="submit-btn" class="submit">Request a review <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div id="success-state" class="success" hidden>
+        <div class="tick">✓</div>
+        <h3>Request received</h3>
+        <p>A DELTARQ engineer will reach out shortly.</p>
+        <a href="https://calendar.app.google/ExhxfcYvbV5PKMs36" target="_blank" rel="noopener noreferrer">Book a 20-minute review instantly</a>
+      </div>
+    </section>
   </main>
 
-  <script>
-    // Extract scan_id from URL
-    const pathParts = window.location.pathname.split('/');
-    const scanId = pathParts[pathParts.length - 1];
-    let currentScanData = null;
+  <footer>
+    <span>© 2026 DELTARQ · DELTARQ SCAN is MIT licensed.</span>
+    <span><a href="/scanner/">DELTARQ SCAN</a> · <a href="https://deltarq.com/" target="_blank" rel="noopener noreferrer">deltarq.com</a> · <a href="https://github.com/deltarq/deltarq-scan" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+  </footer>
+</div>
 
-    // Calculator Logic
-    const slider = document.getElementById('deal-size');
-    const display = document.getElementById('deal-size-display');
-    const risk = document.getElementById('arr-risk');
-    const btn = document.getElementById('submit-btn');
+<script>
+  const pathParts = window.location.pathname.split('/').filter(Boolean);
+  const scanId = pathParts[pathParts.length - 1] || '';
+  const base = window.location.pathname.startsWith('/scanner/') ? '/scanner' : '';
+  const btn = document.getElementById('submit-btn');
+  const form = document.getElementById('lead-form');
 
-    const tiers = [
-      { label: '$50k', risk: '$235,000' },
-      { label: '$100k', risk: '$540,000' },
-      { label: '$250k', risk: '$1.2M' },
-      { label: '$500k+', risk: '$2.8M' }
-    ];
-
-    function activateButton() {
-      btn.classList.remove('bg-zinc-800', 'text-zinc-400');
-      btn.classList.add('bg-brand-600', 'hover:bg-brand-500', 'text-white', 'shadow-[0_0_20px_rgba(139,92,246,0.3)]', 'border-brand-500');
+  async function init() {
+    if (!scanId || scanId === 'report') { showError(); return; }
+    document.getElementById('scan-id-display').textContent = scanId.substring(0, 8) + '...';
+    try {
+      const res = await fetch(base + '/v1/scans/' + encodeURIComponent(scanId));
+      if (!res.ok) throw new Error('Not found');
+      renderData(await res.json());
+    } catch {
+      showError();
     }
+  }
 
-    slider.addEventListener('input', (e) => {
-      const val = parseInt(e.target.value);
-      display.textContent = tiers[val].label;
-      risk.textContent = tiers[val].risk;
-      activateButton();
-    });
+  function showError() {
+    document.getElementById('loading-state').hidden = true;
+    document.getElementById('error-state').hidden = false;
+    const leadCard = document.getElementById('lead-card');
+    if (leadCard) leadCard.hidden = true;
+  }
 
-    document.querySelectorAll('input:not([type="range"]), select').forEach(el => {
-      el.addEventListener('input', activateButton);
-    });
+  function renderData(data) {
+    document.getElementById('loading-state').hidden = true;
+    document.getElementById('report-content').hidden = false;
+    document.getElementById('project-type').textContent = data.project_type || 'Unknown';
+    document.getElementById('gap-count').textContent = data.compliance_gap_count ?? 0;
 
-    // Rich Rule Metadata Library containing compliance controls, threats, code solutions, and SOP documentation
-    const RULE_DETAILS = {
-      'IAM-001': {
-        title: 'Overly Permissive Wildcard IAM Policy',
-        category: 'Identity & Access Management',
-        impact: 'SOC 2 CC6.2, CC6.3 (Access Control & Boundary Defense)',
-        threat: 'The policy allows wildcard actions on wildcard resources (e.g., Action: "*", Resource: "*"). If an application using this IAM role (such as a Lambda, ECS task, or EC2 instance) suffers a remote code execution (RCE) or directory traversal vulnerability, the attacker inherits full administrative permissions over your AWS account. They can delete production databases, steal credentials, or spin up expensive crypto-mining rigs.',
-        remediation: 'Scope down the IAM policy to restrict actions to only the specific AWS APIs required (least privilege) and limit resource scopes to individual ARNs.',
-        badCode: `{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": "*",
-      "Resource": "*"
-    }
-  ]
-}`,
-        goodCode: `{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Action": [
-        "s3:GetObject",
-        "s3:PutObject"
-      ],
-      "Resource": [
-        "arn:aws:s3:::my-secure-bucket/*"
-      ]
-    }
-  ]
-}`,
-        sop: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege'
-      },
-      'IAM-002': {
-        title: 'Hardcoded AWS Access Keys in Local Files',
-        category: 'Credential Management',
-        impact: 'SOC 2 CC6.1 (Credential Leak Prevention & Access Security)',
-        threat: 'Long-lived AWS API credentials (Access Key ID and Secret Access Key) are stored in plaintext in your `.env` or settings files. Hardcoded secrets are the #1 cause of major cloud security breaches. If a developer accidentally pushes these files to a public repository, or if logs are exposed, attackers will scrape them instantly and hijack your AWS account within minutes.',
-        remediation: 'Remove keys from files. Locally, run `aws configure` to store keys securely in the global AWS profile (~/.aws/credentials). In production, assign an IAM Execution Role directly to your container/VM and use the default AWS SDK credentials provider chain.',
-        badCode: `# ❌ Inside .env or config file
-AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
-AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY`,
-        goodCode: `#  Load credentials automatically from IAM task role
-import { S3Client } from "@aws-sdk/client-s3";
-const s3 = new S3Client({}); // Instantiates without hardcoded keys`,
-        sop: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html'
-      },
-      'IAM-003': {
-        title: 'No MFA Enabled on Root AWS Account',
-        category: 'Identity & Access Management',
-        impact: 'CIS AWS Foundations 1.1 (Multi-Factor Authentication)',
-        threat: 'The AWS account root user does not have Multi-Factor Authentication (MFA) enabled. The root user is the ultimate identity in your cloud platform, with access to billing, service deletion, and permission overrides. If the password is breached (via phishing or credential stuffing), attackers can block your team permanently and delete all resources and cloud backups.',
-        remediation: 'Assign a virtual MFA device or hardware security token to the AWS root user credential immediately.',
-        badCode: null,
-        goodCode: null,
-        sop: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html#id_root-user_manage_mfa'
-      },
-      'DB-001': {
-        title: 'Unencrypted Postgres Connection & Public Host',
-        category: 'Network & Data Security',
-        impact: 'SOC 2 CC6.6, CC6.7 (Encryption in Transit)',
-        threat: 'The database connection URL is publicly accessible over the open internet and lacks SSL/TLS encryption (`sslmode=disable` or missing). Any network interceptor (Man-in-the-Middle) on the traffic path can steal database credentials in plaintext, and capture or modify all database queries, compromising all customer data.',
-        remediation: 'Enable SSL mode by appending `sslmode=require` or `ssl=true` to the database URI and restrict the database firewall (Security Groups) to accept traffic only from your application\'s internal VPC subnet.',
-        badCode: `// ❌ Unencrypted connection over public internet
-DATABASE_URL="postgres://user:password@public-db.aws.com:5432/db"`,
-        goodCode: `//  Enforce SSL and route through private subnet
-DATABASE_URL="postgres://user:password@private-db.internal:5432/db?sslmode=require"`,
-        sop: 'https://www.postgresql.org/docs/current/ssl-tcp.html'
-      },
-      'DB-002': {
-        title: 'Database Connection Pool Limits Unconfigured',
-        category: 'Resource Availability',
-        impact: 'SOC 2 CC7.1 (System Performance & Resource Monitoring)',
-        threat: 'No maximum limit is set on the database connection pool. Under a traffic spike, the application will launch new threads and open unlimited connections. This quickly triggers PostgreSQL\'s `too many clients already` error, causing the database to reject all new queries, which crashes the service and results in an outage.',
-        remediation: 'Configure a strict connection limit (e.g. `max: 20` or `pool_size: 15`) in your database driver constructor, or route traffic through PgBouncer.',
-        badCode: `// ❌ Missing connection limits
-const { Pool } = require('pg');
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });`,
-        goodCode: `//  Configure connection pool limits
-const { Pool } = require('pg');
-const pool = new Pool({ 
-  connectionString: process.env.DATABASE_URL,
-  max: 20, // Protect db from connection exhaustion
-  idleTimeoutMillis: 30000 
-});`,
-        sop: 'https://node-postgres.com/apis/pool'
-      },
-      'INFRA-001': {
-        title: 'Docker Container Processes Running as Root',
-        category: 'Infrastructure Security',
-        impact: 'SOC 2 CC6.3, CC6.6 (Workload Protection)',
-        threat: 'No non-root user is defined in the Dockerfile, meaning the application runs with root privileges inside the container. If an attacker exploits a code-level vulnerability (like Path Traversal or RCE), they inherit root capabilities. This makes it trivial to escape the container boundaries, write to the host virtual machine filesystem, and hijack the server.',
-        remediation: 'Create a dedicated, low-privilege system group and user in your Dockerfile, and switch context using the `USER` directive before starting the service.',
-        badCode: `# ❌ Runs as root
-FROM node:18-alpine
-WORKDIR /app
-COPY . .
-CMD ["node", "server.js"]`,
-        goodCode: `#  Run container as non-root user
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
-USER appuser
-CMD ["node", "server.js"]`,
-        sop: 'https://docs.docker.com/develop/develop-images/dockerfile_best-practices/#user'
-      },
-      'INFRA-002': {
-        title: 'Database Port Exposed on Public Interface',
-        category: 'Network Security',
-        impact: 'SOC 2 CC6.6 (Network Boundary Controls)',
-        threat: 'The database service port is exposed globally in docker-compose.yml (e.g., "5432:5432" or "3306:3306" bound to 0.0.0.0). Automated crawlers (like Shodan) scan the internet constantly for open database ports. This makes the database subject to relentless brute-force attacks and vulnerability scanning.',
-        remediation: 'Bind ports explicitly to the local interface (`127.0.0.1:5432:5432`) or omit the host mapping entirely to restrict connection access to internal docker networks.',
-        badCode: `# ❌ Exposed to the open internet (0.0.0.0)
-ports:
-  - "5432:5432"`,
-        goodCode: `#  Exposed only to local loopback interface
-ports:
-  - "127.0.0.1:5432:5432"`,
-        sop: 'https://docs.docker.com/compose/networking/'
-      },
-      'LOG-001': {
-        title: 'No Structured Audit Trail / Logging Library',
-        category: 'Audit & Integrity',
-        impact: 'SOC 2 CC2.1, CC7.2 (Incident Investigation & Forensics)',
-        threat: 'The app lacks structured logging (JSON outputs) and does not log authentication or critical database mutations. If a breach occurs, plain console logs or missing records make it impossible to track down which account was hijacked, what files were accessed, and when. An auditor will fail a SOC 2 audit without a proper audit trail.',
-        remediation: 'Install and set up a robust, structured logging library like Winston or Pino to write logs in JSON format, capturing event types, user IDs, timestamps, and request IDs.',
-        badCode: `// ❌ Unstructured logging
-console.log("user logged in");`,
-        goodCode: `//  Structured logging with Winston/Pino
-logger.info({ 
-  event: "auth.login.success", 
-  userId: user.id, 
-  ipAddress: req.ip 
-}, "User authentication succeeded");`,
-        sop: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html'
-      },
-      'GIT-001': {
-        title: 'Secrets Leaked in Git History',
-        category: 'Secret Management',
-        impact: 'SOC 2 CC6.1 (Secret Exposure in Code Repositories)',
-        threat: 'Secrets (such as .env files or passwords) have been committed to git history. Even if the file was deleted or gitignored in a later commit, the secret remains visible to anyone with repository access via old git commits, branches, or pull requests. Adversaries scan repository histories to recover credentials.',
-        remediation: 'Immediately rotate all leaked credentials, then run `git-filter-repo` or `BFG Repo-Cleaner` to purge the files and history from the git database completely.',
-        badCode: `# Secrets committed in git history
-$ git log --oneline
-a1b2c3d "added secret database credentials"
-e5f6g7h "removed database credentials" # ❌ credentials are still in a1b2c3d!`,
-        goodCode: `# Rotate secrets, rewrite history, and push
-$ java -jar bfg.jar --delete-files .env
-$ git push origin --force --all`,
-        sop: 'https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning'
+    const score = Math.max(0, Math.min(100, Number(data.score) || 0));
+    const ring = document.getElementById('score-ring');
+    const scoreText = document.getElementById('score-value');
+    let color = '#a5301d';
+    if (score >= 80) color = '#1c7c54';
+    else if (score >= 60) color = '#8a5a00';
+    else if (score >= 40) color = '#b8399b';
+    ring.style.stroke = color;
+    setTimeout(() => {
+      ring.style.strokeDashoffset = String(264 - (264 * score) / 100);
+      animateValue(scoreText, 0, score, 900);
+    }, 80);
+
+    const list = document.getElementById('findings-list');
+    list.replaceChildren();
+    const details = Array.isArray(data.finding_details) ? data.finding_details : [];
+    for (const finding of details) {
+      const card = document.createElement('article');
+      card.className = 'finding-card';
+      const meta = document.createElement('div');
+      meta.className = 'finding-meta';
+      const severity = document.createElement('span');
+      const sevKey = String(finding.severity || '').toLowerCase();
+      severity.className = 'sev-badge ' + (['critical', 'high', 'medium'].includes(sevKey) ? sevKey : 'medium');
+      severity.textContent = finding.severity || 'Finding';
+      const code = document.createElement('span');
+      code.className = 'rule-code';
+      code.textContent = finding.id || '';
+      meta.append(severity, code);
+      card.append(meta);
+
+      const title = document.createElement('h3');
+      title.textContent = finding.name || 'Finding';
+      card.append(title);
+
+      for (const [label, value] of [['Issue', finding.description], ['Potential impact', finding.impact], ['Remediation', finding.remediation]]) {
+        if (!value) continue;
+        const row = document.createElement('p');
+        row.className = 'finding-row';
+        const strong = document.createElement('b');
+        strong.textContent = label + ':';
+        row.append(strong, document.createTextNode(value));
+        card.append(row);
       }
+      if (finding.sopLink) {
+        try {
+          const reference = new URL(finding.sopLink);
+          if (reference.protocol === 'https:') {
+            const link = document.createElement('a');
+            link.href = reference.href;
+            link.rel = 'noopener noreferrer';
+            link.target = '_blank';
+            link.textContent = 'Remediation reference ↗';
+            card.append(link);
+          }
+        } catch {}
+      }
+      list.append(card);
+    }
+    if (!list.children.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty';
+      empty.textContent = 'No findings were shared. Check coverage and evidence in the local report exported from the CLI.';
+      list.append(empty);
+    }
+  }
+
+  function animateValue(obj, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      obj.textContent = String(Math.floor(progress * (end - start) + start));
+      if (progress < 1) window.requestAnimationFrame(step);
     };
+    window.requestAnimationFrame(step);
+  }
 
-    function escapeHTML(str) {
-      if (!str) return '';
-      return str.replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    // Fetch and Render Data
-    async function init() {
-      if (!scanId || scanId === 'report') {
-        showError();
-        return;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const original = btn.innerHTML;
+    btn.innerHTML = 'Submitting...';
+    btn.disabled = true;
+    const payload = {
+      scan_id: scanId,
+      company_name: document.getElementById('company').value,
+      business_email: document.getElementById('email').value,
+      industry: document.getElementById('industry').value,
+      role: document.getElementById('role').value,
+      average_deal_size: document.getElementById('deal-size').value,
+    };
+    try {
+      const response = await fetch(base + '/v1/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error();
+      form.hidden = true;
+      document.getElementById('success-state').hidden = false;
+    } catch {
+      const errorBox = document.getElementById('form-error');
+      if (errorBox) {
+        errorBox.textContent = 'Failed to submit. Please check the email address and try again.';
+        errorBox.style.display = 'block';
       }
-
-      document.getElementById('scan-id-display').textContent = `${scanId.substring(0, 8)}...`;
-
-      try {
-        const res = await fetch(`/v1/scans/${scanId}`);
-        if (!res.ok) throw new Error('Not found');
-        const data = await res.json();
-        currentScanData = data;
-        renderData(data);
-      } catch (err) {
-        showError();
-      }
+      btn.innerHTML = original;
+      btn.disabled = false;
     }
+  });
 
-    function showError() {
-      document.getElementById('loading-state').classList.add('hidden');
-      document.getElementById('error-state').classList.remove('hidden');
-    }
-
-    function renderData(data) {
-      document.getElementById('loading-state').classList.add('hidden');
-      document.getElementById('report-content').classList.remove('hidden');
-
-      // Top Metrics
-      document.getElementById('project-type').textContent = data.project_type || 'Unknown';
-      document.getElementById('gap-count').textContent = data.compliance_gap_count;
-
-      // Score Arc Animation
-      const scoreRing = document.getElementById('score-ring');
-      const scoreText = document.getElementById('score-value');
-
-      // Calculate stroke-dashoffset (283 is full circle)
-      const offset = 283 - (283 * data.score) / 100;
-
-      // Color logic
-      let strokeColor = '#ef4444'; // Red (Critical)
-      let scoreClass = 'text-red-500';
-      if (data.score >= 90) { strokeColor = '#10b981'; scoreClass = 'text-emerald-500'; } // Green
-      else if (data.score >= 80) { strokeColor = '#34d399'; scoreClass = 'text-emerald-400'; } // Light Green
-      else if (data.score >= 60) { strokeColor = '#eab308'; scoreClass = 'text-yellow-500'; } // Yellow
-      else if (data.score >= 40) { strokeColor = '#f97316'; scoreClass = 'text-orange-500'; } // Orange
-
-      scoreRing.style.stroke = strokeColor;
-      scoreText.classList.add(scoreClass);
-
-      // Animate arc and number
-      setTimeout(() => {
-        scoreRing.style.strokeDashoffset = offset;
-        animateValue(scoreText, 0, data.score, 1000);
-      }, 100);
-
-      // Enterprise Readiness
-      if (data.enterprise_ready) {
-        document.getElementById('enterprise-label').textContent = 'Ready';
-        const bg = document.getElementById('enterprise-icon-bg');
-        bg.className = 'w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500';
-        document.getElementById('enterprise-icon').outerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
-      }
-
-      // Findings List
-      const list = document.getElementById('findings-list');
-      if (data.findings && data.findings.length > 0) {
-        list.innerHTML = ''; // clear loading/existing
-        let isFirst = true;
-        data.findings.filter(f => !f.passed).forEach(f => {
-          // Strict alphanumeric + hyphen sanitization for rule and severity to prevent HTML/XSS injection
-          const safeRule = String(f.rule).replace(/[^A-Za-z0-9-]/g, '');
-          const safeSeverity = String(f.severity).replace(/[^A-Za-z0-9]/g, '');
-
-          let badgeColor = 'bg-red-500/10 text-red-500 border-red-500/20';
-          let border = 'border-red-500/10';
-
-          if (safeSeverity === 'HIGH') { badgeColor = 'bg-orange-500/10 text-orange-500 border-orange-500/20'; border = 'border-orange-500/10'; }
-          else if (safeSeverity === 'MEDIUM') { badgeColor = 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20'; border = 'border-yellow-500/10'; }
-
-          // Fetch rule details or fallback
-          const details = RULE_DETAILS[safeRule] || {
-            title: escapeHTML(f.rule), // Escape fallback title
-            category: 'Security Compliance',
-            impact: 'General Audit Control',
-            threat: 'Failed compliance check. Requires remediation to pass enterprise audit.',
-            remediation: 'Review configuration and apply industry-standard security settings.',
-            badCode: null,
-            goodCode: null,
-            sop: 'https://docs.aws.amazon.com/'
-          };
-
-          const displayClass = isFirst ? '' : 'hidden';
-          const rotateClass = isFirst ? 'rotate-180' : '';
-
-          list.innerHTML += `
-            <div class="rounded-2xl bg-zinc-900/40 border border-white/5 transition-all hover:bg-zinc-900/60 shadow-lg overflow-hidden" id="card-${safeRule}">
-              <!-- Clickable Header -->
-              <div class="p-5 cursor-pointer flex items-center justify-between gap-4 select-none hover:bg-white/[0.02] active:bg-white/[0.04] transition" onclick="toggleCard('${safeRule}')">
-                <div class="space-y-2 flex-1">
-                  <!-- Badges and Metadata -->
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2 py-0.5 rounded text-[9px] font-bold tracking-wider uppercase border ${badgeColor} shrink-0">${safeSeverity}</span>
-                    <span class="font-mono text-[10px] text-zinc-500 font-bold tracking-wider">${safeRule}</span>
-                    <span class="w-1 h-1 rounded-full bg-zinc-700"></span>
-                    <span class="text-[11px] font-medium text-zinc-400">${details.category}</span>
-                  </div>
-                  <!-- Finding Title -->
-                  <h4 class="font-bold text-white text-base tracking-tight">${details.title}</h4>
-                </div>
-                
-                <!-- Right Side Actions & Chevron -->
-                <div class="flex items-center gap-3">
-                  <span class="hidden md:inline-block text-[9px] px-2 py-0.5 rounded bg-white/5 border border-white/10 font-medium text-zinc-500 font-mono">${details.impact}</span>
-                  <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-zinc-400 border border-white/5 hover:bg-white/10 transition" id="chevron-box-${safeRule}">
-                    <svg id="chevron-svg-${safeRule}" class="w-4 h-4 transform transition-transform duration-200 ${rotateClass}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Collapsible Details Container -->
-              <div class="${displayClass} p-5 pt-0 space-y-4 border-t border-white/5 bg-black/10" id="details-${safeRule}">
-                <!-- Threat Description -->
-                <div class="space-y-1.5 pt-4">
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-red-400">Threat Scenario & Risk</span>
-                  <p class="text-sm text-zinc-300 leading-relaxed font-light">${details.threat}</p>
-                </div>
-
-                <!-- Remediation Instruction & Code Comparison -->
-                <div class="space-y-3 pt-2">
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Actionable Remediation</span>
-                  <p class="text-xs text-zinc-400 leading-relaxed">${details.remediation}</p>
-                  
-                  ${details.badCode || details.goodCode ? `
-                  <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 mt-2">
-                    ${details.badCode ? `
-                    <div class="bg-red-950/20 border border-red-500/10 rounded-xl overflow-hidden">
-                      <div class="px-4 py-1.5 bg-red-950/40 border-b border-red-500/10 text-[9px] font-bold text-red-400 uppercase tracking-widest flex items-center gap-1.5">
-                        <span class="w-1 h-1 rounded-full bg-red-500"></span> Non-Compliant
-                      </div>
-                      <pre class="p-4 font-mono text-[11px] text-red-200/80 overflow-x-auto select-all leading-relaxed whitespace-pre-wrap">${escapeHTML(details.badCode)}</pre>
-                    </div>
-                    ` : ''}
-                    ${details.goodCode ? `
-                    <div class="bg-emerald-950/20 border border-emerald-500/10 rounded-xl overflow-hidden">
-                      <div class="px-4 py-1.5 bg-emerald-950/40 border-b border-emerald-500/10 text-[9px] font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
-                        <span class="w-1 h-1 rounded-full bg-emerald-500"></span> Compliant (Secure)
-                      </div>
-                      <pre class="p-4 font-mono text-[11px] text-emerald-200/80 overflow-x-auto select-all leading-relaxed whitespace-pre-wrap">${escapeHTML(details.goodCode)}</pre>
-                    </div>
-                    ` : ''}
-                  </div>
-                  ` : ''}
-                </div>
-
-                <!-- Actions/SOP Link -->
-                <div class="flex justify-between items-center pt-2">
-                  <span class="md:hidden text-[9px] px-2 py-0.5 rounded bg-white/5 border border-white/10 font-medium text-zinc-500 font-mono">${details.impact}</span>
-                  <a href="${details.sop}" target="_blank" class="ml-auto px-3 py-1.5 bg-white/5 border border-white/10 hover:bg-white/10 rounded-lg text-xs font-semibold text-zinc-300 transition flex items-center gap-1.5">
-                    View Reference & SOP
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                  </a>
-                </div>
-              </div>
-            </div>
-          `;
-          isFirst = false;
-        });
-      } else {
-        list.innerHTML = '<p class="text-zinc-500 text-sm">No vulnerabilities detected.</p>';
-      }
-    }
-
-    // Toggle card expansion and animate chevron
-    function toggleCard(ruleId) {
-      const details = document.getElementById(`details-${ruleId}`);
-      const chevron = document.getElementById(`chevron-svg-${ruleId}`);
-      if (details.classList.contains('hidden')) {
-        details.classList.remove('hidden');
-        chevron.classList.add('rotate-180');
-      } else {
-        details.classList.add('hidden');
-        chevron.classList.remove('rotate-180');
-      }
-    }
-
-    // Number counter animation helper
-    function animateValue(obj, start, end, duration) {
-      let startTimestamp = null;
-      const step = (timestamp) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        obj.innerHTML = Math.floor(progress * (end - start) + start);
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
-        }
-      };
-      window.requestAnimationFrame(step);
-    }
-
-    // Form Submit
-    document.getElementById('lead-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const originalText = btn.innerHTML;
-      btn.innerHTML = '<div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div> Submitting...';
-      btn.disabled = true;
-
-      const val = parseInt(slider.value);
-      const payload = {
-        scan_id: scanId,
-        company_name: document.getElementById('company').value,
-        business_email: document.getElementById('email').value,
-        industry: document.getElementById('industry').value,
-        role: document.getElementById('role').value,
-        average_deal_size: tiers[val].label,
-        score: currentScanData?.score
-      };
-
-      try {
-        await fetch('/v1/leads', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        document.getElementById('lead-form').classList.add('hidden');
-        document.getElementById('success-state').classList.remove('hidden');
-      } catch (err) {
-        alert('Failed to submit. Please try again.');
-        btn.innerHTML = originalText;
-        btn.disabled = false;
-      }
-    });
-
-    init();
-  </script>
+  init();
+</script>
 </body>
-
 </html>

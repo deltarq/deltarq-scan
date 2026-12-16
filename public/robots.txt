@@ -1,34 +1,44 @@
 User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /internal/
+Allow: /scanner/
+Allow: /scanner/llms.txt
+Allow: /scanner/llms.md
+Disallow: /scanner/report/
+Disallow: /scanner/v1/
 
 # AI Crawlers
 User-agent: GPTBot
-Allow: /
-Allow: /llms.txt
-Allow: /llms.md
+Allow: /scanner/
+Allow: /scanner/llms.txt
+Allow: /scanner/llms.md
 
 User-agent: ChatGPT-User
-Allow: /
-Allow: /llms.txt
-Allow: /llms.md
+Allow: /scanner/
+Allow: /scanner/llms.txt
+Allow: /scanner/llms.md
+
+User-agent: OAI-SearchBot
+Allow: /scanner/
+Allow: /scanner/llms.txt
+Allow: /scanner/llms.md
 
 User-agent: PerplexityBot
-Allow: /
-Allow: /llms.txt
-Allow: /llms.md
+Allow: /scanner/
+Allow: /scanner/llms.txt
+Allow: /scanner/llms.md
 
 User-agent: ClaudeBot
-Allow: /
-Allow: /llms.txt
-Allow: /llms.md
+Allow: /scanner/
+Allow: /scanner/llms.txt
+Allow: /scanner/llms.md
+
+User-agent: Claude-SearchBot
+Allow: /scanner/
+Allow: /scanner/llms.txt
+Allow: /scanner/llms.md
 
 User-agent: Applebot-Extended
-Allow: /
-Allow: /llms.txt
-Allow: /llms.md
+Allow: /scanner/
+Allow: /scanner/llms.txt
+Allow: /scanner/llms.md
 
-Sitemap: https://deltarq-scan.vercel.app/sitemap.xml
-
+Sitemap: https://deltarq.com/sitemap.xml

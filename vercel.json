@@ -3,7 +3,13 @@
   "builds": [
     {
       "src": "server.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "public/**",
+          "tests/fixtures/**"
+        ]
+      }
     },
     {
       "src": "public/**",
@@ -11,6 +17,10 @@
     }
   ],
   "routes": [
+    {
+      "src": "/sample-security-pack",
+      "dest": "server.js"
+    },
     {
       "src": "/v1/scans",
       "dest": "server.js"
@@ -24,7 +34,15 @@
       "dest": "server.js"
     },
     {
+      "src": "/v1/db",
+      "dest": "server.js"
+    },
+    {
       "src": "/report/(.*)",
+      "dest": "server.js"
+    },
+    {
+      "src": "/soc-2-first-step",
       "dest": "server.js"
     },
     {

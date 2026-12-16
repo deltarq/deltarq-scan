@@ -1,210 +1,134 @@
-# deltarq-scan
+# DELTARQ Scan
 
-**Scan your startup's codebase and infrastructure for security gaps in 30 seconds.**
+DELTARQ Scan helps SaaS teams prepare a security review pack for buyers. It runs read-only configuration checks on a repository and exports a dated, redacted report with findings, remediation, and coverage. You can also request a root MFA check for an authorized AWS account.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-6C5CE7.svg)](https://opensource.org/licenses/MIT)
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933.svg)](https://nodejs.org/)
+## Install and try it
 
----
+Use Node.js 22.12 or later and npm. Install Git to enable repository checks. Install AWS CLI v2 only if you want the live root MFA check.
 
-```bash
-npx deltarq-scan
+```sh
+npm ci
+npm test
+node bin/deltarq-scan.js ./tests/fixtures --no-upload
+node bin/deltarq-scan.js ./tests/fixtures --output security-review.html
 ```
 
-`deltarq-scan` is a **local-first, zero-install, read-only** CLI security audit tool. It scans your repository (configurations, environment variables, IAM policies, git history) for critical security gaps that block enterprise deals, fail SOC 2 audits, or expose you to immediate breach.
+Run the commands from the checked-out repository. For regular use, pass a directory you own or have permission to assess. Omit the directory to scan the current working directory.
 
----
+Open `security-review.html` in your browser to review the pack before sharing. In the browser’s Print menu, choose **Save as PDF** and turn off **Headers and footers** to keep local file paths out of the PDF. For a public fixture demo served locally, run `npm run server` and open [the sample pack](http://localhost:3003/scanner/sample-security-pack). On the main website the scanner is mounted under `/scanner/`.
 
-## What it checks
+## Supported checks
 
-| Rule | Severity | What it catches |
-|------|----------|----------------|
-| `IAM-001` | 🔴 CRITICAL | Wildcard IAM policies (`Action: *`, `Resource: *`) |
-| `DB-001` | 🔴 CRITICAL | Postgres with no SSL on public endpoints |
-| `INFRA-001` | 🔴 CRITICAL | Docker containers running as root |
-| `INFRA-004` | 🔴 CRITICAL | Insecure CI/CD workflow (Dangerous `pull_request_target` in GitHub Actions) |
-| `IAM-002` | 🟠 HIGH | Hardcoded Cloud/API Secrets (AWS, Stripe, Slack, GitHub keys in `.env`) |
-| `INFRA-002` | 🟠 HIGH | Database ports exposed to all interfaces |
-| `INFRA-003` | 🟠 HIGH | Missing package lockfile (Deterministic builds/SOC 2 control) |
-| `LOG-001` | 🟠 HIGH | No structured audit trail / logging |
-| `IAM-003` | 🟡 MEDIUM | No MFA on AWS root account |
-| `DB-002` | 🟡 MEDIUM | No connection pool limits |
-| `GIT-001` | 🟡 MEDIUM | Secrets leaked in git history |
+| Check | What it evaluates |
+| --- | --- |
+| IAM-001 | An unconditional `Allow` with both `Action: "*"` and `Resource: "*"` in the same statement in supported local IAM JSON or CloudFormation, SAM, and Serverless template files. |
+| IAM-002 | AWS access-key pair, Stripe live key, Slack token, and GitHub token patterns in local environment files. Matches are based on format. |
+| IAM-003 | Presence of MFA on the password-enabled root user of one verified AWS account, with explicit opt-in. |
+| INFRA-001 | An explicitly configured root user or UID 0 in the final Dockerfile stage. Unknown base-image and named-user settings require review. |
+| INFRA-002 | Compose publication of common database ports on all host interfaces. |
+| INFRA-003 | Presence of a recognized lockfile alongside the root JavaScript package manifest. |
+| INFRA-004 | Presence of `pull_request_target` in a GitHub Actions workflow, recorded for manual review. |
+| DB-001 | PostgreSQL configuration that explicitly disables TLS. |
+| DB-002 | Static connection pool hints that require review of the driver or runtime configuration. |
+| LOG-001 | Application audit logging coverage flagged for runtime review when source is present. |
+| GIT-001 | Effective ignore rules for root `.env` and exact `.env` paths in the Git index or reachable local history. |
 
----
+## Run against an authorized AWS account
 
-## How it works
+First authenticate a trusted AWS CLI v2 profile for an authorized AWS environment, preferably an existing short-lived role session or IAM Identity Center profile. If your profile uses IAM Identity Center, refresh it with `aws sso login --profile deltarq-audit` when necessary. Supply the agreed account ID, profile, and region in the account's partition. The ID below is an example.
 
-1. **Runs entirely on your machine** — scans `.env`, `Dockerfile`, `docker-compose.yml`, IAM policies
-2. **Generates a security score** — 0-100 with grade (A-F) and enterprise readiness flag
-3. **Shows a rich terminal report** — color-coded findings with plain English explanations
-4. **Optionally uploads anonymous metadata** — only boolean pass/fail data, no secrets ever leave your machine
-
-```
-────────────────────────────────────────────────────────
-   DELTARQ Security Scanner v0.1.0
-   Scanning: /Users/you/my-startup
-────────────────────────────────────────────────────────
-
-   ✓ Detecting project type...           FastAPI + PostgreSQL
-   ⚠ Scanning configuration files...     3 issues found
-   ✓ Scanning IAM configuration...       1 issue found
-   ✓ Scanning database config...         No issues
-   ✓ Scanning git history...             Clean
-
-────────────────────────────────────────────────────────
-   YOUR SECURITY SCORE: 34/100   [F — Critical Exposure]
-────────────────────────────────────────────────────────
-
-   🔴 CRITICAL   IAM-001  Wildcard IAM policy detected
-                  → Any compromised service = full account takeover
-
-   🔴 CRITICAL   DB-001   Postgres unencrypted on public host
-                  → User data exposed to interception in transit
-
-   🟠 HIGH       LOG-001  No audit trail detected
-                  → You cannot detect or investigate a breach
-
-────────────────────────────────────────────────────────
-   ENTERPRISE READINESS: ✗ Not Ready
-   SOC 2 Gap Count: 3 controls failing
-────────────────────────────────────────────────────────
+```sh
+node bin/deltarq-scan.js ./my-service --aws-account 123456789012 --aws-profile deltarq-audit --aws-region us-east-1 --output aws-review.json
 ```
 
----
-
-## Usage
-
-```bash
-# Scan current directory
-npx deltarq-scan
-
-# Scan a specific project
-npx deltarq-scan ./my-project
-
-# Scan without upload prompt
-npx deltarq-scan --no-upload
-
-# Output JSON (for CI/CD pipelines)
-npx deltarq-scan --json
-
-# Verbose mode (see upload payload preview)
-npx deltarq-scan --verbose
-```
-
----
-
-## What data is uploaded?
-
-**Only if you consent.** And only this:
+The CLI calls STS `GetCallerIdentity` first. AWS requires no IAM permission grant for that call. DELTARQ compares the returned account to the requested one before attempting IAM `GetAccountSummary`. The only scanner permission to add is the read-only `iam:GetAccountSummary` action, which uses `Resource: "*"`. [STS GetCallerIdentity](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html) · [IAM GetAccountSummary](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetAccountSummary.html)
 
 ```json
 {
-  "scan_id": "uuid",
-  "score": 34,
-  "grade": "F",
-  "enterprise_ready": false,
-  "findings": [
-    { "rule": "IAM-001", "severity": "CRITICAL", "passed": false }
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow", "Action": "iam:GetAccountSummary", "Resource": "*" }
   ]
 }
 ```
 
-**What is NEVER uploaded:**
-- ❌ No `.env` values
-- ❌ No AWS keys or secrets  
-- ❌ No file contents
-- ❌ No IP addresses
-- ❌ No company name (unless you opt in on dashboard)
+The AWS subprocess uses the named profile, bounded retries, and a 20-second deadline per command. Override the deadline with `--aws-timeout` from 1 to 60 seconds. The scan uses the existing AWS CLI credential chain and disables EC2 instance metadata and custom AWS endpoints for these requests. Use trusted local profiles and credential helpers. AWS CLI may refresh its own session cache according to its configuration.
 
----
+## Reports and exit codes
 
-## Privacy & Security
-
-- **Open source** — read every line of code before running
-- **Read-only** — never modifies your files
-- **Local-first** — all scanning happens on your machine
-- **Consent-gated** — nothing leaves without your explicit `Y`
-- **MIT Licensed** — use it however you want
-
----
-
-## Development & Local Testing
-
-### 1. Setup
-```bash
-# Clone the repository
-git clone https://github.com/deltarq/deltarq-scan.git
-cd deltarq-scan
-
-# Install dependencies
-npm install
+```sh
+node bin/deltarq-scan.js ./my-service --json
+node bin/deltarq-scan.js ./my-service --output security-review.html
+node bin/deltarq-scan.js ./my-service --output audit-review.txt --no-upload
+node bin/deltarq-scan.js ./my-service --output audit-review.json --no-upload
 ```
 
-### 2. Run Scanner Locally
-```bash
-# Scan the current directory
-node bin/deltarq-scan.js
+The self-contained HTML pack is the buyer-facing format. Share the file or print it to PDF. Use the text export for a plain report and the versioned JSON export in CI. All formats include every check result and the evidence, remediation, and reference for each finding. Export requires a new destination file. The terminal shows a local map from resource numbers to relative filenames.
 
-# Scan mock test fixtures (no upload prompt)
-node bin/deltarq-scan.js ./tests/fixtures --no-upload
+| Status | Meaning |
+| --- | --- |
+| Passed | No failure condition was observed in the evaluated input. |
+| Failed | The input matched the check’s finding criteria. |
+| Skipped | The check was inapplicable, disabled, or had no supported input. |
+| Inconclusive | Inputs, permissions, request errors, or static evidence prevented a decision. |
+
+The exit code is `0` when the scan completes below the legacy alert threshold, `1` when unique finding severity deductions leave a score under 40, `2` for usage or execution errors, and `3` when an explicitly requested AWS check is inconclusive. Code `3` takes priority over `1`. Deductions are CRITICAL 40, HIGH 20, and MEDIUM 10 per unique rule. In CI, evaluate report coverage and findings against your own acceptance criteria.
+
+### Block new findings in pull requests
+
+Save a trusted JSON report from your main branch. Run the same scanner version against the proposed branch and compare it with that report.
+
+```sh
+# Scan the main branch checkout
+node bin/deltarq-scan.js ./main-checkout --output baseline.json --no-upload
+
+# Scan the pull request checkout
+node bin/deltarq-scan.js ./pr-checkout --baseline baseline.json --json
 ```
 
-### 3. Test Global CLI Command Locally (`npm link`)
-Before publishing to the npm registry, you can test the global `npx deltarq-scan` command in any directory on your computer by linking it:
-```bash
-# 1. In the deltarq-scan project root, run:
-npm link
+With `--baseline`, exit code `1` means a local rule gained its first finding or its finding count increased. An unchanged backlog leaves the gate open. A newly inconclusive scan or a previously evaluated rule that becomes skipped produces exit code `3` when there is no finding increase. Invalid baselines or scan execution errors return `2`.
 
-# 2. Go to any other directory/project folder and run:
-npx deltarq-scan
-# or simply:
-deltarq-scan
-```
+Use a complete schema-1 JSON report up to 2 MiB from the same project and scan scope. In CI, take the baseline from a trusted branch or job artifact and keep the scanner command under trusted control. Comparison uses per-rule finding counts. Two different resources can produce the same count, so review the full report when exact resource tracking matters. Baseline mode covers local checks and disables dashboard sharing.
 
-### 4. Test Full Upload Pipeline Locally
-You can spin up a local Express server and test uploader integration directly.
+### Sample finding
 
-**Terminal 1: Start Dashboard API Server**
-```bash
-npm run server
-```
+**CRITICAL · IAM-001 · Unconditional wildcard IAM statement**
 
-**Terminal 2: Run Scan & Upload to Local Server**
-* **Windows (PowerShell)**:
-  ```powershell
-  $env:DELTARQ_API_URL="http://localhost:3000/v1/scans"; $env:DELTARQ_DASHBOARD_URL="http://localhost:3000"; node bin/deltarq-scan.js ./tests/fixtures
-  ```
-* **Mac/Linux (Bash)**:
-  ```bash
-  DELTARQ_API_URL="http://localhost:3000/v1/scans" DELTARQ_DASHBOARD_URL="http://localhost:3000" node bin/deltarq-scan.js ./tests/fixtures
-  ```
+- **Affected resource** IAM configuration file #3
+- **Issue and evidence** One `Allow` statement contains both `Action: "*"` and `Resource: "*"` with no condition.
+- **Potential business impact** If the policy is deployed and effective, a compromised identity could access sensitive data, change infrastructure, or incur costs.
+- **Remediation** Limit both actions and resources to workload needs, and review effective permissions before deployment.
+- **Reference** [AWS IAM least-privilege guidance](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege)
 
-### 5. Run Automated Unit Tests
-```bash
-# Run Vitest test runner
-npm test
-```
+## Troubleshooting
 
----
+| Symptom | What to check |
+| --- | --- |
+| Invalid arguments | Run with `--help`. Use one target directory and supply all three AWS flags together. |
+| AWS CLI unavailable or credentials expired | Confirm `aws --version` reports CLI v2 and the named profile has an active session. |
+| AWS account mismatch | Verify the AWS CLI profile and intended account. The IAM request was skipped. |
+| AWS access denied | Check the role’s `iam:GetAccountSummary` grant, permissions boundaries, and organization restrictions. |
+| AWS request timeout | Verify connectivity to AWS and the credential provider. Increase `--aws-timeout` for slow connections. |
+| Unreadable or unsupported input | Use the terminal’s resource map to locate the file. Check permissions, syntax, and the 2 MiB file limit. |
+| Git results unavailable | Use a repository root and check that Git is installed. Fetching additional history is outside the scanner's scope. |
+| Export already exists | Choose a new destination filename. |
+| Dashboard missing the full report | The dashboard receives only metadata. Export a text or JSON report for individual resources, coverage, and evidence. |
 
-## Production Deployment
+## Known limitations
 
-### 1. Database Setup (Supabase)
-Create a project on [Supabase](https://supabase.com) and copy the SQL code inside [supabase_schema.sql](supabase_schema.sql) into the **Supabase SQL Editor**, then click **Run**. This instantiates the `scans` and `leads` tables with pre-configured Row-Level Security (RLS) rules.
+- IAM template coverage is limited to recognized filenames and literal inline policy shapes. The scanner does not expand macros, deploy templates, inspect attached policies, or compute effective permissions.
+- Live AWS coverage consists of the root MFA check for one account. IAM user drift, CloudTrail, other AWS services, and account-wide inventory are outside the current coverage.
+- Runtime access, network reachability, credential validity, GitHub job behavior, effective Docker settings, and SOC 2 control effectiveness require separate evidence. The pack is a scan snapshot. Buyer questionnaires and certification need a separate review.
+- Environment checks cover supported key patterns and use the file's declared values. Compose checks do not resolve variables, overlay files, host rules, or image internals. Git checks exact `.env` paths in available local history, without examining historical file contents.
 
-### 2. Host Backend & Dashboard (Vercel)
-Deploy the unified Express server and static dashboard using the Vercel CLI from the root folder:
-```bash
-vercel --prod
-```
-Be sure to set the following **Environment Variables** on your Vercel Dashboard:
-- `DATA_LAYER_ENDPOINT` = your-supabase-project-url
-- `DATA_LAYER_ANON_KEY` = your-supabase-public-anon-key (or `DATA_LAYER_SERVICE_ROLE_KEY` for higher privilege)
-- `DELTARQ_DASHBOARD_URL` = your-deployed-vercel-domain (e.g. `https://deltarq-scan.vercel.app`)
+## Security and privacy
 
----
+The scan reads local configuration and makes no changes to the target or AWS infrastructure. A report export is the only requested file write. Generated reports use per-run resource aliases and fixed evidence descriptions. They omit credential values, file contents, paths, account IDs, ARNs, endpoint values, and raw AWS errors. Resource locations appear in human-readable terminal output on the local machine, so treat saved terminal logs as local operational data.
+
+Optional dashboard sharing requires an explicit **y** in an interactive terminal. HTML exports, AWS-enabled scans, JSON output, baseline mode, and `--no-upload` disable the sharing prompt. The HTML pack opens offline and contains no scripts or external assets. Shared dashboard metadata consists of a random scan ID, timestamp, project type, score derived from observed findings, and rule identifiers with their statuses and severities. Anyone with the report link can view it. The optional dashboard contact form collects contact information separately when submitted. Use local exports for sensitive assessments.
+
+For dashboard development, run `npm run server` and set `DELTARQ_API_URL=http://localhost:3003/v1/scans` and `DELTARQ_DASHBOARD_URL=http://localhost:3003` in the shell running the CLI. The local server binds to loopback and uses temporary in-memory reports when no database is configured. For Supabase-backed storage, set `DATA_LAYER_ENDPOINT` and the server-only `DATA_LAYER_SERVICE_ROLE_KEY` in Vercel. The legacy `GOOGLE_SCRIPT_URL` backend also remains supported as a fallback. Review the policy changes in [supabase_schema.sql](supabase_schema.sql) before applying them to an existing deployment. Older deployed databases with the original broad policies need those policies updated separately.
 
 ## License
 
-MIT — [DELTARQ](https://deltarq.io)
+MIT, as declared in [package.json](package.json).
