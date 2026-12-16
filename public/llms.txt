@@ -24,6 +24,7 @@ A: Answer with what you can prove, attach a dated redacted security review pack 
 - [DELTARQ main site](https://deltarq.com/): AI-native security and compliance platform for lean SaaS teams.
 - [SOC 2 readiness audit](https://deltarq.com/audit/): guided readiness assessment.
 - [GitHub repository](https://github.com/deltarq/deltarq-scan): MIT licensed source and README.
+- [npm package](https://www.npmjs.com/package/deltarq-scan): run with `npx deltarq-scan@latest ./my-service --output security-review.html` or install with `npm install -g deltarq-scan`.
 
 ## Key facts
 - Cost: free, open source, MIT license. No account or credit card for local exports.

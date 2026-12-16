@@ -74,7 +74,7 @@
     "applicationCategory": "SecurityApplication",
     "applicationSubCategory": "Developer CLI",
     "operatingSystem": "Windows, macOS, Linux",
-    "softwareVersion": "0.1.0",
+    "softwareVersion": "0.1.1",
     "license": "https://opensource.org/licenses/MIT",
     "isAccessibleForFree": true,
     "brand": { "@type": "Brand", "name": "DELTARQ" },
@@ -108,7 +108,7 @@
         "@type": "HowToStep",
         "position": 1,
         "name": "Run a read-only scan on your repository",
-        "text": "Clone the DELTARQ SCAN repository, then run node bin/deltarq-scan.js on a repository you are authorized to review. The scan reads local configuration and makes no changes.",
+        "text": "Run npx deltarq-scan@latest on a repository you are authorized to review, or install the CLI with npm install -g deltarq-scan. The scan reads local configuration and makes no changes.",
         "url": "https://deltarq.com/scanner/#run"
       },
       {
@@ -422,13 +422,24 @@
 
     /* Run */
     .run { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
-    .terminal { border-radius: 1.15rem; overflow: hidden; background: var(--deep); box-shadow: var(--shadow); }
-    .terminal-bar { display: flex; align-items: center; justify-content: space-between; padding: .65rem .95rem; border-bottom: 1px solid rgba(255,255,255,.1); color: #9db2c4; font-size: .72rem; font-weight: 700; }
-    .terminal-bar .dots { display: flex; gap: .35rem; }
-    .terminal-bar .dots i { width: .5rem; height: .5rem; border-radius: 50%; background: rgba(255,255,255,.22); display: block; }
-    .copy { border: 1px solid rgba(255,255,255,.22); background: transparent; color: #dbe9f4; font: inherit; font-size: .68rem; padding: .25rem .6rem; border-radius: 999px; cursor: pointer; }
-    .copy:hover { background: rgba(255,255,255,.1); }
-    .commands { margin: 0; overflow: auto; padding: 1.2rem 1.35rem; color: #dbe9f4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84rem; line-height: 1.8; }
+    .terminal { border-radius: 1.15rem; overflow: hidden; background: linear-gradient(180deg, #0c1928 0%, #07111b 100%); border: 1px solid rgba(255,255,255,.09); box-shadow: 0 32px 70px -32px rgba(6,16,28,.75), inset 0 1px 0 rgba(255,255,255,.06); }
+    .terminal-bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .75rem; padding: .72rem .95rem; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); }
+    .terminal-bar .dots { display: flex; gap: .4rem; }
+    .terminal-bar .dots i { width: .68rem; height: .68rem; border-radius: 50%; display: block; }
+    .terminal-bar .dots i:nth-child(1) { background: #ff5f57; }
+    .terminal-bar .dots i:nth-child(2) { background: #febc2e; }
+    .terminal-bar .dots i:nth-child(3) { background: #28c840; }
+    .terminal-title { text-align: center; font-size: .72rem; font-weight: 600; color: #8fa6b9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .terminal-title b { color: #e6f0f8; font-weight: 700; }
+    .term-tabs { display: flex; flex-wrap: wrap; gap: .35rem; padding: .65rem .95rem 0; }
+    .term-tab { border: 1px solid transparent; background: transparent; color: #8fa6b9; font: inherit; font-size: .7rem; font-weight: 700; padding: .34rem .78rem; border-radius: 999px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+    .term-tab:hover { color: #fff; background: rgba(255,255,255,.07); }
+    .term-tab[aria-selected="true"] { color: #fff; background: rgba(239,125,202,.18); border-color: rgba(239,125,202,.45); }
+    .copy { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.04); color: #dbe9f4; font: inherit; font-size: .68rem; padding: .28rem .68rem; border-radius: 999px; cursor: pointer; transition: background .15s, border-color .15s; }
+    .copy:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); }
+    .terminal-body { padding: .35rem 0 .55rem; }
+    .terminal-pane[hidden] { display: none; }
+    .commands { margin: 0; overflow: auto; padding: 1rem 1.35rem 1.1rem; color: #dbe9f4; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.85; }
     .commands .c { color: var(--pink); }
     .commands .d { color: #7f98ad; }
     .run-list { list-style: none; padding: 0; margin: 1.3rem 0 0; display: grid; gap: .75rem; }
@@ -527,10 +538,10 @@
         <small>Scan</small>
       </a>
       <nav aria-label="Main navigation">
+        <a href="#run">Run it</a>
         <a href="#first-steps">First steps</a>
         <a href="#reply">What to send</a>
         <a href="#checks">What it checks</a>
-        <a href="#run">Run it</a>
         <a href="#faq">FAQ</a>
         <a href="/scanner/sample-security-pack">Sample pack</a>
         <a href="https://github.com/deltarq/deltarq-scan" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -539,10 +550,10 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">☰</button>
     </header>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#run">Run it</a>
       <a href="#first-steps">First steps</a>
       <a href="#reply">What to send</a>
       <a href="#checks">What it checks</a>
-      <a href="#run">Run it</a>
       <a href="#faq">FAQ</a>
       <a href="/scanner/sample-security-pack">Sample pack</a>
       <a href="https://github.com/deltarq/deltarq-scan" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -619,6 +630,89 @@
         <div><strong>One command</strong><span>First proof in about a minute</span></div>
         <div><strong>Honest coverage</strong><span>Skipped never reads as passed</span></div>
         <div><strong>Local-first</strong><span>MIT licensed, read-only CLI</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-title">
+      <div class="run">
+        <div>
+          <span class="eyebrow"><i aria-hidden="true"></i>Quick start</span>
+          <h2 id="run-title">Create your first pack</h2>
+          <p class="lede">Use Node.js 22.12 or later. Run one command with npm. No clone and no global install needed. Install Git for repository checks.</p>
+          <ul class="run-list">
+            <li><span><strong>One command with npm</strong>: run <code>npx deltarq-scan@latest ./my-service --output security-review.html</code> from your terminal. To scan the current folder, use <code>.</code>.</span></li>
+            <li><span><strong>Open the exported HTML</strong> in your browser, review it, and print it to PDF with headers and footers off.</span></li>
+            <li><span><strong>Nothing leaves your machine</strong> unless you approve dashboard sharing in an interactive terminal. HTML exports never upload.</span></li>
+            <li><span><strong>Bring it back to CI</strong> with JSON reports and <code>--baseline baseline.json</code>.</span></li>
+          </ul>
+          <div class="actions">
+            <a class="button primary" href="https://www.npmjs.com/package/deltarq-scan" target="_blank" rel="noopener noreferrer">View npm package <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://github.com/deltarq/deltarq-scan#readme" target="_blank" rel="noopener noreferrer">Read the docs <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://deltarq.com/audit/" target="_blank" rel="noopener noreferrer">Try the SOC 2 Audit <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="terminal" aria-label="Terminal quick start">
+          <div class="terminal-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal-title"><b>deltarq-scan</b> <span id="term-shell">· zsh</span></span>
+            <button class="copy" type="button" id="copy-commands">Copy</button>
+          </div>
+          <div class="term-tabs" role="tablist" aria-label="Choose your shell">
+            <button class="term-tab" type="button" role="tab" id="tab-macos" aria-controls="pane-macos" aria-selected="true" data-shell="zsh">macOS</button>
+            <button class="term-tab" type="button" role="tab" id="tab-linux" aria-controls="pane-linux" aria-selected="false" tabindex="-1" data-shell="bash">Linux</button>
+            <button class="term-tab" type="button" role="tab" id="tab-windows" aria-controls="pane-windows" aria-selected="false" tabindex="-1" data-shell="PowerShell">Windows</button>
+          </div>
+          <div class="terminal-body">
+            <pre class="commands terminal-pane" id="pane-macos" role="tabpanel" aria-labelledby="tab-macos"><code><span class="d"># One command with npm. No clone or install needed.</span>
+npx deltarq-scan@latest ./my-service --output security-review.html
+
+<span class="d"># Optional: install the CLI globally</span>
+npm install -g deltarq-scan
+deltarq-scan ./my-service --output security-review.html
+
+<span class="d"># Scan the current folder</span>
+deltarq-scan . --output security-review.html
+
+<span class="d"># Optional: check AWS root MFA (one account, opt-in)</span>
+deltarq-scan ./my-service --aws-account 123456789012 \
+  --aws-profile deltarq-audit --aws-region us-east-1
+
+<span class="d"># Optional: pull request gate against a baseline</span>
+deltarq-scan ./pr-checkout --baseline baseline.json --json</code></pre>
+            <pre class="commands terminal-pane" id="pane-linux" role="tabpanel" aria-labelledby="tab-linux" hidden><code><span class="d"># One command with npm. No clone or install needed.</span>
+npx deltarq-scan@latest ./my-service --output security-review.html
+
+<span class="d"># Optional: install the CLI globally</span>
+sudo npm install -g deltarq-scan
+deltarq-scan ./my-service --output security-review.html
+
+<span class="d"># Scan the current folder</span>
+deltarq-scan . --output security-review.html
+
+<span class="d"># Optional: check AWS root MFA (one account, opt-in)</span>
+deltarq-scan ./my-service --aws-account 123456789012 \
+  --aws-profile deltarq-audit --aws-region us-east-1
+
+<span class="d"># Optional: pull request gate against a baseline</span>
+deltarq-scan ./pr-checkout --baseline baseline.json --json</code></pre>
+            <pre class="commands terminal-pane" id="pane-windows" role="tabpanel" aria-labelledby="tab-windows" hidden><code><span class="d"># One command with npm. No clone or install needed.</span>
+npx deltarq-scan@latest .\my-service --output security-review.html
+
+<span class="d"># Optional: install the CLI globally</span>
+npm install -g deltarq-scan
+deltarq-scan .\my-service --output security-review.html
+
+<span class="d"># Scan the current folder</span>
+deltarq-scan . --output security-review.html
+
+<span class="d"># Optional: check AWS root MFA (one account, opt-in)</span>
+deltarq-scan .\my-service --aws-account 123456789012 `
+  --aws-profile deltarq-audit --aws-region us-east-1
+
+<span class="d"># Optional: pull request gate against a baseline</span>
+deltarq-scan .\pr-checkout --baseline baseline.json --json</code></pre>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -806,49 +900,6 @@ Best,
       </div>
     </section>
 
-    <section class="section" id="run" aria-labelledby="run-title">
-      <div class="run">
-        <div>
-          <span class="eyebrow"><i aria-hidden="true"></i>Quick start</span>
-          <h2 id="run-title">Create your first pack</h2>
-          <p class="lede">Use Node.js 22.12 or later. Install Git for repository checks. Start with the included demo, then point the scanner at a repository you are authorized to review.</p>
-          <ul class="run-list">
-            <li><span><strong>Open the exported HTML</strong> in your browser, review it, and print it to PDF with headers and footers off.</span></li>
-            <li><span><strong>Nothing leaves your machine</strong> unless you approve dashboard sharing in an interactive terminal. HTML exports never upload.</span></li>
-            <li><span><strong>Bring it back to CI</strong> with JSON reports and <code>--baseline baseline.json</code>.</span></li>
-          </ul>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/deltarq/deltarq-scan#readme" target="_blank" rel="noopener noreferrer">Read the docs <span aria-hidden="true">↗</span></a>
-            <a class="button" href="https://deltarq.com/audit/" target="_blank" rel="noopener noreferrer">Try the SOC 2 Audit <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="terminal">
-          <div class="terminal-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span>terminal</span>
-            <button class="copy" type="button" id="copy-commands">Copy commands</button>
-          </div>
-          <pre class="commands" id="commands" aria-label="Terminal commands to run DELTARQ SCAN"><code><span class="d"># Clone and install</span>
-git clone https://github.com/deltarq/deltarq-scan.git
-cd deltarq-scan
-npm ci
-
-<span class="d"># Scan the demo fixtures</span>
-node bin/deltarq-scan.js ./tests/fixtures --output security-review.html
-
-<span class="d"># Scan your own repository</span>
-node bin/deltarq-scan.js ./my-service --output security-review.html
-
-<span class="d"># Optional: check AWS root MFA (one account, opt-in)</span>
-node bin/deltarq-scan.js ./my-service --aws-account 123456789012 \
-  --aws-profile deltarq-audit --aws-region us-east-1
-
-<span class="d"># Optional: pull request gate against a baseline</span>
-node bin/deltarq-scan.js ./pr-checkout --baseline baseline.json --json</code></pre>
-        </div>
-      </div>
-    </section>
-
     <section class="section" aria-labelledby="compare-title">
       <span class="eyebrow"><i aria-hidden="true"></i>Where it fits</span>
       <h2 id="compare-title">A fast first step, not a shortcut past the audit.</h2>
@@ -1003,13 +1054,37 @@ node bin/deltarq-scan.js ./pr-checkout --baseline baseline.json --json</code></p
     toggle.setAttribute('aria-expanded', 'false');
     toggle.textContent = '☰';
   }));
+  const termTabs = Array.from(document.querySelectorAll('.term-tab'));
+  const termPanes = Array.from(document.querySelectorAll('.terminal-pane'));
+  const termShell = document.getElementById('term-shell');
+  function selectTermTab(tab) {
+    termTabs.forEach((item) => {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+    termPanes.forEach((pane) => { pane.hidden = pane.id !== tab.getAttribute('aria-controls'); });
+    if (termShell && tab.dataset.shell) termShell.textContent = '· ' + tab.dataset.shell;
+  }
+  termTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTermTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const step = event.key === 'ArrowRight' ? 1 : termTabs.length - 1;
+      const next = termTabs[(index + step) % termTabs.length];
+      selectTermTab(next);
+      next.focus();
+    });
+  });
   const copyButton = document.getElementById('copy-commands');
   copyButton?.addEventListener('click', async () => {
-    const text = document.getElementById('commands').innerText;
+    const activePane = document.querySelector('.terminal-pane:not([hidden])');
+    const text = activePane ? activePane.innerText : '';
     try {
       await navigator.clipboard.writeText(text);
       copyButton.textContent = 'Copied';
-      setTimeout(() => { copyButton.textContent = 'Copy commands'; }, 1800);
+      setTimeout(() => { copyButton.textContent = 'Copy'; }, 1800);
     } catch {
       copyButton.textContent = 'Select and copy';
     }

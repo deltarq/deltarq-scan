@@ -2,9 +2,26 @@
 
 DELTARQ Scan helps SaaS teams prepare a security review pack for buyers. It runs read-only configuration checks on a repository and exports a dated, redacted report with findings, remediation, and coverage. You can also request a root MFA check for an authorized AWS account.
 
-## Install and try it
+## Install and run
 
 Use Node.js 22.12 or later and npm. Install Git to enable repository checks. Install AWS CLI v2 only if you want the live root MFA check.
+
+Run one command. No clone and no global install needed:
+
+```sh
+npx deltarq-scan@latest ./my-service --output security-review.html
+```
+
+Or install the CLI globally:
+
+```sh
+npm install -g deltarq-scan
+deltarq-scan ./my-service --output security-review.html
+```
+
+Pass a directory you own or have permission to assess. Omit the directory to scan the current working directory.
+
+Working on the scanner itself:
 
 ```sh
 npm ci
@@ -12,8 +29,6 @@ npm test
 node bin/deltarq-scan.js ./tests/fixtures --no-upload
 node bin/deltarq-scan.js ./tests/fixtures --output security-review.html
 ```
-
-Run the commands from the checked-out repository. For regular use, pass a directory you own or have permission to assess. Omit the directory to scan the current working directory.
 
 Open `security-review.html` in your browser to review the pack before sharing. In the browser’s Print menu, choose **Save as PDF** and turn off **Headers and footers** to keep local file paths out of the PDF. For a public fixture demo served locally, run `npm run server` and open [the sample pack](http://localhost:3003/scanner/sample-security-pack). On the main website the scanner is mounted under `/scanner/`.
 
@@ -38,7 +53,7 @@ Open `security-review.html` in your browser to review the pack before sharing. I
 First authenticate a trusted AWS CLI v2 profile for an authorized AWS environment, preferably an existing short-lived role session or IAM Identity Center profile. If your profile uses IAM Identity Center, refresh it with `aws sso login --profile deltarq-audit` when necessary. Supply the agreed account ID, profile, and region in the account's partition. The ID below is an example.
 
 ```sh
-node bin/deltarq-scan.js ./my-service --aws-account 123456789012 --aws-profile deltarq-audit --aws-region us-east-1 --output aws-review.json
+deltarq-scan ./my-service --aws-account 123456789012 --aws-profile deltarq-audit --aws-region us-east-1 --output aws-review.json
 ```
 
 The CLI calls STS `GetCallerIdentity` first. AWS requires no IAM permission grant for that call. DELTARQ compares the returned account to the requested one before attempting IAM `GetAccountSummary`. The only scanner permission to add is the read-only `iam:GetAccountSummary` action, which uses `Resource: "*"`. [STS GetCallerIdentity](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html) · [IAM GetAccountSummary](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetAccountSummary.html)
@@ -57,10 +72,10 @@ The AWS subprocess uses the named profile, bounded retries, and a 20-second dead
 ## Reports and exit codes
 
 ```sh
-node bin/deltarq-scan.js ./my-service --json
-node bin/deltarq-scan.js ./my-service --output security-review.html
-node bin/deltarq-scan.js ./my-service --output audit-review.txt --no-upload
-node bin/deltarq-scan.js ./my-service --output audit-review.json --no-upload
+deltarq-scan ./my-service --json
+deltarq-scan ./my-service --output security-review.html
+deltarq-scan ./my-service --output audit-review.txt --no-upload
+deltarq-scan ./my-service --output audit-review.json --no-upload
 ```
 
 The self-contained HTML pack is the buyer-facing format. Share the file or print it to PDF. Use the text export for a plain report and the versioned JSON export in CI. All formats include every check result and the evidence, remediation, and reference for each finding. Export requires a new destination file. The terminal shows a local map from resource numbers to relative filenames.
@@ -80,10 +95,10 @@ Save a trusted JSON report from your main branch. Run the same scanner version a
 
 ```sh
 # Scan the main branch checkout
-node bin/deltarq-scan.js ./main-checkout --output baseline.json --no-upload
+deltarq-scan ./main-checkout --output baseline.json --no-upload
 
 # Scan the pull request checkout
-node bin/deltarq-scan.js ./pr-checkout --baseline baseline.json --json
+deltarq-scan ./pr-checkout --baseline baseline.json --json
 ```
 
 With `--baseline`, exit code `1` means a local rule gained its first finding or its finding count increased. An unchanged backlog leaves the gate open. A newly inconclusive scan or a previously evaluated rule that becomes skipped produces exit code `3` when there is no finding increase. Invalid baselines or scan execution errors return `2`.
