@@ -135,8 +135,8 @@ describe('Dashboard metadata boundary', () => {
       const url = origin + '/v1/scans';
       const home = await (await fetch(origin + '/')).text();
       expect(home).toContain('A security review pack you can send to buyers.');
-      expect(home).toContain('href="/scanner/sample-security-pack"');
-      expect(home).toContain('href="/scanner/soc-2-first-step"');
+      expect(home).toContain('href="sample-security-pack"');
+      expect(home).toContain('href="soc-2-first-step"');
       const guide = await fetch(origin + '/soc-2-first-step');
       expect(guide.status).toBe(200);
       expect(await guide.text()).toContain('Buyer asked for SOC 2? Do this first.');

@@ -10,9 +10,9 @@
   <meta name="author" content="DELTARQ">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://deltarq.com/scanner/">
-  <link rel="icon" type="image/png" href="/scanner/deltarq-logo.png">
-  <link rel="alternate" type="text/plain" title="AI brief for DELTARQ SCAN" href="/scanner/llms.txt">
-  <link rel="alternate" type="text/markdown" title="Full AI brief for DELTARQ SCAN" href="/scanner/llms.md">
+  <link rel="icon" type="image/png" href="deltarq-logo.png">
+  <link rel="alternate" type="text/plain" title="AI brief for DELTARQ SCAN" href="llms.txt">
+  <link rel="alternate" type="text/markdown" title="Full AI brief for DELTARQ SCAN" href="llms.md">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DELTARQ">
   <meta property="og:title" content="Buyer Asked for SOC 2? Free Security Review Pack | DELTARQ SCAN">
@@ -25,7 +25,7 @@
   <meta name="twitter:image" content="https://deltarq.com/scanner/wave-cta.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="/scanner/deltarq-logo.png" as="image">
+  <link rel="preload" href="deltarq-logo.png" as="image">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
@@ -248,7 +248,7 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    body { margin: 0; overflow-x: hidden; background: var(--paper); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     h1, h2, h3, h4, p { margin: 0; }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-underline-offset: .2em; }
@@ -275,7 +275,7 @@
     .mobile-nav .nav-cta { margin-top: .9rem; text-align: center; border: 0; border-radius: 999px; }
 
     /* Hero */
-    .hero-band { position: relative; overflow: hidden; background:
+    .hero-band { position: relative; overflow: hidden; margin-inline: calc(50% - 50vw); padding-inline: max(1.5rem, calc(50vw - 36rem)); background:
       radial-gradient(60rem 32rem at 88% -10%, rgba(239,125,202,.18), transparent 60%),
       radial-gradient(50rem 30rem at -10% 20%, rgba(102,163,207,.18), transparent 60%),
       linear-gradient(180deg, #f4f8fc 0%, #ffffff 78%); }
@@ -533,7 +533,7 @@
   <div class="wrap">
     <header class="nav">
       <a class="brand" href="https://deltarq.com/" aria-label="DELTARQ home" target="_blank" rel="noopener noreferrer">
-        <img src="/scanner/deltarq-logo.png" alt="" width="32" height="32">
+        <img src="deltarq-logo.png" alt="" width="32" height="32">
         <b>deltarq</b>
         <small>Scan</small>
       </a>
@@ -543,7 +543,7 @@
         <a href="#reply">What to send</a>
         <a href="#checks">What it checks</a>
         <a href="#faq">FAQ</a>
-        <a href="/scanner/sample-security-pack">Sample pack</a>
+        <a href="sample-security-pack">Sample pack</a>
         <a href="https://github.com/deltarq/deltarq-scan" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="nav-cta" href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Book a review</a>
       </nav>
@@ -555,7 +555,7 @@
       <a href="#reply">What to send</a>
       <a href="#checks">What it checks</a>
       <a href="#faq">FAQ</a>
-      <a href="/scanner/sample-security-pack">Sample pack</a>
+      <a href="sample-security-pack">Sample pack</a>
       <a href="https://github.com/deltarq/deltarq-scan" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a class="nav-cta" href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Book a review</a>
     </nav>
@@ -571,7 +571,7 @@
           <h1 id="hero-title">A security review pack you can send to buyers.</h1>
           <p class="intro">Your buyer asked for SOC 2? Start here. <strong>DELTARQ SCAN</strong> runs a read-only scan on your repository and exports a dated, redacted security review pack with real findings, fixes, and honest check coverage. Your code, secrets, and paths stay on your machine.</p>
           <div class="actions">
-            <a class="button primary" href="/scanner/sample-security-pack">View sample pack <span aria-hidden="true">→</span></a>
+            <a class="button primary" href="sample-security-pack">View sample pack <span aria-hidden="true">→</span></a>
             <a class="button" href="#run">Run it locally</a>
           </div>
           <div class="hero-badge"><strong>Free forever</strong> · MIT licensed · no account, no credit card</div>
@@ -611,7 +611,7 @@
                 </ul>
                 <div class="pack-foot">
                   <span>Evidence, fixes, and coverage inside</span>
-                  <a href="/scanner/sample-security-pack">Open sample ↗</a>
+                  <a href="sample-security-pack">Open sample ↗</a>
                 </div>
               </div>
             </div>
@@ -732,7 +732,7 @@ deltarq-scan .\pr-checkout --baseline baseline.json --json</code></pre>
             <span class="num">2</span>
             <h3>Send the Security Review Pack</h3>
             <p>Export a dated, redacted HTML pack with findings, remediation steps, and coverage. Print it to PDF or share the file as it is.</p>
-            <a href="/scanner/sample-security-pack">Open the sample pack ↗</a>
+            <a href="sample-security-pack">Open the sample pack ↗</a>
           </article>
           <article class="step">
             <span class="num">3</span>
@@ -741,7 +741,7 @@ deltarq-scan .\pr-checkout --baseline baseline.json --json</code></pre>
             <a href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Book a review ↗</a>
           </article>
         </div>
-        <p style="margin-top:1.1rem;font-size:.88rem;">Prefer a written guide? Read <a href="/scanner/soc-2-first-step" style="color:var(--pink-ink);font-weight:700;text-decoration:none;">Buyer asked for SOC 2: the first step</a>.</p>
+        <p style="margin-top:1.1rem;font-size:.88rem;">Prefer a written guide? Read <a href="soc-2-first-step" style="color:var(--pink-ink);font-weight:700;text-decoration:none;">Buyer asked for SOC 2: the first step</a>.</p>
       </div>
     </section>
 
@@ -1003,12 +1003,12 @@ Best,
         <h2 id="cta-title">Your buyer asked for SOC 2. Send something real today.</h2>
         <p>Run DELTARQ SCAN on your repo, export the pack, and reply to your buyer with evidence. Then let DELTARQ help you close the rest of the path.</p>
         <div class="actions">
-          <a class="button primary" href="/scanner/sample-security-pack">View sample pack <span aria-hidden="true">→</span></a>
+          <a class="button primary" href="sample-security-pack">View sample pack <span aria-hidden="true">→</span></a>
           <a class="button" href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Book a review <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="cta-art">
-        <img src="/scanner/wave-cta.webp" alt="Abstract DELTARQ wave artwork" loading="lazy" width="800" height="500">
+        <img src="wave-cta.webp" alt="Abstract DELTARQ wave artwork" loading="lazy" width="800" height="500">
       </div>
     </section>
   </main>
@@ -1017,20 +1017,20 @@ Best,
     <div class="foot-top">
       <div class="foot-brand-wrap">
         <div class="foot-brand">
-          <img src="/scanner/deltarq-logo.png" alt="" width="30" height="30">
+          <img src="deltarq-logo.png" alt="" width="30" height="30">
           <b>deltarq</b>
           <p>DELTARQ SCAN is the free, local-first scanner from DELTARQ. Buyers get proof. Founders keep their code.</p>
         </div>
       </div>
       <div class="foot-links">
         <a href="https://deltarq.com/" target="_blank" rel="noopener noreferrer">deltarq.com</a>
-        <a href="/scanner/soc-2-first-step">SOC 2 first step guide</a>
+        <a href="soc-2-first-step">SOC 2 first step guide</a>
         <a href="https://deltarq.com/audit/" target="_blank" rel="noopener noreferrer">SOC 2 Audit</a>
         <a href="https://deltarq.com/#/contact" target="_blank" rel="noopener noreferrer">Contact</a>
         <a href="https://deltarq.com/#/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
         <a href="https://github.com/deltarq/deltarq-scan" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="/scanner/llms.txt">llms.txt</a>
-        <a href="/scanner/sample-security-pack">Sample pack</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="sample-security-pack">Sample pack</a>
       </div>
     </div>
     <div class="watermark" aria-hidden="true">deltarq</div>
