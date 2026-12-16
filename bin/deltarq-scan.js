@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { realpath, stat, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { resolveTargetDir } from '../src/utils/fileUtils.js';
 import { scanTarget } from '../src/engine/scan.js';
@@ -14,6 +15,7 @@ import { uploadWithConsent } from '../src/output/uploader.js';
 
 const optionTypes = {
   'no-upload': { type: 'boolean' },
+  demo: { type: 'boolean' },
   json: { type: 'boolean' },
   verbose: { type: 'boolean' },
   help: { type: 'boolean', short: 'h' },
@@ -28,6 +30,7 @@ const optionTypes = {
 const help = `DELTARQ Scan
 Usage: deltarq-scan [target-dir] [options]
 
+  --demo                      Run on the built-in sample project. No target directory needed
   --json                      Print the redacted report as JSON
   --output, -o FILE            Save a .html security pack or a .txt or .json report
   --baseline FILE             Compare with a saved JSON report and block new findings in CI
@@ -44,6 +47,7 @@ Supply the account, profile, and region together to enable the read-only root MF
 function parseOptions() {
   const { values, positionals } = parseArgs({ options: optionTypes, allowPositionals: true });
   if (positionals.length > 1) throw new Error('Specify at most one target directory.');
+  if (values.demo && positionals.length) throw new Error('Use --demo on its own, without a target directory.');
   const profile = values['aws-profile'];
   const account = values['aws-account'];
   const region = values['aws-region'];
@@ -92,7 +96,8 @@ async function main() {
   }
   let targetDir;
   try {
-    targetDir = await realpath(resolveTargetDir(target));
+    const rawTarget = values.demo ? fileURLToPath(new URL('../demo/', import.meta.url)) : resolveTargetDir(target);
+    targetDir = await realpath(rawTarget);
     if (!(await stat(targetDir)).isDirectory()) throw new Error();
   } catch {
     console.error('The scan target must be an accessible directory.');
@@ -121,7 +126,11 @@ async function main() {
   if (values.json) {
     process.stdout.write(json);
   } else {
-    printReport(report, checks, targetDir);
+    printReport(report, checks, targetDir, {
+      score,
+      output: values.output,
+      demo: Boolean(values.demo),
+    });
     if (!values['no-upload'] && !aws && !baseline && !/\.html$/i.test(values.output ?? '')) {
       const metadata = anonymizeScanResults(findings, { ...score, enterpriseReady: false }, project);
       await uploadWithConsent(metadata, { verbose: values.verbose });

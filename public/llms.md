@@ -55,7 +55,13 @@ An explicitly enabled AWS CLI v2 profile can check root MFA in a verified accoun
 
 Requires Node.js 22.12 or later. Install Git for repository checks.
 
-Run one command. No clone and no global install needed:
+Try the built-in demo first:
+
+```sh
+npx deltarq-scan@latest --demo --no-upload
+```
+
+Then scan your own project. No clone and no global install needed:
 
 ```sh
 npx deltarq-scan@latest ./my-service --output security-review.html

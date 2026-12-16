@@ -1,6 +1,6 @@
 {
   "name": "deltarq-scan",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Free, read-only local security scanner with 11 named checks and a dated, redacted security review pack for buyers who ask for SOC 2",
   "type": "module",
   "bin": {
@@ -9,7 +9,8 @@
   "main": "bin/deltarq-scan.js",
   "files": [
     "bin/",
-    "src/"
+    "src/",
+    "demo/"
   ],
   "scripts": {
     "scan": "node bin/deltarq-scan.js",

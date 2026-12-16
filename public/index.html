@@ -640,7 +640,7 @@
           <h2 id="run-title">Create your first pack</h2>
           <p class="lede">Use Node.js 22.12 or later. Run one command with npm. No clone and no global install needed. Install Git for repository checks.</p>
           <ul class="run-list">
-            <li><span><strong>One command with npm</strong>: run <code>npx deltarq-scan@latest ./my-service --output security-review.html</code> from your terminal. To scan the current folder, use <code>.</code>.</span></li>
+            <li><span><strong>Try the demo first</strong>: run <code>npx deltarq-scan@latest --demo --no-upload</code> to see a colorful sample report in your terminal. Then scan your own folder.</span></li>
             <li><span><strong>Open the exported HTML</strong> in your browser, review it, and print it to PDF with headers and footers off.</span></li>
             <li><span><strong>Nothing leaves your machine</strong> unless you approve dashboard sharing in an interactive terminal. HTML exports never upload.</span></li>
             <li><span><strong>Bring it back to CI</strong> with JSON reports and <code>--baseline baseline.json</code>.</span></li>
@@ -663,7 +663,10 @@
             <button class="term-tab" type="button" role="tab" id="tab-windows" aria-controls="pane-windows" aria-selected="false" tabindex="-1" data-shell="PowerShell">Windows</button>
           </div>
           <div class="terminal-body">
-            <pre class="commands terminal-pane" id="pane-macos" role="tabpanel" aria-labelledby="tab-macos"><code><span class="d"># One command with npm. No clone or install needed.</span>
+            <pre class="commands terminal-pane" id="pane-macos" role="tabpanel" aria-labelledby="tab-macos"><code><span class="d"># Try the built-in demo. One command, no clone or install.</span>
+npx deltarq-scan@latest --demo --no-upload
+
+<span class="d"># Scan your own project</span>
 npx deltarq-scan@latest ./my-service --output security-review.html
 
 <span class="d"># Optional: install the CLI globally</span>
@@ -679,7 +682,10 @@ deltarq-scan ./my-service --aws-account 123456789012 \
 
 <span class="d"># Optional: pull request gate against a baseline</span>
 deltarq-scan ./pr-checkout --baseline baseline.json --json</code></pre>
-            <pre class="commands terminal-pane" id="pane-linux" role="tabpanel" aria-labelledby="tab-linux" hidden><code><span class="d"># One command with npm. No clone or install needed.</span>
+            <pre class="commands terminal-pane" id="pane-linux" role="tabpanel" aria-labelledby="tab-linux" hidden><code><span class="d"># Try the built-in demo. One command, no clone or install.</span>
+npx deltarq-scan@latest --demo --no-upload
+
+<span class="d"># Scan your own project</span>
 npx deltarq-scan@latest ./my-service --output security-review.html
 
 <span class="d"># Optional: install the CLI globally</span>
@@ -695,7 +701,10 @@ deltarq-scan ./my-service --aws-account 123456789012 \
 
 <span class="d"># Optional: pull request gate against a baseline</span>
 deltarq-scan ./pr-checkout --baseline baseline.json --json</code></pre>
-            <pre class="commands terminal-pane" id="pane-windows" role="tabpanel" aria-labelledby="tab-windows" hidden><code><span class="d"># One command with npm. No clone or install needed.</span>
+            <pre class="commands terminal-pane" id="pane-windows" role="tabpanel" aria-labelledby="tab-windows" hidden><code><span class="d"># Try the built-in demo. One command, no clone or install.</span>
+npx deltarq-scan@latest --demo --no-upload
+
+<span class="d"># Scan your own project</span>
 npx deltarq-scan@latest .\my-service --output security-review.html
 
 <span class="d"># Optional: install the CLI globally</span>

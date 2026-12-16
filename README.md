@@ -6,7 +6,13 @@ DELTARQ Scan helps SaaS teams prepare a security review pack for buyers. It runs
 
 Use Node.js 22.12 or later and npm. Install Git to enable repository checks. Install AWS CLI v2 only if you want the live root MFA check.
 
-Run one command. No clone and no global install needed:
+Try the built-in demo first. One command and no setup:
+
+```sh
+npx deltarq-scan@latest --demo --no-upload
+```
+
+Then scan your own project. No clone and no global install needed:
 
 ```sh
 npx deltarq-scan@latest ./my-service --output security-review.html
@@ -26,7 +32,7 @@ Working on the scanner itself:
 ```sh
 npm ci
 npm test
-node bin/deltarq-scan.js ./tests/fixtures --no-upload
+node bin/deltarq-scan.js --demo --no-upload
 node bin/deltarq-scan.js ./tests/fixtures --output security-review.html
 ```
 
